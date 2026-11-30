@@ -10,7 +10,7 @@ SPX 的 A、VIX、regime 直接讀 SPX 當天的 last_analysis.json；SPX 當天
 import argparse
 import os
 
-from mech_lib import a2_forecast, amp_hit_rate, ld, md, merge, next_bday, position_state, summary_line, sv
+from mech_lib import a2_forecast, amp_hit_rate, ld, md, merge, next_bday, position_state, session_on_or_after, summary_line, sv
 
 K_SHADOW = 0.2
 SHALLOW = ('amplitude', 'volatility_scale', 'breadth', 'sector', 'macro', 'regime_check', 'spx_cross_check', 'predictions', 'backtest_prev', 'position_level')
@@ -67,7 +67,7 @@ def build(docs, ledgers, td, aux, spx, nar=None, report_date=None):
     rep = report_date or next_bday(day)
     if not spx.get('data_basis', '').startswith(day):
         raise SystemExit(f"SPX last_analysis 的基準 {spx.get('data_basis')} 不是 {day}：SPX 今天還沒跑完")
-    t = old['amplitude']['target_session']
+    t = session_on_or_after(old['amplitude']['target_session'])
     tre = [x for x in tr['entries'] if x.get('actual_date') == t]
     if not tre or tr['entries'][-1].get('basis_date') != day:
         raise SystemExit('帳本還沒以今天的收盤更新：先跑 ndx_daily_mech.py')

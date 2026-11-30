@@ -8,7 +8,7 @@
 import argparse
 import os
 
-from mech_lib import a2_summary, eval_session, ld, log_err, md, mean_hu, next_bday, shadow_fill, sv
+from mech_lib import a2_summary, eval_session, ld, log_err, md, mean_hu, next_bday, session_on_or_after, shadow_fill, sv
 
 K_ENTRY, S_STOP, DIR_TH = 0.2, 0.5, 0.4
 FILES = ('ndx_track_record.json', 'ndx_pnl_ledger.json')
@@ -46,6 +46,10 @@ def build(docs, td, nar=None, report_date=None):
         raise SystemExit('有實單：本腳本不處理實單判定，請人工記帳')
     if len(pl['shadow_ledger']['pending']) != 2 or any(x['report_date'] != t for x in pl['shadow_ledger']['pending']):
         raise SystemExit('影子單 pending 不是兩張、或 report_date 對不上')
+    t0, t = t, session_on_or_after(t)
+    if t != t0:
+        e['target_shifted_from'] = t0
+        e['report_date'] = t
     E, gaps = eval_session(td, t)
     O, H, Lo, eC, pc = E['o'], E['h'], E['l'], E['c'], E['pc']
     pct = round((eC / pc - 1) * 100, 3)

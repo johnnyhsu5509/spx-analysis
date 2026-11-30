@@ -8,7 +8,7 @@
 import argparse
 import os
 
-from mech_lib import amp_hit_rate, eval_session, ld, log_err, md, mean_hu, merge, next_bday, position_state, seed_position, shadow_fill, summary_line, sv
+from mech_lib import amp_hit_rate, eval_session, ld, log_err, md, mean_hu, merge, next_bday, position_state, seed_position, session_on_or_after, shadow_fill, summary_line, sv
 
 K_ENTRY, S_STOP, DIR_TH = 0.4, 0.5, 0.3
 FILES = ('track_record.json', 'pnl_ledger.json', 'last_analysis.json')
@@ -53,6 +53,11 @@ def build(docs, td, nar=None, report_date=None):
         raise SystemExit('有實單 trades_pending：本腳本不處理實單判定，請人工記帳')
     if len(pnl['shadow_ledger']['pending']) != 2 or any(x['report_date'] != e['report_date'] for x in pnl['shadow_ledger']['pending']):
         raise SystemExit('影子單 pending 不是兩張、或 report_date 對不上')
+    t0, t = t, session_on_or_after(t)
+    if t != t0:
+        e['target_shifted_from'] = t0
+        e['report_date'] = t
+        pe['report_date'] = t
     E, gaps = eval_session(td, t)
     eO, eH, eL, eC, ePC = E['o'], E['h'], E['l'], E['c'], E['pc']
     echg = E['chg'] if E['chg'] is not None else round((eC / ePC - 1) * 100, 2)

@@ -17,11 +17,46 @@ def sv(p, o):
         f.write(json.dumps(o, ensure_ascii=False, indent=1))
 
 
-def next_bday(d):
-    t = datetime.date.fromisoformat(d) + datetime.timedelta(days=1)
-    while t.weekday() >= 5:
+def us_holidays(y):
+    """美股（NYSE／Nasdaq）整日休市日。提前收盤日（如感恩節翌日）照常算交易日。"""
+    D, one = datetime.date, datetime.timedelta(days=1)
+    nth = lambda m, wd, k: D(y, m, 1) + one * ((wd - D(y, m, 1).weekday()) % 7 + 7 * (k - 1))
+    last_mon = D(y, 5, 31) - one * D(y, 5, 31).weekday()
+    a, b, c = y % 19, y // 100, y % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    l = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    easter = D(y, (h + l - 7 * m + 114) // 31, (h + l - 7 * m + 114) % 31 + 1)
+    out = {nth(1, 0, 3), nth(2, 0, 3), easter - 2 * one, last_mon, nth(9, 0, 1), nth(11, 3, 4)}
+    for mo, dd in ((1, 1), (6, 19), (7, 4), (12, 25)):
+        x = D(y, mo, dd)
+        if x.weekday() == 6:
+            out.add(x + one)
+        elif x.weekday() == 5:
+            if mo != 1:   # 元旦落在週六時不補休
+                out.add(x - one)
+        else:
+            out.add(x)
+    return out
+
+
+def is_session(t):
+    if isinstance(t, str):
+        t = datetime.date.fromisoformat(t)
+    return t.weekday() < 5 and t not in us_holidays(t.year)
+
+
+def session_on_or_after(d):
+    """d 本身是交易日就回 d，否則回之後第一個交易日（休市日順延，2026-11-30）。"""
+    t = datetime.date.fromisoformat(d)
+    while not is_session(t):
         t += datetime.timedelta(days=1)
     return t.isoformat()
+
+
+def next_bday(d):
+    """下一個美股交易日：跳過週末與整日休市日（2026-11-30 起；先前只跳週末，11/26 感恩節被寫成預報日）。"""
+    return session_on_or_after((datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).isoformat())
 
 
 def md(d):
