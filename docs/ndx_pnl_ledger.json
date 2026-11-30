@@ -2158,12 +2158,28 @@
    "trades": [],
    "day_weighted_bp": 0.0,
    "day_note": "Phase 3 預設不掛實單 → 當日 **0bp**。累積維持 **-6.29bp**。"
+  },
+  {
+   "report_date": "2026-11-27",
+   "basis_close": 26046.9,
+   "eval_date": "2026-11-27",
+   "eval_ohlc": {
+    "open": 26479.97,
+    "high": 26757.2,
+    "low": 26166.87,
+    "close": 26726.39
+   },
+   "rule50_check": "Phase 3 預設休眠（rule57），無實單可判。",
+   "rule51_check": "無成交單，不需判序。",
+   "trades": [],
+   "day_weighted_bp": 0.0,
+   "day_note": "Phase 3 預設不掛實單 → 當日 **0bp**。累積維持 **-6.29bp**。"
   }
  ],
  "open_positions": [],
  "summary": {
-  "as_of": "2026-11-26",
-  "days_evaluated": 59,
+  "as_of": "2026-11-30",
+  "days_evaluated": 60,
   "trades_total": 49,
   "signals_triggered": 26,
   "trades_filled": 23,
@@ -2194,11 +2210,11 @@
   "cumulative_if_intraday_checked": -8.58
  },
  "trades_pending": {
-  "report_date": "2026-11-26",
-  "basis_close": 26046.9,
-  "eval_rule": "用 2026-11-26 美股 NDX OHLC 判定。**Phase 3 預設休眠（rule57）**：無已核准方向規則 → 不掛實單；明日記 0bp 並更新 days_evaluated。",
-  "signal_A_pct": 2.036,
-  "signal_A_pts": 530.4,
+  "report_date": "2026-11-30",
+  "basis_close": 26726.39,
+  "eval_rule": "用 2026-11-30 美股 NDX OHLC 判定。**Phase 3 預設休眠（rule57）**：無已核准方向規則 → 不掛實單；明日記 0bp 並更新 days_evaluated。",
+  "signal_A_pct": 1.762,
+  "signal_A_pts": 470.9,
   "trades": []
  },
  "gap_note_2026_08_27": {
@@ -2292,26 +2308,26 @@
   "verdict_rule": "累積 6 個月後判定：t>2、扣成本後仍為正、且超過同期『收盤買、隔日收盤賣』的漂移",
   "pending": [
    {
-    "report_date": "2026-11-26",
-    "basis_close": 26046.9,
+    "report_date": "2026-11-30",
+    "basis_close": 26726.39,
     "side": "long",
     "order": "limit_buy",
-    "limit": 25940.82,
+    "limit": 26632.21,
     "k": 0.2,
     "s": 0.5,
-    "A_pts": 530.4,
+    "A_pts": 470.9,
     "stop_rule": "成交價 − s×A",
     "exit": "隔日收盤"
    },
    {
-    "report_date": "2026-11-26",
-    "basis_close": 26046.9,
+    "report_date": "2026-11-30",
+    "basis_close": 26726.39,
     "side": "short",
     "order": "limit_sell",
-    "limit": 26152.98,
+    "limit": 26820.57,
     "k": 0.2,
     "s": 0.5,
-    "A_pts": 530.4,
+    "A_pts": 470.9,
     "stop_rule": "成交價 + s×A",
     "exit": "隔日收盤"
    }
@@ -3116,23 +3132,53 @@
     "pnl_pts": null,
     "pnl_A": null,
     "A_pts": 504.6
+   },
+   {
+    "report_date": "2026-11-27",
+    "eval_date": "2026-11-27",
+    "side": "long",
+    "limit": 25940.82,
+    "filled": false,
+    "fill": null,
+    "fill_type": "未成交：全日低 26,166.87 高於掛單價",
+    "stop": null,
+    "exit": null,
+    "exit_type": null,
+    "pnl_pts": null,
+    "pnl_A": null,
+    "A_pts": 530.4
+   },
+   {
+    "report_date": "2026-11-27",
+    "eval_date": "2026-11-27",
+    "side": "short",
+    "limit": 26152.98,
+    "filled": true,
+    "fill": 26479.97,
+    "fill_type": "開盤 26,479.97 跳空高於掛單 → 以開盤價成交",
+    "stop": 26745.17,
+    "exit": 26745.17,
+    "exit_type": "停損出場：停損 26,745.17（成交價 +0.5A）於 12:30 棒（高 26,757.2）觸及，前六根 30 分 K 均未觸及（rule51 30 分 K 判序；停損優先），−0.5A",
+    "pnl_pts": -265.2,
+    "pnl_A": -0.5,
+    "A_pts": 530.4
    }
   ],
   "summary": {
-   "days": 27,
+   "days": 28,
    "filled_long": 17,
-   "filled_short": 16,
+   "filled_short": 17,
    "mean_pnl_A_long": -0.252,
-   "mean_pnl_A_short": 0.057,
-   "fill_rate_long_pct": 63.0,
-   "fill_rate_short_pct": 59.3,
-   "drift_bench_mean_A": -0.371,
-   "drift_bench_note": "同期『收盤買、隔日收盤賣』每天平均報酬（以 A 計）：10/16 -2.069、10/19 +0.818、10/20 -0.098、10/21 +0.848、10/22 -2.252、10/23 -0.003、10/27 +0.929、10/28 +0.416、10/29 -1.100、10/30 -2.610、11/02 -0.926、11/03 +0.417、11/04 +0.566、11/05 -4.795、11/06 +0.669、11/09 +1.894、11/10 -0.389、11/11 +1.515、11/12 -0.212、11/13 -0.805、11/17 -0.409、11/18 +0.231、11/19 -1.256、11/20 -2.897、11/23 +2.855、11/24 -1.031、11/25 -0.331，平均 -0.371 A",
+   "mean_pnl_A_short": 0.024,
+   "fill_rate_long_pct": 60.7,
+   "fill_rate_short_pct": 60.7,
+   "drift_bench_mean_A": -0.312,
+   "drift_bench_note": "同期『收盤買、隔日收盤賣』每天平均報酬（以 A 計）：10/16 -2.069、10/19 +0.818、10/20 -0.098、10/21 +0.848、10/22 -2.252、10/23 -0.003、10/27 +0.929、10/28 +0.416、10/29 -1.100、10/30 -2.610、11/02 -0.926、11/03 +0.417、11/04 +0.566、11/05 -4.795、11/06 +0.669、11/09 +1.894、11/10 -0.389、11/11 +1.515、11/12 -0.212、11/13 -0.805、11/17 -0.409、11/18 +0.231、11/19 -1.256、11/20 -2.897、11/23 +2.855、11/24 -1.031、11/25 -0.331、11/27 +1.281，平均 -0.312 A",
    "gap_days": [
     "2026-10-26",
     "2026-11-16"
    ],
-   "as_of": "2026-11-26"
+   "as_of": "2026-11-30"
   }
  },
  "gap_note_2026_10_26": "10/23 收盤未產出報告（10/24 排程未執行），10/26 無以 10/23 為基準的策略或影子單，不回補。",
