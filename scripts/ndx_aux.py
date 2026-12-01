@@ -129,7 +129,18 @@ def regime_shadow(c, ma50, ma200):
     line2 = (f"影子水位（往下一段＋2% 緩衝，只記錄、不是現行規則）：{pct}%（自 {md(psince)}）｜"
              f"減到 25%：收盤在 200 日線下且 200 日線下彎或 50 日線跌破 200 日線｜加回 100%：收盤 > {f(m * (1 + BUF))}｜"
              f"狀態轉熊市：收盤 ≤ {f(h * 0.8)}（距高點 −20%）或 200 日線下彎")
+    ma60 = c.rolling(60).mean()
+    q, up = float(ma60.iloc[-1]), (c > ma60)
+    k = len(up) - 1
+    while k > 0 and ma60.iloc[k - 1] == ma60.iloc[k - 1] and bool(up.iloc[k - 1]) == bool(up.iloc[-1]):
+        k -= 1
+    qsince, above = str(c.index[k].date()), bool(up.iloc[-1])
+    cross = ('reclaim' if above else 'lost') if (qsince == day and k > 0) else None
+    line3 = ((f"⚠️ 今日{'站回' if above else '跌破'}季線｜" if cross else '')
+             + f"季線（60 日線）{f(q)}｜收盤在{'上方' if above else '下方'} {(x / q - 1) * 100:+.1f}%（自 {md(qsince)}）｜"
+             f"季線近 5 日 {(q / float(ma60.iloc[-6]) - 1) * 100:+.1f}%｜" + (f"跌破：收盤 < {f(q)}" if above else f"站回：收盤 > {f(q)}"))
     return {'as_of': day, 'state': state, 'state_since': since, 'shadow_target_pct': pct, 'shadow_since': psince,
+            'ma60': round(q, 2), 'above_ma60': above, 'ma60_side_since': qsince, 'ma60_cross': cross, 'line_ma60': line3,
             'dd_from_1y_high_pct': round(float(dd.iloc[-1]), 2), 'high_1y': round(h, 2), 'ma200': round(m, 2),
             'ma200_20d_chg_pct': round(slope, 2), 'ma200_falling': bool(down), 'ma50_vs_ma200_pct': round(gap, 2), 'death_cross': bool(death),
             'levels': {'bear_if_close_le': round(h * 0.8), 'shadow_100_if_close_gt': round(m * (1 + BUF)), 'shadow_50_if_close_lt': round(m * (1 - BUF))},
