@@ -5097,7 +5097,7 @@
   },
   {
    "report_date": "2026-11-30",
-   "eval_date": "pending(2026-11-30 US close)",
+   "eval_date": "2026-11-30",
    "basis_close": 7297.49,
    "thresholds": {
     "A_pct": 1.154,
@@ -5109,12 +5109,37 @@
     "note": "Phase 3：掛單幾何以 A 為單位（rule64）"
    },
    "trades_pending": [],
+   "structure_note": "**Phase 3 預設休眠（rule65）：本日無已核准的方向 edge → 不掛實單。**影子單兩張另記 shadow_ledger",
+   "ohlc": {
+    "o": 7328.27,
+    "h": 7372.7,
+    "l": 7304.94,
+    "c": 7344.73
+   },
+   "results": [],
+   "day_weighted_bp": 0.0,
+   "day_note": "**0bp（rule65 預設不掛），累積維持 -1.88bp。**discretionary_log 不新增"
+  },
+  {
+   "report_date": "2026-12-01",
+   "eval_date": "pending(2026-12-01 US close)",
+   "basis_close": 7344.73,
+   "thresholds": {
+    "A_pct": 1.064,
+    "A_pts": 78.15,
+    "band_50_pct": [
+     0.776,
+     1.357
+    ],
+    "note": "Phase 3：掛單幾何以 A 為單位（rule64）"
+   },
+   "trades_pending": [],
    "structure_note": "**Phase 3 預設休眠（rule65）：本日無已核准的方向 edge → 不掛實單。**影子單兩張另記 shadow_ledger"
   }
  ],
  "summary": {
-  "as_of": "2026-11-30",
-  "days_evaluated": 91,
+  "as_of": "2026-12-01",
+  "days_evaluated": 92,
   "trades_total": 142,
   "trades_filled": 47,
   "filled_win": 17,
@@ -5135,7 +5160,7 @@
    "2026-10-26",
    "2026-11-16"
   ],
-  "honest_read": "11/27 rule65 預設不掛，**0bp，累積維持 -1.88bp**（91 日）。Phase 3 起主帳無實單日記 0bp；績效比較看 shadow_ledger 與 amp_track。",
+  "honest_read": "11/30 rule65 預設不掛，**0bp，累積維持 -1.88bp**（92 日）。Phase 3 起主帳無實單日記 0bp；績效比較看 shadow_ledger 與 amp_track。",
   "fill_rate_pct": 33.1,
   "filled_flat": 5,
   "count_note": "win10+loss12+flat2=24 與 filled=25 差1筆,為2026-08-18之前既有的分類遺漏(彼時已存在,非本次新增);entries陣列僅保留部分明細故無法回溯重算,照實標記不平帳,不以調整數字掩蓋",
@@ -5182,26 +5207,26 @@
   "verdict_rule": "累積 6 個月後判定：t>2、扣成本後仍為正、並排除漂移",
   "pending": [
    {
-    "report_date": "2026-11-30",
-    "basis_close": 7297.49,
+    "report_date": "2026-12-01",
+    "basis_close": 7344.73,
     "side": "long",
     "order": "limit_buy",
-    "limit": 7263.81,
+    "limit": 7313.47,
     "k": 0.4,
     "s": 0.5,
-    "A_pts": 84.21,
+    "A_pts": 78.15,
     "stop_rule": "成交價 − s×A",
     "exit": "隔日收盤"
    },
    {
-    "report_date": "2026-11-30",
-    "basis_close": 7297.49,
+    "report_date": "2026-12-01",
+    "basis_close": 7344.73,
     "side": "short",
     "order": "limit_sell",
-    "limit": 7331.17,
+    "limit": 7375.99,
     "k": 0.4,
     "s": 0.5,
-    "A_pts": 84.21,
+    "A_pts": 78.15,
     "stop_rule": "成交價 + s×A",
     "exit": "隔日收盤"
    }
@@ -6115,20 +6140,52 @@
     "pnl_pts": -34.88,
     "pnl_A": -0.352,
     "note": "開盤 7,262.61 已高於掛價 7,222.40 → 跳空成交於開盤價 7,262.61（rule50）；全日高 7,304.10 未觸停損（成交價 +0.5A，約 7,312）→ 收盤 7,297.49 平倉，虧損"
+   },
+   {
+    "report_date": "2026-11-30",
+    "eval_date": "2026-11-30",
+    "side": "long",
+    "limit": 7263.81,
+    "A_pts": 84.21,
+    "filled": false,
+    "fill": null,
+    "stop": null,
+    "stop_hit": false,
+    "exit": null,
+    "pnl_pts": 0.0,
+    "pnl_A": 0.0,
+    "note": "掛價 7,263.81 低於全日低 7,304.94 → 未成交"
+   },
+   {
+    "report_date": "2026-11-30",
+    "eval_date": "2026-11-30",
+    "side": "short",
+    "limit": 7331.17,
+    "A_pts": 84.21,
+    "filled": true,
+    "fill": 7331.17,
+    "fill_time_et": "09:30",
+    "fill_type": "limit",
+    "stop": 7373.27,
+    "stop_hit": false,
+    "exit": 7344.73,
+    "pnl_pts": -13.56,
+    "pnl_A": -0.161,
+    "note": "開盤 7,328.27 低於掛價 7,331.17，09:30 K 高 7,350.54 觸價 → 成交 7,331.17；停損約 7,373.27（成交價 +0.5A），全日高 7,372.70 差約 0.6 點未觸 → 收盤 7,344.73 平倉，虧損"
    }
   ],
   "summary": {
-   "evaluated_days": 28,
+   "evaluated_days": 29,
    "filled_long": 16,
-   "filled_short": 16,
+   "filled_short": 17,
    "mean_pnl_A_long": -0.238,
-   "mean_pnl_A_short": 0.077,
-   "cum_pnl_A": -2.58,
+   "mean_pnl_A_short": 0.063,
+   "cum_pnl_A": -2.741,
    "gap_days": [
     "2026-10-26",
     "2026-11-16"
    ],
-   "as_of": "2026-11-30"
+   "as_of": "2026-12-01"
   }
  }
 }
