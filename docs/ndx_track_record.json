@@ -788,6 +788,19 @@
    "basis_date": "2026-11-30",
    "pullback_prob": 50,
    "bias": "中性",
+   "actual_date": "2026-12-01",
+   "actual_pct": 1.693,
+   "actual_dir": "up",
+   "grade": "half",
+   "phase": "Phase 3（方向恆 50）",
+   "note": "12/1 開 27,203.94（**+0.51% 跳空高開**）→ 09:30 棒高 27,390.7 → 10:00 棒回落、全日低 27,103.38 → 午後緩升 → 全日高 27,570.93（15:30 棒）→ 收 27,523.77（**+1.69%**，收在日內 89.9%）→ 依 ±0.4% 判定為 **up**。Phase 3 方向恆 50 中性；Brier 0.25（基準）。\n\n【盤型】跳空高開、早盤回測後一路走高，收在接近全日高點。收盤站上 MA20 27,184（+1.25%），並越過 0.382 回撤 27,375。^SOX +4.71% 領先指數 3.02pp。收盤仍在 MA200 之下 −2.14%。"
+  },
+  {
+   "report_date": "2026-12-02",
+   "basis_close": 27523.77,
+   "basis_date": "2026-12-01",
+   "pullback_prob": 50,
+   "bias": "中性",
    "actual_date": null,
    "actual_pct": null,
    "actual_dir": null,
@@ -796,12 +809,12 @@
   }
  ],
  "summary": {
-  "as_of": "2026-12-01",
-  "graded": 61,
+  "as_of": "2026-12-02",
+  "graded": 62,
   "hits": 17,
-  "half": 40,
+  "half": 41,
   "miss": 4,
-  "rolling_direction_score_pct": 60.7,
+  "rolling_direction_score_pct": 60.5,
   "gap_days": [
    "2026-08-27",
    "2026-08-31",
@@ -815,10 +828,10 @@
    "2026-10-26",
    "2026-11-16"
   ],
-  "sample_caveat": "n=61。60.7% ＝ (17 hit + 40 half×0.5 + 4 miss) / 61。always-neutral 基準 63.1%（依 audit_20261002 須並列）。Phase 3 起方向恆 50＝報法等同 always-neutral。",
+  "sample_caveat": "n=62。60.5% ＝ (17 hit + 41 half×0.5 + 4 miss) / 62。always-neutral 基準 62.9%（依 audit_20261002 須並列）。Phase 3 起方向恆 50＝報法等同 always-neutral。",
   "brier": {
-   "as_of": "2026-12-01",
-   "included": 45,
+   "as_of": "2026-12-02",
+   "included": 46,
    "excluded_flat": 16,
    "per_entry": [
     {
@@ -1186,19 +1199,25 @@
      "p": 0.5,
      "outcome": 0,
      "brier": 0.25
+    },
+    {
+     "report_date": "2026-12-01",
+     "p": 0.5,
+     "outcome": 0,
+     "brier": 0.25
     }
    ],
    "mean_brier": 0.2481,
    "benchmark_50pct": 0.25,
    "prob_range_observed": "43-63（n=16，範圍 20pp）",
-   "honest_read": "mean brier **0.2481**（n=45），貼近 0.25 基準、幾乎沒有資訊量。"
+   "honest_read": "mean brier **0.2481**（n=46），貼近 0.25 基準、幾乎沒有資訊量。"
   },
   "gap_days_note": "2026-08-27 與 2026-08-31 兩個美股交易日未產出報告，無預測可回測，不計入任何統計。兩次都是「前一日已產報告、隔天沒跑」造成的斷點。連續八個交易日中斷兩次＝覆蓋率 75%，這個比率本身值得注意：帳本的統計效力會被斷點稀釋。",
   "coverage_note": "**9/21 為 gap day**（NDX +2.83%，本波最大漲幅日未被覆蓋）。累積覆蓋率 17/24 = **70.8%**，續創新低。",
   "data_correction_note": "【2026-08-28 收盤價修正】Yahoo 已恢復該日日線，官方收盤 **29,433.43**，先前使用的 30 分 K 回補值為 29,430.20（差 3.23 點）。影響核對：8/28 的 actual_pct 由 -0.71% 修為 **-0.70%**，仍 ≤ -0.4%、仍判 down、仍為 miss，grade 與 brier 皆不變。P&L 帳本的 8/28 兩筆單以 High/Low 判定，不涉及 Close，亦不變。**當時的揭露（記錄兩個數字並標明差異）現已證實為正確做法。**",
   "audit_20261002": "**基準線對照（2026-10-02 稽核）**：依本帳計分規則，「每天都報中性」的基準分數為 **72.7%**（22 筆：flat 10／up 4／down 8），系統 **65.9%**，**低於無腦基準 6.8pp**。改看「方向判斷遇方向日」：9 筆對 6 筆＝66.7%（樣本太小）；Brier 0.2395 vs 基準 0.25。**往後引用滾動分數時須並列 always-neutral 基準**。",
   "gap_codex_coverage": "gap day 中 9/11、9/14、9/17、9/21、9/25、9/28 六日，Codex 第二意見系統有前瞻預測，存於 Codex 自己的追蹤帳；依「不同系統不合併計分」原則**不併入本帳**。8/27、8/31、9/8 兩套系統皆無預測。",
-  "always_neutral_baseline_pct": 63.1,
+  "always_neutral_baseline_pct": 62.9,
   "gap_note_20261026": "**10/26 為 gap day**：10/23 收盤未產出報告（10/24 排程未執行），10/26（NDX +1.09%，Anthropic IPO 申請帶動晶片反彈）無預測可判，不計入任何統計。SPX 系統同日同樣列 gap day。",
   "gap_note_20261116": "**11/16 為 gap day**：11/13 收盤未產出報告（排程未跑），11/16 無預測可判，不計入任何統計、不回補。"
  },
@@ -1761,31 +1780,50 @@
     "a2_log_err": 0.6424,
     "a2_in_band": false,
     "a2_backfilled": false
+   },
+   {
+    "report_date": "2026-12-01",
+    "eval_date": "2026-12-01",
+    "A_pct": 1.61,
+    "band_lo": 1.237,
+    "band_hi": 2.08,
+    "r0_ref_pct": 2.759,
+    "actual_range_pct": 1.727,
+    "log_err": 0.0702,
+    "r0_log_err": 0.4685,
+    "in_band": true,
+    "note": "12/1 實際約 1.73%（約 468 點），為 A 1.61% 的 1.07 倍，**落在 50% 區間 1.24–2.08% 內**。事件日（ISM＋JOLTS）實際振幅沒有超出區間。+0.51% 的跳空不計入高低差。未滿 60 筆不下結論，不調整 A",
+    "a2_pct": 2.108,
+    "a2_band_lo": 1.62,
+    "a2_band_hi": 2.723,
+    "a2_log_err": 0.1994,
+    "a2_in_band": true,
+    "a2_backfilled": false
    }
   ],
   "summary": {
-   "graded": 29,
-   "mean_log_err": 0.4285,
-   "mean_r0_log_err": 0.4282,
-   "band_coverage_pct": 34.5,
+   "graded": 30,
+   "mean_log_err": 0.4166,
+   "mean_r0_log_err": 0.4295,
+   "band_coverage_pct": 36.7,
    "above_band": 13,
    "below_band": 6,
    "gap_days": [
     "2026-10-26",
     "2026-11-16"
    ],
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "a2_shadow": {
     "definition": "A2 = √(A × r0)，r0＝近 5 日均振幅；50% 區間＝A 的區間依 A2/A 同比例縮放。2026-11-23 登記的候選，只記影子帳、不上 headline",
     "registered": "2026-11-23",
     "verdict_rule": "前瞻樣本滿 60 筆才比較 A、r0、A2 的平均 log_err 與區間覆蓋率；之前不下結論",
     "forward": {
-     "n": 5,
-     "mean_log_err_A": 0.2627,
-     "mean_log_err_r0": 0.4915,
-     "mean_log_err_A2": 0.3455,
-     "coverage_A_pct": 60.0,
-     "coverage_A2_pct": 40.0
+     "n": 6,
+     "mean_log_err_A": 0.2306,
+     "mean_log_err_r0": 0.4876,
+     "mean_log_err_A2": 0.3212,
+     "coverage_A_pct": 66.7,
+     "coverage_A2_pct": 50.0
     },
     "backfill_in_sample": {
      "n": 24,
