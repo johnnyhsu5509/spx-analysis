@@ -1,33 +1,30 @@
 {
-  "checked_at": "2026-12-03 21:00",
+  "checked_at": "2026-12-04 10:40",
   "session": {
-    "label": "US_PREOPEN",
-    "note": "美股開盤前：高可信度讀數"
+    "label": "ASIA_THIN",
+    "note": "亞洲薄盤：流動性低、反轉率高，僅供參考，21:00後須複查再執行"
   },
   "es": {
-    "last": 7405.25,
-    "prev_close": 7422.5,
-    "change_pct": -0.23,
+    "last": 7362.0,
+    "prev_close": 7341.75,
+    "change_pct": 0.28,
     "signal": "NEUTRAL"
   },
   "implied_spx_open": {
-    "approx": 7405.9,
+    "approx": 7350.5,
     "method": "point_anchor",
     "note": "方案A：ES點數錨定，基差已抵銷",
-    "spx_prev_close": 7405.85,
-    "es_at_prior_close": 7405.25,
-    "es_pt_chg": 0.0
+    "spx_prev_close": 7405.98,
+    "es_at_prior_close": 7417.0,
+    "es_pt_chg": -55.5
   },
-  "nq_change_pct": 0.01,
+  "nq_change_pct": 0.21,
   "soxx_semis": {
     "last": 147.3,
-    "change_pct": 5.8
+    "change_pct": -0.47,
+    "note": "ETF無夜盤，此為前一交易日資料（非即時）"
   },
-  "semi_vs_spx": {
-    "divergence_pp": 6.03,
-    "read": "半導體領漲"
-  },
-  "vix": 18.63,
+  "vix": 20.58,
   "us10y": {
     "yield_pct": 5.076,
     "prev_pct": 5.076,
@@ -35,15 +32,15 @@
     "signal": "FLAT"
   },
   "dxy": {
-    "last": 105.07,
-    "prev_close": 105.07,
-    "change_pct": -0.0,
+    "last": 105.21,
+    "prev_close": 105.08,
+    "change_pct": 0.13,
     "signal": "FLAT"
   },
   "macro_backdrop": {
-    "score": 0,
+    "score": -1,
     "read": "MIXED 中性",
-    "note": "ES+NQ+10Y+DXY+VIX 合成；±2 以上才定調"
+    "note": "ES+NQ+10Y+DXY+VIX 合成；±2 以上才定調；亞洲薄盤讀數，可信度打折"
   },
   "data_status": "OK"
 }

@@ -4,7 +4,7 @@
   "open": 27307.98,
   "high": 27747.08,
   "low": 27260.34,
-  "volume": 1303044000,
+  "volume": 11283510000,
   "prev_close": 27367.56,
   "change_pct": 0.89,
   "vxn": 26.46,
@@ -83,9 +83,7 @@
     "vol_pct_1y": 68.3,
     "r0_rule27_ref_pct": 2.185,
     "atr14_pct": 2.738,
-    "method": "A = c × ^VXN/√252；c 與 50% 區間 = 近 252 個已知交易日（隔日振幅÷隱含日波動）的中位數與 25/75 分位（Phase 3 V2b 核准）",
-    "stale": true,
-    "caveat": "⚠振幅序列末日 2026-12-03／^VXN 末日 2026-12-02 與指數 2026-12-03 不一致，本區塊不得當成當日引用"
+    "method": "A = c × ^VXN/√252；c 與 50% 區間 = 近 252 個已知交易日（隔日振幅÷隱含日波動）的中位數與 25/75 分位（Phase 3 V2b 核准）"
   },
   "recent_5": [
     {
@@ -126,7 +124,7 @@
       "high": 27747.08,
       "low": 27260.34,
       "close": 27610.99,
-      "volume": 1303044000
+      "volume": 11283510000
     }
   ],
   "symbol": "NDX",
@@ -149,20 +147,20 @@
       "change_pct": 3.02
     },
     "XLV": {
-      "close": 182.5,
+      "close": 182.52,
       "prev_close": 183.84,
-      "change_pct": -0.73
+      "change_pct": -0.72
     },
     "^TNX": {
       "close": 5.076,
       "prev_close": 5.076,
-      "change_pct": -0.0
+      "change_pct": 0.0
     }
   },
   "semis_daily": {
     "as_of": "2026-12-03",
     "basis": "^SOX",
-    "close": 10002.26,
+    "close": 10002.29,
     "prev_close": 9626.8,
     "change_pct": 3.9,
     "chg_5d_pct": 13.99,
