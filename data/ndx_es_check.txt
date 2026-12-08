@@ -1,49 +1,46 @@
 {
-  "checked_at": "2026-12-05 02:55",
+  "checked_at": "2026-12-08 07:07",
   "session": {
-    "label": "WEEKEND_CLOSED",
-    "note": "CME 週末休市（週五 17:00 至週日 18:00 ET）：此為前一交易日結算值，非即時"
+    "label": "ASIA_THIN",
+    "note": "亞洲薄盤：流動性低、反轉率高，僅供參考，21:00後須複查再執行"
   },
   "nq": {
-    "last": 26925.0,
-    "prev_close": 27105.5,
-    "change_pct": -0.67,
-    "signal": "BEARISH"
+    "last": 26702.5,
+    "prev_close": 26647.0,
+    "change_pct": 0.21,
+    "signal": "NEUTRAL"
   },
   "implied_ndx_open": {
-    "approx": 26925.1,
-    "index_prev_close": 26895.39,
-    "fut_at_prior_close": 26895.25,
-    "fut_pt_chg": 29.75,
+    "approx": 26661.7,
+    "index_prev_close": 26454.18,
+    "fut_at_prior_close": 26495.0,
+    "fut_pt_chg": 207.5,
     "method": "point_anchor",
     "note": "方案A：NQ=F點數錨定，基差已抵銷"
   },
-  "es_change_pct": -0.57,
+  "es_change_pct": 0.16,
   "soxx_semis": {
-    "last": 137.6,
-    "change_pct": -6.57
+    "last": 131.86,
+    "change_pct": -2.61,
+    "note": "ETF無夜盤，此為前一交易日資料（非即時）"
   },
-  "semi_vs_ndx": {
-    "divergence_pp": -5.9,
-    "read": "半導體領跌(輪動殺半導體)"
-  },
-  "vxn": 30.33,
+  "vxn": 32.44,
   "us10y": {
-    "yield_pct": 5.022,
-    "prev_pct": 5.076,
-    "change_bps": -5.4,
-    "signal": "DOWN_RISK_ON"
+    "yield_pct": 5.004,
+    "prev_pct": 5.022,
+    "change_bps": -1.8,
+    "signal": "FLAT"
   },
   "dxy": {
-    "last": 104.9,
-    "prev_close": 105.08,
-    "change_pct": -0.17,
+    "last": 104.67,
+    "prev_close": 104.73,
+    "change_pct": -0.05,
     "signal": "FLAT"
   },
   "macro_backdrop": {
-    "score": -2,
-    "read": "RISK_OFF 偏空",
-    "note": "NQ+ES+10Y+DXY+VXN 合成；±2 以上才定調"
+    "score": -1,
+    "read": "MIXED 中性",
+    "note": "NQ+ES+10Y+DXY+VXN 合成；±2 以上才定調；亞洲薄盤讀數，可信度打折"
   },
   "data_status": "OK"
 }

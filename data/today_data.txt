@@ -1,34 +1,34 @@
 {
-  "trade_date": "2026-12-04",
-  "close": 7297.07,
-  "open": 7351.69,
-  "high": 7372.14,
-  "low": 7269.2,
-  "volume": 3153024000,
-  "prev_close": 7405.98,
-  "change_pct": -1.47,
-  "vix": 21.67,
-  "ma5": 7370.65,
-  "ma20": 7358.0,
-  "ma50": 7560.99,
-  "ma200": 7367.26,
-  "rsi": 40.35,
-  "macd_hist": 21.03,
-  "macd_line": -66.98,
-  "signal": -88.01,
-  "bb_upper": 7698.5,
-  "bb_lower": 7017.49,
-  "bb_pct": 41.1,
-  "kd_k": 63.31,
-  "kd_d": 55.82,
+  "trade_date": "2026-12-07",
+  "close": 7222.54,
+  "open": 7259.1,
+  "high": 7265.63,
+  "low": 7200.67,
+  "volume": 5126310000,
+  "prev_close": 7297.07,
+  "change_pct": -1.02,
+  "vix": 23.26,
+  "ma5": 7346.21,
+  "ma20": 7350.28,
+  "ma50": 7550.57,
+  "ma200": 7368.83,
+  "rsi": 42.54,
+  "macd_hist": 13.51,
+  "macd_line": -71.11,
+  "signal": -84.63,
+  "bb_upper": 7695.94,
+  "bb_lower": 7004.62,
+  "bb_pct": 31.5,
+  "kd_k": 63.0,
+  "kd_d": 58.21,
   "breadth": {
-    "rsp_spy_ratio": 0.3019,
-    "chg_1d_pct": 1.45,
-    "chg_5d_pct": 0.67,
-    "vs_ma20_pct": 1.91,
+    "rsp_spy_ratio": 0.302,
+    "chg_1d_pct": 0.04,
+    "chg_5d_pct": 1.67,
+    "vs_ma20_pct": 1.81,
     "read": "廣度擴張（中小型股同步參與）",
     "note": "RSP(等權)/SPY(市值權重);升=廣度好,降=窄化。與指數方向背離時,指數漲勢品質打折",
-    "as_of": "2026-12-04"
+    "as_of": "2026-12-07"
   },
   "regime": {
     "base_5d_pullback": 61.81,
@@ -46,7 +46,7 @@
       "regime": "距 MA20 +/-3% 內（正常）",
       "pullback_5d": 60.32,
       "vs_base": -1.5,
-      "ext_pct": -0.83
+      "ext_pct": -1.74
     },
     "regime_avg_5d": 68.9,
     "regime_avg_vs_base": 7.1,
@@ -69,31 +69,23 @@
     }
   },
   "amplitude": {
-    "as_of": "2026-12-04",
-    "amp_forecast_pct": 1.058,
-    "amp_forecast_pts": 77.2,
+    "as_of": "2026-12-07",
+    "amp_forecast_pct": 1.136,
+    "amp_forecast_pts": 82.0,
     "band_50_pct": [
-      0.766,
-      1.367
+      0.822,
+      1.467
     ],
-    "implied_daily_pct": 1.365,
+    "implied_daily_pct": 1.465,
     "c": 0.775,
     "c_window": 252,
     "realized_vs_implied_63d": 0.77,
-    "vol_pct_1y": 84.9,
-    "r0_rule27_ref_pct": 1.383,
-    "atr14_pct": 1.79,
+    "vol_pct_1y": 86.9,
+    "r0_rule27_ref_pct": 1.371,
+    "atr14_pct": 1.775,
     "method": "A = c × ^VIX/√252；c 與 50% 區間 = 近 252 個已知交易日（隔日振幅÷隱含日波動）的中位數與 25/75 分位（Phase 3 V2b 核准）"
   },
   "recent_5": [
-    {
-      "date": "2026-11-30",
-      "open": 7328.27,
-      "high": 7372.7,
-      "low": 7304.94,
-      "close": 7344.73,
-      "volume": 6776830000
-    },
     {
       "date": "2026-12-01",
       "open": 7368.47,
@@ -124,30 +116,38 @@
       "high": 7372.14,
       "low": 7269.2,
       "close": 7297.07,
-      "volume": 3153024000
+      "volume": 4973020000
+    },
+    {
+      "date": "2026-12-07",
+      "open": 7259.1,
+      "high": 7265.63,
+      "low": 7200.67,
+      "close": 7222.54,
+      "volume": 5126310000
     }
   ],
   "market_state": {
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "state": "修正",
     "state_since": "2026-11-17",
-    "ma60": 7578.19,
+    "ma60": 7570.95,
     "above_ma60": false,
     "ma60_side_since": "2026-10-30",
     "ma60_cross": null,
-    "line_ma60": "季線（60 日線）7,578｜收盤在下方 -3.7%（自 10/30）｜季線近 5 日 -0.3%｜站回：收盤 > 7,578",
-    "dd_from_1y_high_pct": -6.67,
+    "line_ma60": "季線（60 日線）7,571｜收盤在下方 -4.6%（自 10/30）｜季線近 5 日 -0.3%｜站回：收盤 > 7,571",
+    "dd_from_1y_high_pct": -7.63,
     "high_1y": 7818.93,
-    "ma200": 7367.26,
-    "ma200_20d_chg_pct": 0.61,
+    "ma200": 7368.83,
+    "ma200_20d_chg_pct": 0.6,
     "ma200_falling": false,
-    "ma50_vs_ma200_pct": 2.63,
+    "ma50_vs_ma200_pct": 2.47,
     "death_cross": false,
     "levels": {
       "bear_if_close_le": 6255,
-      "bull_if_close_gt": 7515
+      "bull_if_close_gt": 7516
     },
-    "line": "市場狀態：修正（自 11/17）｜距一年高點 -6.7%、距 200 日線 -1.0%、200 日線仍上升（20 日 +0.6%）、50 日線高於 200 日線（+2.6%）",
+    "line": "市場狀態：修正（自 11/17）｜距一年高點 -7.6%、距 200 日線 -2.0%、200 日線仍上升（20 日 +0.6%）、50 日線高於 200 日線（+2.5%）",
     "note": "定義與 NDX 報告相同，由 SPX 自己的價格重播得出；狀態描述風險環境，不預測方向。歷史統計只在 NDX 上驗證過，SPX 尚未回測",
     "legend": [
       "狀態三種：多頭＝站穩 200 日線上方、離高點不到 8%；熊市＝在 200 日線下方，而且 200 日線開始往下或已從高點跌 20%；修正＝介於兩者之間（跌了一段，但長期趨勢還沒轉壞）",
@@ -155,62 +155,63 @@
       "狀態不預測明天漲跌，只說明現在的風險環境：熊市狀態下壞情況會深很多",
       "和 NDX 報告的狀態並排看：兩邊都轉弱＝整個大盤在跌；只有 NDX 轉弱＝主要是科技股在跌"
     ],
-    "line_levels": "狀態轉熊市：收盤 ≤ 6,255（距高點 −20%）或 200 日線下彎｜狀態回多頭：收盤 > 7,515（站上 200 日線 2% 以上且距高點不到 8%）"
+    "line_levels": "狀態轉熊市：收盤 ≤ 6,255（距高點 −20%）或 200 日線下彎｜狀態回多頭：收盤 > 7,516（站上 200 日線 2% 以上且距高點不到 8%）"
   },
   "symbol": "SPX",
-  "wilder_rsi": 44.68,
+  "wilder_rsi": 41.72,
   "rsi_method_divergence": {
-    "flag": false,
-    "cutler_chg": -2.44,
-    "wilder_chg": -4.78
+    "flag": true,
+    "cutler_chg": 2.19,
+    "wilder_chg": -2.97,
+    "note": "Cutler 與 Wilder RSI 當日變動方向相反：Cutler 可能受 14 日窗口滑出的大幅變動扭曲"
   },
   "sector_daily": {
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "SOXX": {
-      "close": 137.6,
-      "prev_close": 147.3,
-      "change_pct": -6.59
+      "close": 131.86,
+      "prev_close": 137.6,
+      "change_pct": -4.17
     },
     "SMH": {
-      "close": 440.79,
-      "prev_close": 469.17,
-      "change_pct": -6.05
+      "close": 423.32,
+      "prev_close": 440.79,
+      "change_pct": -3.96
     },
     "XLV": {
-      "close": 185.38,
-      "prev_close": 182.52,
-      "change_pct": 1.57
+      "close": 185.34,
+      "prev_close": 185.38,
+      "change_pct": -0.02
     },
     "^TNX": {
-      "close": 5.022,
-      "prev_close": 5.076,
-      "change_pct": -1.06
+      "close": 5.004,
+      "prev_close": 5.022,
+      "change_pct": -0.36
     },
     "QQQ": {
-      "close": 654.41,
-      "prev_close": 672.16,
-      "change_pct": -2.64
+      "close": 644.16,
+      "prev_close": 654.41,
+      "change_pct": -1.57
     }
   },
   "semis_daily": {
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "basis": "^SOX",
-    "close": 9362.48,
-    "prev_close": 10002.29,
-    "change_pct": -6.4,
-    "chg_5d_pct": 1.91,
-    "vs_ma20_pct": -2.51,
-    "vs_ma200_pct": -14.72,
-    "vs_index_pp": -4.93,
+    "close": 8991.85,
+    "prev_close": 9362.48,
+    "change_pct": -3.96,
+    "chg_5d_pct": -4.73,
+    "vs_ma20_pct": -6.17,
+    "vs_ma200_pct": -18.12,
+    "vs_index_pp": -2.94,
     "read": "半導體領跌（落後指數 ≥1.0pp）",
     "alt": {
       "SOXX": {
-        "close": 137.6,
-        "change_pct": -6.59
+        "close": 131.86,
+        "change_pct": -4.17
       },
       "SMH": {
-        "close": 440.79,
-        "change_pct": -6.05
+        "close": 423.32,
+        "change_pct": -3.96
       }
     },
     "missing": []
