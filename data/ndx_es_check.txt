@@ -1,49 +1,46 @@
 {
-  "checked_at": "2026-12-09 05:50",
+  "checked_at": "2026-12-10 09:43",
   "session": {
-    "label": "US_AFTERHOURS",
-    "note": "美股盤後：反映當日收盤後動向"
+    "label": "ASIA_THIN",
+    "note": "亞洲薄盤：流動性低、反轉率高，僅供參考，21:00後須複查再執行"
   },
   "nq": {
-    "last": 26423.25,
-    "prev_close": 26433.0,
-    "change_pct": -0.04,
+    "last": 26571.0,
+    "prev_close": 26642.5,
+    "change_pct": -0.27,
     "signal": "NEUTRAL"
   },
   "implied_ndx_open": {
-    "approx": 26421.9,
-    "index_prev_close": 26691.38,
-    "fut_at_prior_close": 26692.0,
-    "fut_pt_chg": -269.5,
+    "approx": 26553.2,
+    "index_prev_close": 26852.44,
+    "fut_at_prior_close": 26870.25,
+    "fut_pt_chg": -299.25,
     "method": "point_anchor",
     "note": "方案A：NQ=F點數錨定，基差已抵銷"
   },
-  "es_change_pct": 0.02,
+  "es_change_pct": -0.12,
   "soxx_semis": {
-    "last": 130.95,
-    "change_pct": -0.14
+    "last": 135.55,
+    "change_pct": -0.29,
+    "note": "ETF無夜盤，此為前一交易日資料（非即時）"
   },
-  "semi_vs_ndx": {
-    "divergence_pp": -0.1,
-    "read": "同步"
-  },
-  "vxn": 30.5,
+  "vxn": 28.87,
   "us10y": {
-    "yield_pct": 5.004,
+    "yield_pct": 4.937,
     "prev_pct": 5.004,
-    "change_bps": 0.0,
-    "signal": "FLAT"
+    "change_bps": -6.7,
+    "signal": "DOWN_RISK_ON"
   },
   "dxy": {
-    "last": 104.77,
-    "prev_close": 104.74,
-    "change_pct": 0.03,
+    "last": 104.85,
+    "prev_close": 104.7,
+    "change_pct": 0.14,
     "signal": "FLAT"
   },
   "macro_backdrop": {
-    "score": -1,
+    "score": 0,
     "read": "MIXED 中性",
-    "note": "NQ+ES+10Y+DXY+VXN 合成；±2 以上才定調"
+    "note": "NQ+ES+10Y+DXY+VXN 合成；±2 以上才定調；亞洲薄盤讀數，可信度打折"
   },
   "data_status": "OK"
 }

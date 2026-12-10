@@ -1,34 +1,34 @@
 {
-  "trade_date": "2026-12-08",
-  "close": 26691.38,
-  "open": 26560.38,
-  "high": 26785.72,
-  "low": 26456.17,
-  "volume": 8747100000,
-  "prev_close": 26454.18,
-  "change_pct": 0.9,
-  "vxn": 30.5,
-  "ma5": 27003.9,
-  "ma20": 27027.57,
-  "ma50": 28548.11,
-  "ma200": 28178.95,
-  "rsi": 48.03,
-  "macd_hist": 98.27,
-  "macd_line": -427.34,
-  "signal": -525.61,
-  "bb_upper": 28617.13,
-  "bb_lower": 25438.02,
-  "bb_pct": 39.4,
-  "kd_k": 62.6,
-  "kd_d": 60.1,
+  "trade_date": "2026-12-09",
+  "close": 26852.44,
+  "open": 26573.71,
+  "high": 26914.26,
+  "low": 26352.27,
+  "volume": 9044900000,
+  "prev_close": 26691.38,
+  "change_pct": 0.6,
+  "vxn": 28.87,
+  "ma5": 26900.88,
+  "ma20": 26983.16,
+  "ma50": 28478.37,
+  "ma200": 28188.33,
+  "rsi": 48.34,
+  "macd_hist": 98.52,
+  "macd_line": -402.46,
+  "signal": -500.98,
+  "bb_upper": 28538.06,
+  "bb_lower": 25428.25,
+  "bb_pct": 45.8,
+  "kd_k": 64.53,
+  "kd_d": 61.58,
   "breadth": {
-    "qqqe_qqq_ratio": 0.1741,
-    "chg_1d_pct": -0.02,
-    "chg_5d_pct": 1.6,
-    "vs_ma20_pct": 1.45,
+    "qqqe_qqq_ratio": 0.1743,
+    "chg_1d_pct": 0.12,
+    "chg_5d_pct": 1.24,
+    "vs_ma20_pct": 1.46,
     "read": "廣度擴張（中小型股同步參與）",
     "note": "QQQE(等權NDX)/QQQ(市值權重);升=廣度好,降=窄化。科技股權重極集中,窄化時指數強度打折更明顯",
-    "as_of": "2026-12-08"
+    "as_of": "2026-12-09"
   },
   "regime": {
     "base_5d_pullback": 57.25,
@@ -46,7 +46,7 @@
       "regime": "距 MA20 +/-3% 內（正常）",
       "pullback_5d": 53.48,
       "vs_base": -3.8,
-      "ext_pct": -1.24
+      "ext_pct": -0.48
     },
     "regime_avg_5d": 66.5,
     "regime_avg_vs_base": 9.2,
@@ -69,31 +69,23 @@
     }
   },
   "amplitude": {
-    "as_of": "2026-12-08",
-    "amp_forecast_pct": 1.631,
-    "amp_forecast_pts": 435.4,
+    "as_of": "2026-12-09",
+    "amp_forecast_pct": 1.544,
+    "amp_forecast_pts": 414.6,
     "band_50_pct": [
-      1.24,
-      2.083
+      1.173,
+      1.973
     ],
-    "implied_daily_pct": 1.921,
+    "implied_daily_pct": 1.819,
     "c": 0.849,
     "c_window": 252,
-    "realized_vs_implied_63d": 0.81,
-    "vol_pct_1y": 91.3,
-    "r0_rule27_ref_pct": 2.04,
-    "atr14_pct": 2.683,
+    "realized_vs_implied_63d": 0.82,
+    "vol_pct_1y": 84.9,
+    "r0_rule27_ref_pct": 2.11,
+    "atr14_pct": 2.626,
     "method": "A = c × ^VXN/√252；c 與 50% 區間 = 近 252 個已知交易日（隔日振幅÷隱含日波動）的中位數與 25/75 分位（Phase 3 V2b 核准）"
   },
   "recent_5": [
-    {
-      "date": "2026-12-02",
-      "open": 27374.31,
-      "high": 27511.23,
-      "low": 27202.12,
-      "close": 27367.56,
-      "volume": 8325980000
-    },
     {
       "date": "2026-12-03",
       "open": 27307.98,
@@ -125,57 +117,65 @@
       "low": 26456.17,
       "close": 26691.38,
       "volume": 8747100000
+    },
+    {
+      "date": "2026-12-09",
+      "open": 26573.71,
+      "high": 26914.26,
+      "low": 26352.27,
+      "close": 26852.44,
+      "volume": 9044900000
     }
   ],
   "symbol": "NDX",
-  "wilder_rsi": 44.38,
+  "wilder_rsi": 45.77,
   "rsi_method_divergence": {
     "flag": false,
-    "cutler_chg": 2.77,
-    "wilder_chg": 2.02
+    "cutler_chg": 0.31,
+    "wilder_chg": 1.39
   },
   "sector_daily": {
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "SOXX": {
-      "close": 130.95,
-      "prev_close": 131.86,
-      "change_pct": -0.69
+      "close": 135.55,
+      "prev_close": 130.95,
+      "change_pct": 3.51
     },
     "SMH": {
-      "close": 422.91,
-      "prev_close": 423.32,
-      "change_pct": -0.1
+      "close": 435.76,
+      "prev_close": 422.91,
+      "change_pct": 3.04
     },
     "XLV": {
-      "close": 185.1,
-      "prev_close": 185.34,
-      "change_pct": -0.13
+      "close": 183.81,
+      "prev_close": 185.1,
+      "change_pct": -0.7
     },
     "^TNX": {
-      "close": 5.004,
+      "close": 4.937,
       "prev_close": 5.004,
-      "change_pct": 0.0
+      "change_pct": -1.34
     }
   },
   "semis_daily": {
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "basis": "^SOX",
-    "close": 8933.82,
-    "prev_close": 8991.85,
-    "change_pct": -0.65,
-    "chg_5d_pct": -9.61,
-    "vs_ma20_pct": -6.24,
-    "vs_ma200_pct": -18.67,
-    "vs_index_pp": -1.55,
-    "read": "半導體領跌（落後指數 ≥1.0pp）",
+    "close": 9228.14,
+    "prev_close": 8933.82,
+    "change_pct": 3.29,
+    "chg_5d_pct": -4.14,
+    "vs_ma20_pct": -2.76,
+    "vs_ma200_pct": -16.03,
+    "vs_index_pp": 2.69,
+    "read": "半導體領漲（領先指數 ≥1.0pp）",
     "alt": {
       "SOXX": {
-        "close": 130.95,
-        "change_pct": -0.69
+        "close": 135.55,
+        "change_pct": 3.51
       },
       "SMH": {
-        "close": 422.91,
-        "change_pct": -0.1
+        "close": 435.76,
+        "change_pct": 3.04
       }
     },
     "missing": []
