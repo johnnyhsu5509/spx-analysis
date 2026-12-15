@@ -1,48 +1,43 @@
 {
-  "checked_at": "2026-12-12 11:10",
+  "checked_at": "2026-12-15 15:26",
   "session": {
-    "label": "WEEKEND_CLOSED",
-    "note": "CME 週末休市（週五 17:00 至週日 18:00 ET）：此為前一交易日結算值，非即時"
+    "label": "EUROPE",
+    "note": "歐洲盤：中等可信度，開盤前再確認"
   },
   "nq": {
-    "last": 26322.5,
-    "prev_close": 25822.5,
-    "change_pct": 1.94,
-    "signal": "BULLISH"
+    "last": 26251.0,
+    "prev_close": 26406.5,
+    "change_pct": -0.59,
+    "signal": "BEARISH"
   },
   "implied_ndx_open": {
-    "approx": 26274.3,
-    "index_prev_close": 26312.85,
-    "fut_at_prior_close": 26361.0,
-    "fut_pt_chg": -38.5,
-    "method": "point_anchor",
-    "note": "方案A：NQ=F點數錨定，基差已抵銷"
+    "approx": 25864.0,
+    "index_prev_close": 26017.21,
+    "method": "pct_fallback_degraded",
+    "note": "近似值(以NQ=F%套現貨前收，未扣基差)——錨點抓取失敗時的降級模式"
   },
-  "es_change_pct": 0.57,
+  "es_change_pct": -1.1,
   "soxx_semis": {
-    "last": 133.75,
-    "change_pct": 4.82
+    "last": 130.21,
+    "change_pct": -0.25,
+    "note": "ETF無夜盤，此為前一交易日資料（非即時）"
   },
-  "semi_vs_ndx": {
-    "divergence_pp": 2.88,
-    "read": "半導體領漲"
-  },
-  "vxn": 31.02,
+  "vxn": 31.97,
   "us10y": {
-    "yield_pct": 4.883,
-    "prev_pct": 4.929,
-    "change_bps": -4.6,
-    "signal": "DOWN_RISK_ON"
+    "yield_pct": 4.855,
+    "prev_pct": 4.859,
+    "change_bps": -0.4,
+    "signal": "FLAT"
   },
   "dxy": {
-    "last": 105.51,
-    "prev_close": 105.63,
-    "change_pct": -0.12,
+    "last": 105.92,
+    "prev_close": 105.97,
+    "change_pct": -0.06,
     "signal": "FLAT"
   },
   "macro_backdrop": {
-    "score": 2,
-    "read": "RISK_ON 偏多",
+    "score": -3,
+    "read": "RISK_OFF 偏空",
     "note": "NQ+ES+10Y+DXY+VXN 合成；±2 以上才定調"
   },
   "data_status": "OK"
