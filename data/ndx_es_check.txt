@@ -1,44 +1,46 @@
 {
-  "checked_at": "2026-12-15 15:26",
+  "checked_at": "2026-12-16 09:30",
   "session": {
-    "label": "EUROPE",
-    "note": "歐洲盤：中等可信度，開盤前再確認"
+    "label": "ASIA_THIN",
+    "note": "亞洲薄盤：流動性低、反轉率高，僅供參考，21:00後須複查再執行"
   },
   "nq": {
-    "last": 26251.0,
-    "prev_close": 26406.5,
-    "change_pct": -0.59,
-    "signal": "BEARISH"
+    "last": 26325.25,
+    "prev_close": 26303.75,
+    "change_pct": 0.08,
+    "signal": "NEUTRAL"
   },
   "implied_ndx_open": {
-    "approx": 25864.0,
-    "index_prev_close": 26017.21,
-    "method": "pct_fallback_degraded",
-    "note": "近似值(以NQ=F%套現貨前收，未扣基差)——錨點抓取失敗時的降級模式"
+    "approx": 25955.1,
+    "index_prev_close": 25951.63,
+    "fut_at_prior_close": 26321.75,
+    "fut_pt_chg": 3.5,
+    "method": "point_anchor",
+    "note": "方案A：NQ=F點數錨定，基差已抵銷"
   },
-  "es_change_pct": -1.1,
+  "es_change_pct": 0.12,
   "soxx_semis": {
-    "last": 130.21,
-    "change_pct": -0.25,
+    "last": 128.4,
+    "change_pct": 0.48,
     "note": "ETF無夜盤，此為前一交易日資料（非即時）"
   },
-  "vxn": 31.97,
+  "vxn": 32.04,
   "us10y": {
-    "yield_pct": 4.855,
+    "yield_pct": 4.839,
     "prev_pct": 4.859,
-    "change_bps": -0.4,
+    "change_bps": -2.0,
     "signal": "FLAT"
   },
   "dxy": {
-    "last": 105.92,
-    "prev_close": 105.97,
-    "change_pct": -0.06,
-    "signal": "FLAT"
+    "last": 106.27,
+    "prev_close": 106.0,
+    "change_pct": 0.26,
+    "signal": "UP_RISK_OFF"
   },
   "macro_backdrop": {
-    "score": -3,
+    "score": -2,
     "read": "RISK_OFF 偏空",
-    "note": "NQ+ES+10Y+DXY+VXN 合成；±2 以上才定調"
+    "note": "NQ+ES+10Y+DXY+VXN 合成；±2 以上才定調；亞洲薄盤讀數，可信度打折"
   },
   "data_status": "OK"
 }
