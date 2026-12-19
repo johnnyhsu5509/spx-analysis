@@ -1,44 +1,44 @@
 {
-  "checked_at": "2026-12-18 00:39",
+  "checked_at": "2026-12-19 00:33",
   "session": {
-    "label": "US_REGULAR",
-    "note": "美股盤中：即時讀數"
+    "label": "WEEKEND_CLOSED",
+    "note": "CME 週末休市（週五 17:00 至週日 18:00 ET）：此為前一交易日結算值，非即時"
   },
   "es": {
-    "last": 7236.5,
-    "prev_close": 7072.0,
-    "change_pct": 2.33,
+    "last": 7373.0,
+    "prev_close": 7231.75,
+    "change_pct": 1.95,
     "signal": "BULLISH"
   },
   "implied_spx_open": {
-    "approx": 7175.9,
+    "approx": 7299.6,
     "method": "point_anchor",
     "note": "方案A：ES點數錨定，基差已抵銷",
-    "spx_prev_close": 7196.6,
-    "es_at_prior_close": 7257.25,
-    "es_pt_chg": -20.75
+    "spx_prev_close": 7301.33,
+    "es_at_prior_close": 7374.75,
+    "es_pt_chg": -1.75
   },
-  "nq_change_pct": 2.53,
+  "nq_change_pct": 2.55,
   "soxx_semis": {
-    "last": 148.78,
-    "change_pct": 7.89
+    "last": 148.74,
+    "change_pct": 3.08
   },
   "semi_vs_spx": {
-    "divergence_pp": 5.56,
+    "divergence_pp": 1.13,
     "read": "半導體領漲"
   },
-  "vix": 20.38,
+  "vix": 17.39,
   "us10y": {
-    "yield_pct": 4.971,
-    "prev_pct": 4.895,
-    "change_bps": 7.6,
-    "signal": "UP_RISK_OFF"
+    "yield_pct": 4.979,
+    "prev_pct": 4.971,
+    "change_bps": 0.8,
+    "signal": "FLAT"
   },
   "dxy": {
-    "last": 106.03,
-    "prev_close": 106.49,
-    "change_pct": -0.43,
-    "signal": "DOWN_RISK_ON"
+    "last": 106.44,
+    "prev_close": 105.97,
+    "change_pct": 0.45,
+    "signal": "UP_RISK_OFF"
   },
   "macro_backdrop": {
     "score": 1,
