@@ -1,47 +1,47 @@
 {
-  "checked_at": "2026-12-19 00:33",
+  "checked_at": "2026-12-22 02:42",
   "session": {
-    "label": "WEEKEND_CLOSED",
-    "note": "CME 週末休市（週五 17:00 至週日 18:00 ET）：此為前一交易日結算值，非即時"
+    "label": "US_REGULAR",
+    "note": "美股盤中：即時讀數"
   },
   "nq": {
-    "last": 28126.0,
-    "prev_close": 27426.25,
-    "change_pct": 2.55,
-    "signal": "BULLISH"
+    "last": 28134.5,
+    "prev_close": 28281.25,
+    "change_pct": -0.52,
+    "signal": "BEARISH"
   },
   "implied_ndx_open": {
-    "approx": 27814.0,
-    "index_prev_close": 27826.76,
-    "fut_at_prior_close": 28138.75,
-    "fut_pt_chg": -12.75,
+    "approx": 27860.7,
+    "index_prev_close": 27897.92,
+    "fut_at_prior_close": 28171.75,
+    "fut_pt_chg": -37.25,
     "method": "point_anchor",
     "note": "方案A：NQ=F點數錨定，基差已抵銷"
   },
-  "es_change_pct": 1.95,
+  "es_change_pct": 0.32,
   "soxx_semis": {
-    "last": 148.74,
-    "change_pct": 3.08
+    "last": 147.52,
+    "change_pct": -0.65
   },
   "semi_vs_ndx": {
-    "divergence_pp": 0.53,
+    "divergence_pp": -0.13,
     "read": "同步"
   },
-  "vxn": 23.53,
+  "vxn": 22.7,
   "us10y": {
-    "yield_pct": 4.979,
-    "prev_pct": 4.971,
-    "change_bps": 0.8,
-    "signal": "FLAT"
-  },
-  "dxy": {
-    "last": 106.44,
-    "prev_close": 105.97,
-    "change_pct": 0.45,
+    "yield_pct": 5.01,
+    "prev_pct": 4.979,
+    "change_bps": 3.1,
     "signal": "UP_RISK_OFF"
   },
+  "dxy": {
+    "last": 106.24,
+    "prev_close": 106.35,
+    "change_pct": -0.11,
+    "signal": "FLAT"
+  },
   "macro_backdrop": {
-    "score": 1,
+    "score": -1,
     "read": "MIXED 中性",
     "note": "NQ+ES+10Y+DXY+VXN 合成；±2 以上才定調"
   },
