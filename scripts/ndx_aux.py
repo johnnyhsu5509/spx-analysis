@@ -181,7 +181,7 @@ def rule_compare(c, ma50, ma200, who='NDX', since=SPLIT):
     r = c.pct_change()
     keep = c.index.strftime('%Y-%m-%d') > since
     cum = lambda e: (float((1 + r[keep] * pd.Series(e, index=c.index).shift(2)[keep]).prod()) - 1) * 100
-    a, b = cum(cur), cum(sh)
+    a, b = round(cum(cur), 1) + 0.0, round(cum(sh), 1) + 0.0
     pa, pb = round(cur[-1] * 100), round(sh[-1] * 100)
     line = (f"兩套水位比較（{who} 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）："
             f"現行 {a:+.1f}%｜影子 {b:+.1f}%｜影子{'領先' if b >= a else '落後'} {abs(b - a):.1f} 個百分點｜目前 現行 {pa}%／影子 {pb}%")
