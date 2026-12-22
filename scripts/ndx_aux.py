@@ -153,6 +153,42 @@ def regime_shadow(c, ma50, ma200):
                        '狀態不預測明天漲跌，只說明現在的風險環境：熊市狀態下壞情況會深很多']}
 
 
+SPLIT = '2026-11-25'
+
+
+def rule_compare(c, ma50, ma200, who='NDX', since=SPLIT):
+    """現行水位（prc-014）vs 影子水位：自 11/26 報告開始記錄影子起（以 11/25 收盤為起點）的累計報酬。
+    2026-12-19 Johnny 要求加進每日簡報；只是比較，不改任何規則。判定式照 position_level 與 regime_shadow 重播；
+    t 日收盤訊號、t+1 日收盤執行；空出的部位不計利息，不含股息與交易成本。"""
+    cur, sh, half = [], [], None
+    for i in range(len(c)):
+        m, x = ma200.iloc[i], float(c.iloc[i])
+        if m != m:
+            cur.append(1.0)
+            sh.append(1.0)
+            continue
+        m = float(m)
+        down = m < float(ma200.iloc[i - 20]) if ma200.iloc[i - 20] == ma200.iloc[i - 20] else False
+        death = float(ma50.iloc[i]) < m
+        if half is None:
+            half = x < m
+        if x < m * (1 - BUF):
+            half = True
+        elif x > m * (1 + BUF):
+            half = False
+        cur.append(1.0 if x > m else .5)
+        sh.append(.25 if (half and x < m and (down or death)) else .5 if half else 1.0)
+    r = c.pct_change()
+    keep = c.index.strftime('%Y-%m-%d') > since
+    cum = lambda e: (float((1 + r[keep] * pd.Series(e, index=c.index).shift(2)[keep]).prod()) - 1) * 100
+    a, b = cum(cur), cum(sh)
+    pa, pb = round(cur[-1] * 100), round(sh[-1] * 100)
+    line = (f"兩套水位比較（{who} 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）："
+            f"現行 {a:+.1f}%｜影子 {b:+.1f}%｜影子{'領先' if b >= a else '落後'} {abs(b - a):.1f} 個百分點｜目前 現行 {pa}%／影子 {pb}%")
+    return {'since': since, 'as_of': str(c.index[-1].date()), 'days': int(keep.sum()), 'current_pct': round(a, 2), 'shadow_pct': round(b, 2),
+            'diff_pp': round(b - a, 2), 'current_now': pa, 'shadow_now': pb, 'line': line}
+
+
 def market_state(c):
     """只有狀態標籤、不含影子水位（SPX 報告用，2026-11-26）。定義同 regime_shadow；歷史統計只在 NDX 上驗證過。"""
     r = regime_shadow(c, c.rolling(50).mean(), c.rolling(200).mean())
@@ -162,6 +198,11 @@ def market_state(c):
     bear, bull = round(r['high_1y'] * 0.8), round(max(r['ma200'] * (1 + BUF), r['high_1y'] * 0.92))
     r['levels'] = {'bear_if_close_le': bear, 'bull_if_close_gt': bull}
     r['line_levels'] = f"狀態轉熊市：收盤 ≤ {bear:,}（距高點 −20%）或 200 日線下彎｜狀態回多頭：收盤 > {bull:,}（站上 200 日線 2% 以上且距高點不到 8%）"
+    try:
+        cmp = rule_compare(c, c.rolling(50).mean(), c.rolling(200).mean(), 'SPX')
+        r['rule_compare'], r['line_compare'] = cmp, cmp['line']
+    except Exception:
+        pass
     r['note'] = '定義與 NDX 報告相同，由 SPX 自己的價格重播得出；狀態描述風險環境，不預測方向。歷史統計只在 NDX 上驗證過，SPX 尚未回測'
     r['legend'] = [lg[0], lg[1], lg[4], '和 NDX 報告的狀態並排看：兩邊都轉弱＝整個大盤在跌；只有 NDX 轉弱＝主要是科技股在跌']
     return r
@@ -257,6 +298,11 @@ def build(td, spx=None):
     facts['stale'] = stale
     try:
         shadow = regime_shadow(c, ma[50], ma[200])
+        try:
+            cmp = rule_compare(c, ma[50], ma[200])
+            shadow['rule_compare'], shadow['line_compare'] = cmp, cmp['line']
+        except Exception as ex:
+            stale.append(f'rule_compare:{type(ex).__name__}')
     except Exception as ex:
         shadow = None
         stale.append(f'regime_shadow:{type(ex).__name__}')
