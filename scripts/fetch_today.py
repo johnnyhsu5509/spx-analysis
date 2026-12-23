@@ -639,6 +639,10 @@ if not spx_close.empty:
     result["rsi_method_divergence"] = wilder.divergence(100 - 100 / (1 + gain / loss), wilder_s)
     result["sector_daily"] = _sector_daily([str(d.date()) for d in raw_spx.index[-2:]])
     result["semis_daily"] = _semis_daily([str(d.date()) for d in raw_spx.index[-2:]], change_pct)
+    # 最近幾個交易日（最多 15，視抓到的歷史長度，通常約 7）的收盤與 MA200：漏跑日補判水位用（2026-12-23，mech_lib.missed_report）；只供提醒，不改今日水位判定
+    _m200 = spx_close.rolling(200).mean()
+    result["gate_levels"] = [{"date": str(d.date()), "close": round(float(spx_close[d]), 2), "ma200": round(float(_m200[d]), 2)}
+                             for d in raw_spx.index[-15:] if _m200[d] == _m200[d]]
 
 if not result or not result.get("trade_date"):
     print("FETCH FAILED: no trade_date computed; %s left UNCHANGED" % OUTFILE)

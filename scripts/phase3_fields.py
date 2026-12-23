@@ -16,7 +16,7 @@ today_data 的 trade_date 必須等於 last_analysis 的資料基準日，否則
 import argparse
 import os
 
-from mech_lib import (add_switch_event, amp_hit_rate, holding_action, inject_banner, inject_position, ld, position_html, position_state,
+from mech_lib import (add_switch_event, amp_hit_rate, apply_missed, holding_action, inject_banner, inject_position, ld, position_html, position_state,
                       seed_position, semis_for, semis_ref, summary_line, sv)
 from mech_lib import ndx_gate as ndx_gate_core
 
@@ -45,6 +45,7 @@ def build(symbol, docs, td, event_day=None, event_note='', ndx_td_files=NDX_TD):
     if old is None:
         raise SystemExit(f"{cfg['last']} 沒有 position_level，{cfg['track']} 也沒有 position_gate.events：先登記 rule59 的起算日")
     la['position_level'] = position_state(old, td['close'], td['ma200'], day)
+    apply_missed(la, old, td.get('gate_levels'), cfg['name'])
     la['amp_hit_rate'] = amp_hit_rate(tr['amp_track']['entries'])
     if event_day is not None:
         la['event_day'] = {'is_event_day': event_day, 'note': event_note}
@@ -99,7 +100,7 @@ def main(argv=None):
             patch_html(a.symbol, h, la)
     sv(a.report, {'symbol': a.symbol, 'applied': a.apply, 'html': a.html if a.apply else [], 'holding_action': la['holding_action'],
                   'summary_line': la['summary_line'], 'position_level': la['position_level'], 'amp_hit_rate': la['amp_hit_rate'],
-                  'event_day': la['event_day']})
+                  'event_day': la['event_day'], 'missed_days': (la.get('missed_days') or {}).get('text')})
     return la
 
 

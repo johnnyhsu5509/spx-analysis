@@ -73,7 +73,9 @@ class NewFieldsTest(unittest.TestCase):
     def test_appended_after_existing_fields(self):
         for sym, d in self.out.items():
             with self.subTest(sym=sym):
-                self.assertEqual(list(d)[-4:], NEW_FIELDS + ["semis_daily"])
+                self.assertEqual(list(d)[-5:], NEW_FIELDS + ["semis_daily", "gate_levels"])
+                last = d["gate_levels"][-1]
+                self.assertEqual((last["date"], last["close"], last["ma200"]), (d["trade_date"], d["close"], d["ma200"]))
 
     def test_wilder_matches_reference(self):
         for sym, ticker in (("spx", "^GSPC"), ("ndx", "^NDX")):

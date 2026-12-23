@@ -59,6 +59,15 @@ def next_bday(d):
     return session_on_or_after((datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).isoformat())
 
 
+def sessions_between(a, b):
+    """a、b 之間（兩端都不含）的美股交易日。"""
+    out, d = [], next_bday(a)
+    while d < b:
+        out.append(d)
+        d = next_bday(d)
+    return out
+
+
 def md(d):
     t = datetime.date.fromisoformat(d[:10])
     return f'{t.month}/{t.day}'
@@ -274,9 +283,11 @@ def banner_html(la):
     rate = f"{h['hits']}/{h['n']} ＝ {h['rate_pct']}%（{h['date_from']}～{h['date_to']}）" if h['n'] else '尚無樣本'
     sub = f"振幅預報命中率（A 的 50% 區間）：{rate}；{h['note']}"
     ha = la.get('holding_action')
-    top = ''
+    ms = la.get('missed_days')
+    warn = f'<div style="font-size:14px;font-weight:700;color:#ffb74d;margin-bottom:6px">{html.escape(ms["text"], quote=False)}</div>\n' if ms else ''
+    top = warn
     if ha:
-        top = (f'<div style="font-size:17px;font-weight:700;color:#00e5ff;margin-bottom:6px">{html.escape(ha["text"], quote=False)}</div>\n'
+        top = (f'<div style="font-size:17px;font-weight:700;color:#00e5ff;margin-bottom:6px">{html.escape(ha["text"], quote=False)}</div>\n{warn}'
                f'<div style="font-size:13px;margin-bottom:6px">{html.escape(ha["new_long"], quote=False)}</div>\n')
         if ha.get('semis_ref'):
             top += f'<div style="font-size:12px;color:#9e9e9e;margin-bottom:8px">{html.escape(ha["semis_ref"], quote=False)}</div>\n'
@@ -395,6 +406,57 @@ def add_switch_event(tr, pl, name):
     ev.append({'date': pl['basis_date'], 'from': '半倉' if pl['state'] == '正常' else '正常', 'to': pl['state'], 'close': pl['close'],
                'ma200': pl['ma200'], 'note': f"{name} 收 {pl['close']:,.2f} 與 MA200 {pl['ma200']:,.2f}（{pl['pct']:+.2f}%）；t+1 美股收盤執行"})
     return True
+
+
+def missed_report(old, pl, levels, name):
+    """漏跑日提醒（2026-12-23）：前一份報告的資料日 old['basis_date'] 與這次 pl['basis_date'] 之間沒有產生報告的收盤，
+    用 today_data 的 gate_levels（當天收盤與 MA200，prc-014 同一判定式）補判水位。沒有漏跑回傳 None。
+    只產生提醒文字：不改 position_level、不補寫 position_gate.events（切換日仍記實際偵測到的那天）。
+    和帳本的 gap_days 不同：gap_days 是「沒有預測可判的那天」，這裡是「沒有出報告的那個收盤」。"""
+    day = pl['basis_date']
+    if not old or not old.get('basis_date') or old['basis_date'] >= day:
+        return None
+    days = sessions_between(old['basis_date'], day)
+    if not days:
+        return None
+    lv = {x['date']: x for x in levels or []}
+    rows = [{**lv[d], 'state': '正常' if lv[d]['close'] > lv[d]['ma200'] else '半倉'} if d in lv else {'date': d, 'state': None} for d in days]
+    out = {'as_of': day, 'prev_basis': old['basis_date'], 'days': rows, 'late_sessions': 0}
+    head = f"⚠ 漏跑提醒：{'、'.join(md(d) for d in days)} 收盤沒有產生 {name} 報告。"
+    lack = [r['date'] for r in rows if r['state'] is None]
+    if lack:
+        out['late_sessions'] = None
+        out['text'] = head + f"{'、'.join(md(d) for d in lack)} 查無當天收盤或 MA200，無法補判水位，請人工確認（可能是臨時休市或資料缺）。"
+        return out
+    seq = [old['state']] + [r['state'] for r in rows]
+    flips = [i for i in range(1, len(seq)) if seq[i] != seq[i - 1]]
+    if pl['state'] == old['state']:
+        body = (f"補判：{'、'.join(md(rows[i - 1]['date']) + ' 轉為' + seq[i] for i in flips)}，"
+                f"{'今天又回到' if seq[-1] != pl['state'] else '目前是'}{pl['state']}，和前一份報告相同，今天不用動作。" if flips
+                else f"補判：那幾天水位都是{pl['state']}，和前一份報告相同，動作不受影響。")
+    elif seq[-1] == pl['state']:
+        r = rows[flips[-1] - 1]
+        n = out['late_sessions'] = len(rows) - flips[-1] + 1
+        body = f"補判：{md(r['date'])} 收 {r['close']:,.2f} 已{'站回' if pl['state'] == '正常' else '跌破'} MA200 {r['ma200']:,.2f}，"
+        if name == 'NDX':
+            body += (f"原應於 {md(next_bday(r['date']))} 收盤{'加回 100%' if pl['state'] == '正常' else '減到 50%'}；"
+                     f"到 {md(day)} 收盤才偵測到，改於 {md(next_bday(day))} 收盤執行，晚了 {n} 個交易日。")
+        else:   # SPX 水位只描述 SPX 自己，不寫成倉位動作（科技籃一律跟 NDX）
+            body += f"{name} 自身水位應從那天起算{pl['state']}，到 {md(day)} 收盤才偵測到，晚了 {n} 個交易日（科技籃倉位跟 NDX，不看這一行）。"
+        body += f"帳本切換日仍記 {md(day)}。"
+    else:
+        body = f"補判：那幾天水位{'最後' if flips else '都'}是{seq[-1]}，今天才切換，訊號沒有延誤。"
+    out['text'] = head + body
+    return out
+
+
+def apply_missed(la, old, levels, name):
+    """把漏跑提醒寫進 last_analysis 的 missed_days；沒有漏跑就移除舊的，同一資料日重跑則保留原本那份。"""
+    pl, had = la['position_level'], la.pop('missed_days', None)
+    m = had if old and old.get('basis_date') == pl['basis_date'] and had and had.get('as_of') == pl['basis_date'] else missed_report(old, pl, levels, name)
+    if m:
+        la['missed_days'] = m
+    return m
 
 
 def semis_for(td, alt_tds=()):

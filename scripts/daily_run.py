@@ -11,6 +11,8 @@ NDX 的 SPX 對照預設讀 --out 裡的 last_analysis.json（影子模式），
 holding_action 與 rating 開頭，HTML 頁首依序為 動作句 → 新增多單 → 半導體參考 → 摘要行。這一籃一律看 NDX 閘門：NDX 報告用自己的
 position_level；SPX 報告依序用 --docs 的 ndx_last_analysis.json（基準日相符）→ --ndx-today 檔（預設 scripts／data 的 ndx_today_data.txt）→
 沿用前一日水位並註明資料落後。水位判定式不變（prc-014）；切換或半倉不停下，切換日補寫 position_gate.events。
+
+漏跑日提醒（2026-12-23）：前一份報告到這次之間有交易日沒出報告時，動作句下面多一行橘字，補判那幾天的水位並寫明訊號晚了幾天（missed_days）。
 """
 import argparse
 import glob
@@ -22,7 +24,7 @@ import ndx_last_mech
 import render_ndx_html
 import render_spx_html
 import spx_daily_mech
-from mech_lib import add_switch_event, apply_holding, ld, ndx_gate, sv
+from mech_lib import add_switch_event, apply_holding, apply_missed, ld, ndx_gate, sv
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NDX_TD = (os.path.join(REPO, 'scripts', 'ndx_today_data.txt'), os.path.join(REPO, 'data', 'ndx_today_data.txt'))
@@ -35,6 +37,7 @@ def holding(a, ledgers, td):
     la = ledgers[last]
     pl = la['position_level']
     add_switch_event(ledgers[track], pl, name)
+    apply_missed(la, ld(os.path.join(a.docs, last)).get('position_level'), td.get('gate_levels'), name)
     alts = []
     if a.symbol == 'ndx':
         gate, note = pl, ''
@@ -74,12 +77,13 @@ def run(a):
         day = last['ndx_last_analysis.json']['trade_date']
         render = render_ndx_html.render
     ha, switched = holding(a, ledgers, td)
+    missed = ledgers['last_analysis.json' if a.symbol == 'spx' else 'ndx_last_analysis.json'].get('missed_days')
     tag = day.replace('-', '')
     head = render_spx_html.head_from(a.head_from or latest_report(a.docs, a.symbol, tag), day)
     page = render(ledgers, td, nar, head)
     name = f'{a.symbol}-analysis-{tag}.html'
     report.update(html=name, html_bytes=len(page.encode('utf-8')), wrote=a.out, holding_action=ha['text'], new_long=ha['new_long'],
-                  semis_ref=ha['semis_ref'], position_switched=switched)
+                  semis_ref=ha['semis_ref'], position_switched=switched, missed_days=missed['text'] if missed else None)
     if a.out:
         os.makedirs(os.path.join(a.out, a.symbol), exist_ok=True)
         for f, o in ledgers.items():
