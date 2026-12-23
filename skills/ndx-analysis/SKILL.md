@@ -108,7 +108,7 @@ repo 與 SPX 系統共用：`https://github.com/johnnyhsu5509/spx-analysis`
 - `spx_news`：SPX 同一資料日的新聞檢索（Step 1.6 用）；SPX 還沒跑就是 null
 - 每條序列都截到資料日為止（週日晚間期貨盤的新列不會被當成資料日的值）；`facts.stale` 列出沒更新到資料日的序列，**有列出的就寫進 `data_quality`，不得當成當日值**
 
-排程執行順序：`fetch_today.py --symbol ndx` → `check_duplicate.py --symbol ndx` → `ndx_aux.py` → 新聞檢索 → 寫敘事 JSON（格式照 `scripts\_ndx_narrative_*.json` 最近一份）→ `daily_run.py --symbol ndx --docs docs --today scripts\ndx_today_data.txt --aux scripts\ndx_aux.json --narrative 檔`（先不加 `--out` 試跑，再加 `--out docs` 正式寫入）→ commit、push。
+排程執行順序：`fetch_today.py --symbol ndx` → `check_duplicate.py --symbol ndx` → `ndx_aux.py` → 新聞檢索 → 寫敘事 JSON（`last_analysis` 只放 Step 3 列的欄位；`track`、`pnl` 等其他區塊照 `docs\run_slimming.md` 的 NDX 清單。12/23 以前的 `scripts\_ndx_narrative_*.json` 是舊格式，**不要照抄**裡面的 `predictions`、`breadth`、`macro`、`spx_cross_check`、`html` 長文）→ `daily_run.py --symbol ndx --docs docs --today scripts\ndx_today_data.txt --aux scripts\ndx_aux.json --narrative 檔`（先不加 `--out` 試跑，再加 `--out docs` 正式寫入）→ commit、push。
 
 ### Step 1.4 —【硬規則・rule33】指標口徑一致性
 
