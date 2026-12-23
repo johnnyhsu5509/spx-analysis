@@ -11,7 +11,7 @@ import os
 import re
 
 from mech_lib import banner_html, hu, ld, md, position_html
-from plain_card import fold
+from plain_card import fold, head_icons
 
 FILES = ('track_record.json', 'pnl_ledger.json', 'last_analysis.json')
 FILL = {0.2: ('65%', '32%', '72%', '41%'), 0.4: ('51%', '21%', '58%', '26%'), 0.6: ('39%', '16%', '43%', '16%'), 0.8: ('30%', '11%', '32%', '9%')}
@@ -168,7 +168,7 @@ def render(ledgers, td, nar, head):
     out.append(f'<footer>本分析僅供學習參考，不構成投資建議｜SPX 系統 · Phase 3 · {rep} · <a href="https://johnnyhsu5509.github.io/spx-analysis/spx/" style="color:var(--cyan)">固定入口</a></footer>')
     n0 = len(top) + 1
     out = out[:n0] + fold(out[n0:], '市場狀態')
-    return head + '<body>\n<div class="wrap">\n\n' + '\n\n'.join(out) + '\n</div>\n</body>\n</html>\n'
+    return head_icons(head, 'spx') + '<body>\n<div class="wrap">\n\n' + '\n\n'.join(out) + '\n</div>\n</body>\n</html>\n'
 
 
 def main(argv=None):

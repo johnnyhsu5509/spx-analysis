@@ -10,7 +10,7 @@ import os
 import re
 
 from mech_lib import banner_html, hu, ld, md
-from plain_card import fold
+from plain_card import fold, head_icons
 from render_spx_html import head_from
 
 FILES = ('ndx_last_analysis.json', 'ndx_track_record.json', 'ndx_pnl_ledger.json')
@@ -157,7 +157,7 @@ def render(ledgers, td, nar, head):
              '  <b>本分析僅供學習參考，不構成投資建議。</b>\n</footer>')
     n0 = len(top) + 1
     o = o[:n0] + fold(o[n0:], '今日變化、市場狀態與數字')
-    return head + '<body>\n<div class="wrap">\n\n' + '\n\n'.join(o) + '\n\n</div>\n</body>\n</html>\n'
+    return head_icons(head, 'ndx') + '<body>\n<div class="wrap">\n\n' + '\n\n'.join(o) + '\n\n</div>\n</body>\n</html>\n'
 
 
 def main(argv=None):

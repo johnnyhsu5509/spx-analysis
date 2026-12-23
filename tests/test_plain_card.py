@@ -9,7 +9,7 @@ import unittest
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
 from mech_lib import banner_html, holding_action, position_state  # noqa: E402
-from plain_card import fold  # noqa: E402
+from plain_card import LOGO, fold, head_icons  # noqa: E402
 
 
 def la(sym='ndx', **kw):
@@ -53,6 +53,16 @@ class CardTest(unittest.TestCase):
         top = banner_html(a).split('技術版摘要')[0]
         self.assertIn('⚠NDX 閘門資料日為 X', top)
         self.assertIn('今日無法計算', top)
+
+    def test_logo_matches_symbol_and_head_is_idempotent(self):
+        for sym, other in (('ndx', 'spx'), ('spx', 'ndx')):
+            h = banner_html(la(sym))
+            self.assertIn(LOGO[sym], h)
+            self.assertNotIn(LOGO[other], h)
+            once = head_icons('<head>\n<title>T</title>\n</head>\n', sym)
+            self.assertEqual(head_icons(once, sym), once)                     # <head> 每天沿用前一份，不能越疊越多
+            self.assertEqual(head_icons(once, other).count('rel="icon"'), 1)
+            self.assertTrue(os.path.exists(os.path.join(REPO, 'docs', sym, 'icon-180.png')))
 
     def test_fold_keeps_everything_in_order(self):
         b = ['<div>A</div>', '<h2>一</h2>', '<p>B</p>', '<h2>二</h2>\n<p>C</p>', '<h2>部位水位（部位層，不是分析）</h2>', '<div>D</div>', '<footer>E</footer>']

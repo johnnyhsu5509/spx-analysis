@@ -5,12 +5,16 @@
 """
 import html
 import re
+from urllib.parse import quote
 
 STYLE = """<style>
 .pl{--pl-ac:#e9b872;--pl-tx:#eceae6;--pl-dm:#9a9fa6;--pl-ln:#2b2f35;color:var(--pl-tx);background:#15181c;border:1px solid var(--pl-ln);border-radius:14px;
 padding:30px 30px 14px;margin:0 0 28px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;font-variant-numeric:tabular-nums}
 .pl p,.pl h2,.pl ul,.pl li,.pl dl,.pl dt,.pl dd{margin:0;padding:0;border:0;color:inherit;font-size:inherit}
-.pl .pl-day{color:var(--pl-dm);font-size:14px}
+.pl .pl-id{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.pl .pl-id svg{width:46px;height:46px;flex:none}
+.pl .pl-id b{display:block;font-size:20px;line-height:1.3}
+.pl .pl-id span{color:var(--pl-dm);font-size:14px}
 .pl .pl-act{font-size:30px;font-weight:800;line-height:1.35;margin:4px 0 8px;letter-spacing:.01em}
 .pl .pl-act b{color:var(--pl-ac)}
 .pl .pl-why{font-size:17px;max-width:44em}
@@ -51,12 +55,27 @@ details.fold[open]{padding-bottom:22px}
 @media(max-width:640px){.pl{padding:22px 18px 10px}.pl .pl-act{font-size:25px}.pl dl>div{grid-template-columns:1fr}.pl .pl-two{grid-template-columns:5.5em 4.5em 1fr}}
 </style>"""
 
+# 兩套報告的標誌：形狀、顏色、字母都不同，縮到分頁大小也分得出來（2026-12-23）。N＝折線走勢、S＝曲線走勢；自己畫的，不是指數公司的商標
+LOGO = {'ndx': ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#7a5af0"/>'
+                '<path d="M14 47 25 18 39 46 50 17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+        'spx': ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#0a93ad"/>'
+                '<path d="M45 22C41 13 20 13 20 24 20 35 44 29 44 41 44 52 22 51 18 42" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
+SITE = 'https://johnnyhsu5509.github.io/spx-analysis/'
+
 GATE = re.compile(r'NDX 收盤 ([\d,.]+)、MA200 ([\d,.]+)')
 WHEN = re.compile(r'於 (\S+) 美股收盤執行')
 WORDS = (('科技股這一籃', '你手上的科技、NDX、QQQ、半導體相關持股。「一半」指這一籃平常部位的 50%，不是整個帳戶的 50%。'),
          ('200 日線（MA200）', '過去約十個月收盤價的平均，用來看長期趨勢。收在線上持滿，收在線下減半，這就是現行規則。'),
          ('振幅（A）', '一天之內最高價和最低價差多少。只說會動多大，不說往哪邊動。'),
          ('影子規則', '試跑中的另一套減碼規則，只記錄成績、不執行。要不要換由你決定。'))
+
+
+def head_icons(head, sym):
+    """在 <head> 放分頁圖示與手機桌面圖示；已經有就換成目前的版本（<head> 每天沿用前一份報告）。"""
+    head = re.sub(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>\n?', '', head)
+    links = (f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{quote(LOGO[sym])}">\n'
+             f'<link rel="apple-touch-icon" href="{SITE}{sym}/icon-180.png">\n')
+    return head.replace('<title>', links + '<title>', 1)
 
 
 def _e(s):
@@ -114,7 +133,8 @@ def card_html(la, tech, hu, md):
     ndx = la.get('symbol') == 'NDX'
     name = 'NDX' if ndx else 'S&amp;P 500'
     ha, pos, am, h, basis = la.get('holding_action'), la.get('position_level'), la.get('amplitude') or {}, la.get('amp_hit_rate') or {}, (la.get('data_basis') or '')[:10]
-    o = [STYLE, f'<p class="pl-day">{md(la["trade_date"])} 報告，看的是 {md(basis)} 美股收盤</p>' if basis and la.get('trade_date') else '']
+    day = f'<span>{md(la["trade_date"])} 報告，看的是 {md(basis)} 美股收盤</span>' if basis and la.get('trade_date') else ''
+    o = [STYLE, f'<div class="pl-id">{LOGO["ndx" if ndx else "spx"]}<div><b>{"NDX 那斯達克 100" if ndx else "SPX 標普 500"}</b>{day}</div></div>']
     if ha:
         head, why = _action(ha)
         o.append(f'<p class="pl-act">{head}</p>\n<p class="pl-why">{why}</p>')
