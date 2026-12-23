@@ -1,48 +1,48 @@
 {
-  "checked_at": "2026-12-22 02:42",
+  "checked_at": "2026-12-23 01:26",
   "session": {
     "label": "US_REGULAR",
     "note": "美股盤中：即時讀數"
   },
   "nq": {
-    "last": 28134.5,
-    "prev_close": 28281.25,
-    "change_pct": -0.52,
+    "last": 27847.5,
+    "prev_close": 28078.5,
+    "change_pct": -0.82,
     "signal": "BEARISH"
   },
   "implied_ndx_open": {
-    "approx": 27860.7,
-    "index_prev_close": 27897.92,
-    "fut_at_prior_close": 28171.75,
-    "fut_pt_chg": -37.25,
+    "approx": 27529.3,
+    "index_prev_close": 27528.26,
+    "fut_at_prior_close": 27846.5,
+    "fut_pt_chg": 1.0,
     "method": "point_anchor",
     "note": "方案A：NQ=F點數錨定，基差已抵銷"
   },
-  "es_change_pct": 0.32,
+  "es_change_pct": -0.33,
   "soxx_semis": {
-    "last": 147.52,
-    "change_pct": -0.65
+    "last": 140.61,
+    "change_pct": -4.41
   },
   "semi_vs_ndx": {
-    "divergence_pp": -0.13,
-    "read": "同步"
+    "divergence_pp": -3.59,
+    "read": "半導體領跌(輪動殺半導體)"
   },
-  "vxn": 22.7,
+  "vxn": 23.72,
   "us10y": {
-    "yield_pct": 5.01,
-    "prev_pct": 4.979,
-    "change_bps": 3.1,
-    "signal": "UP_RISK_OFF"
+    "yield_pct": 5.011,
+    "prev_pct": 5.01,
+    "change_bps": 0.1,
+    "signal": "FLAT"
   },
   "dxy": {
-    "last": 106.24,
-    "prev_close": 106.35,
-    "change_pct": -0.11,
+    "last": 106.16,
+    "prev_close": 106.26,
+    "change_pct": -0.09,
     "signal": "FLAT"
   },
   "macro_backdrop": {
-    "score": -1,
-    "read": "MIXED 中性",
+    "score": -2,
+    "read": "RISK_OFF 偏空",
     "note": "NQ+ES+10Y+DXY+VXN 合成；±2 以上才定調"
   },
   "data_status": "OK"
