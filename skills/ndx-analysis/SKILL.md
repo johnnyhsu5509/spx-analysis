@@ -418,6 +418,8 @@ python3 scripts\phase3_fields.py --symbol ndx --docs docs --today scripts\ndx_to
 git add + commit + push（PowerShell 用分號串接，不能用 &&）
 ```
 
+**頁首三句白話（2026-12-23 起，Johnny 核准）**：敘事 JSON 的 `last_analysis` 加 `plain_news`＝`{"date": "資料日 YYYY-MM-DD", "items": ["…", "…", "…"]}`，最多 3 句、每句 40 字以內，用白話說明那一天為什麼漲或跌。只用本次新聞檢索查到的內容；只有報導、沒查證的寫「報導說」；還沒發生的事要寫明「還沒…」；查不到原因就寫「原因還沒查到」，不猜。不用術語、不寫規則編號、不寫買賣建議、不寫個人部位。`date` 不是這次的資料日，頁面不會顯示。頁首其他白話文字由 `scripts\plain_card.py` 自動產生，不要手寫。
+
 **今日變化（2026-11-23 起）**：`daily_run.py` 自動比對前一份報告，把狀態變化（水位切換、收盤穿越 MA20／MA50、均線交叉、進出布林通道、RSI 進出 30／70、VXN 換檔、60 日新高低、A 的變化）寫進 `ndx_last_analysis.json` 的 `changes`，並顯示在頁首；不要手寫。
 
 **頁面頂端摘要行（2026-11-04 Phase 3 修正起，每份 JSON 與 HTML 都要有）**：一行寫「資料日、方向、A、關鍵價位／MA200、預報日是否事件日」。

@@ -322,6 +322,7 @@ close > ma200 → 水位「正常」（基準部位 100%）
 
 **產生方式**（不得手寫數字）：
 - **走 `daily_run.py` 流水線時（2026-11-10 起）已自動產生**：`holding_action` 寫進 last_analysis，`rating` 開頭自動換成這句（敘事的 rating 接在下一行；重跑不會疊加），HTML 頁首依序放動作句 → 新增多單 → 半導體參考 → 摘要行；切換日補記 `position_gate.events`。SPX 可加 `--ndx-today 檔 …` 指定 NDX 閘門備援檔。不需再跑下面的指令。
+- **頁首三句白話（2026-12-23 起，Johnny 核准）**：敘事 JSON 的 `last_analysis` 加 `plain_news`＝`{"date": "資料日 YYYY-MM-DD", "items": ["…", "…", "…"]}`，最多 3 句、每句 40 字以內，用白話說明那一天為什麼漲或跌。只用本次新聞檢索查到的內容；只有報導、沒查證的寫「報導說」；還沒發生的事要寫明「還沒…」；查不到原因就寫「原因還沒查到」，不猜。不用術語、不寫規則編號、不寫買賣建議、不寫個人部位。`date` 不是這次的資料日，頁面不會顯示。頁首其他白話文字由 `scripts\plain_card.py` 自動產生，不要手寫。
 - 模型手寫報告時才用：
 ```
 python3 scripts\phase3_fields.py --symbol spx --docs docs --today scripts\today_data.txt [--ndx-today 檔 …] [--event-day yes|no --event-note 說明]
