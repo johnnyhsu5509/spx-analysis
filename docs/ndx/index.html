@@ -99,6 +99,7 @@ details.fold[open]{padding-bottom:22px}
 <div class="pl-ends"><span>線下：持有一半</span><b>200 日線 28,269</b><span>線上：持滿</span></div></div>
 <dl>
 <div><dt>12/22 怎麼了</dt><dd>NDX 跌 1.33%，收 27,528。<ul><li>跌的主要是晶片股：費城半導體指數一天跌 4.6%。</li><li>報導說國會通過收緊對中國出口 AI 晶片的法案，總統還沒表態簽不簽，所以還沒生效。</li><li>不是全面下跌，多數個股其實收漲；油價漲了約 3%。</li></ul></dd></div>
+<div><dt>和 12/21 比</dt><dd><ul><li>12/22 的預報：說會動 346 點左右，實際動了 261 點，在預估範圍內</li><li>離 200 日線：下面 1.3% → 下面 2.6%，拉遠了</li><li>收盤跌破 50 日線（27,747）</li><li>隔天會動多大：346 點 → 356 點，差不多</li><li>市場緊張程度（VXN）：22.7 → 23.7，升高</li></ul></dd></div>
 <div><dt>隔天會動多大</dt><dd>一天的高低差大約 356 點（1.30%），預估有一半的機會落在 266 到 450 點之間。<small>這天有重大數據，可能動得比平常大：12/23 PCE（11 月）、Q3 GDP 終值、耐久財；12/24 13:00 ET 提早收盤、12/25 休市</small><small>這個預報到目前 45 天裡有 18 天落在範圍內（40%，理想是一半左右）；還不到 60 天，先參考就好。</small></dd></div>
 <div><dt>會漲還是會跌</dt><dd>不猜。回測過，這套方法猜不準隔天漲跌，所以固定寫 50，也不掛單。</dd></div>
 <div><dt>兩套規則誰領先</dt><dd><div class="pl-two"><span>現行規則</span><span>+2.9%</span><s class="a" style="width:60%;"></s><span>影子規則</span><span>+1.7%</span><s class="b" style="width:35%;"></s></div><small>從 11/26 起 18 個交易日，用 NDX 自己的價格算。現行領先 1.2 個百分點；天數還少，先記錄，不急著下結論。</small></dd></div>
@@ -108,40 +109,48 @@ details.fold[open]{padding-bottom:22px}
 <p>對現有科技／NDX／QQQ／半導體相關持股（以這一籃為 100%，不是帳戶總曝險）：維持 50%（半倉）。NDX 收盤 27,528.26、MA200 28,268.95（-2.62%）；收盤需再漲 2.7% 站回 MA200 才加回 100%。出清不在現行規則內，另案討論。</p>
 <p>新增多單：不新增（本系統無方向 edge、預設不掛實單，rule57）。這一行只管新開倉，與上一句「現有持股」的動作是兩件事。</p>
 <p>半導體參考（^SOX，資料日 2026-12-22）：日 -4.57%、對指數 -3.24pp（半導體領跌（落後指數 ≥1.0pp））、5 日 +9.30%、距 MA200 -12.61%；僅供參考，不改水位。</p>
-<p>NDX｜資料日 2026-12-22（收 27,528.26）｜方向 50（中性・無 edge）｜A 1.30%（約 ±356 點；50% 區間 0.97–1.64%）｜MA200 28,268.95（收盤 -2.62%・水位半倉）｜關鍵位 支撐 27,375／27,290 壓力 27,551／27,682｜預報日 2026-12-23 事件日：是（12/23 PCE（11 月）、Q3 GDP 終值、耐久財（rule4 重大數據；行事曆沿用 SPX 12/22 檢索）；實際振幅可能超出區間；12/24 13:00 ET 提早收盤、12/25 休市）</p>
+<p>NDX｜資料日 2026-12-22（收 27,528.26）｜方向 50（中性・無 edge）｜A 1.30%（約 ±356 點；50% 區間 0.97–1.64%）｜MA200 28,268.95（收盤 -2.62%・水位半倉）｜預報日 2026-12-23 事件日：是（12/23 PCE（11 月）、Q3 GDP 終值、耐久財（rule4 重大數據；行事曆沿用 SPX 12/22 檢索）；實際振幅可能超出區間；12/24 13:00 ET 提早收盤、12/25 休市）</p>
 <p>振幅預報命中率（A 的 50% 區間）：18/45 ＝ 40.0%（2026-10-16～2026-12-22）；n=45，未達 60 筆，無統計意義</p>
 </div></details>
 </div>
 <!--/phase3:summary-->
 
 <header>
-  <span class="badge">NASDAQ-100 · NDX</span>
-  <h1>NDX 日線分析｜2026-12-22 收盤（−1.33%，跳空低開、晶片重挫 −4.6%，跌回 MA50 下，VXN 23.7・半倉）</h1>
-  <div class="sub">報告日 2026-12-23（台北）｜資料基準 2026-12-22 美股收盤｜Phase 3：主輸出＝隔日振幅預報，方向恆 50</div>
+  <h1>NASDAQ-100 日線分析 — 2026-12-23</h1>
+  <div class="sub">2026-12-22 美股收盤 27,528.26（-1.33%）。下面是成績和記錄，要查再點開。</div>
 </header>
 
 <button class="fold-all" type="button" onclick="var d=document.querySelectorAll('details.fold'),o=!d[0].open;d.forEach(function(x){x.open=o});this.textContent=o?'全部收合':'全部展開'">全部展開</button>
 
-<details class="fold"><summary>今日變化、市場狀態與數字</summary>
-<div class="box info">
-  <h4>今日變化（對照 12/21 那一份）</h4>
-  <ul>
-<li>收盤跌破 MA50 27,747</li>
-<li>振幅預報 A 1.24% → 1.29%</li>
-  </ul>
+<details class="fold"><summary>成績單：預報準不準（到 12/22 為止）</summary>
+<div class="kpi">
+  <div class="k"><div class="l">12/22 實際動了</div><div class="v up">0.94%</div><div class="n">預報 1.24%（範圍 0.92–1.57%）→ <b>範圍內</b></div></div>
+  <div class="k"><div class="l">會動多大：平均誤差</div><div class="v up">0.385</div><div class="n">舊算法 0.414，越小越好｜45 筆，40.0% 落在範圍內（理想 45–55%）</div></div>
+  <div class="k"><div class="l">猜漲跌</div><div class="v nu">59.1%</div><div class="n">什麼都不猜也有 61.0%，所以不猜｜77 筆</div></div>
+  <div class="k"><div class="l">紙上掛單</div><div class="v dn">−5.77A</div><div class="n">45 天，單位是「一天的預估振幅」｜只記錄，不下單</div></div>
 </div>
 
+<div class="box">並列：系統 59.1% vs 每天報中性 61.0%；Brier 0.2485 vs 0.25（60 筆，平盤 17 筆排除）。P&amp;L 主帳累積 -6.29bp（77 日，預設不掛實單）。影子單每筆平均：多 −0.184A（28／45 成交）、空 −0.021A（30／45 成交），同期每天收盤買、隔日收盤賣平均 −0.165A。</div>
+</details>
+
+<details class="fold"><summary>試跑中：會動多大的新算法</summary>
+<div class="box">把正式預報（看 VXN）和最近實際動了多少折衷（候選 A2）。12/23 新算法說 <b>462 點</b>（1.68%），正式預報是 356 點（1.30%）。只記錄，不採用。<br>目前 21 筆：平均誤差 候選 0.293、正式 0.296；落在範圍內 候選 52.4%、正式 52.4%。<br>滿 60 筆（11/23 起算）給你看結果，由你決定換不換。</div>
+</details>
+
+<details class="fold"><summary>市場狀態與兩套規則</summary>
 <div class="box info">
-  <h4>市場狀態與影子水位（影子記錄，不是現行規則）</h4>
+  <h4>影子規則只記錄，不是現行規則</h4>
   <ul>
 <li>市場狀態：修正（自 11/2）｜距一年高點 -11.8%、距 200 日線 -2.6%、200 日線仍上升（20 日 +0.7%）、50 日線已跌破 200 日線（-1.8%）</li>
 <li>影子水位（往下一段＋2% 緩衝，只記錄、不是現行規則）：25%（自 12/15）｜減到 25%：收盤在 200 日線下且 200 日線下彎或 50 日線跌破 200 日線｜加回 100%：收盤 > 28,834｜狀態轉熊市：收盤 ≤ 24,980（距高點 −20%）或 200 日線下彎</li>
 <li>兩套水位比較（NDX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 +2.9%｜影子 +1.7%｜影子落後 1.2 個百分點｜目前 現行 50%／影子 25%</li>
 <li>季線（60 日線）28,252｜收盤在下方 -2.6%（自 10/29）｜季線近 5 日 -0.9%｜站回：收盤 > 28,252</li>
 <li>固定定義、由價格重播得出；狀態描述風險環境，不預測方向（歷史上熊市狀態之後 60 日上漲仍占 61%，但最差一成為 −24.5%）。影子水位不取代現行部位水位（prc-014）</li>
+<li>和 SPX 比：NDX 的預估振幅是 SPX 的 1.53 倍（平常 1.25–1.37 倍）</li>
+<li>期貨：資料日之後還沒有新的 NQ 讀數</li>
   </ul>
-  <p style="font-size:.85em;opacity:.8;margin:.6em 0 .2em">白話小抄</p>
-  <ul style="font-size:.85em;opacity:.8">
+  <p style="font-size:.9em;opacity:.8;margin:.6em 0 .2em">白話小抄</p>
+  <ul style="font-size:.9em;opacity:.8">
 <li>狀態三種：多頭＝站穩 200 日線上方、離高點不到 8%；熊市＝在 200 日線下方，而且 200 日線開始往下或已從高點跌 20%；修正＝介於兩者之間（跌了一段，但長期趨勢還沒轉壞）</li>
 <li>200 日線＝過去約十個月的平均價，代表長期趨勢；50 日線＝過去約兩個半月的平均價，代表中期趨勢</li>
 <li>影子水位＝一條試跑中的規則算出的持股比例，只記錄、不執行；實際照的仍是報告最後的「部位水位」</li>
@@ -149,134 +158,26 @@ details.fold[open]{padding-bottom:22px}
 <li>狀態不預測明天漲跌，只說明現在的風險環境：熊市狀態下壞情況會深很多</li>
   </ul>
 </div>
-
-<div class="box warn">
-  期貨隱含開盤：資料缺（NQ 在資料日之後沒有新盤）
-</div>
-
-<div class="kpi">
-  <div class="k"><div class="l">隔日振幅預報 A</div><div class="v nu">1.30%</div><div class="n">約 ±356 點｜50% 區間 0.97–1.64%</div></div>
-  <div class="k"><div class="l">拉回機率</div><div class="v nu">50%</div><div class="n">方向無 edge（rule55）</div></div>
-  <div class="k"><div class="l">NDX 收盤</div><div class="v nu">27,528.26</div><div class="n dn">-1.33%｜低 27,290／高 27,551</div></div>
-  <div class="k"><div class="l">QQQE / QQQ</div><div class="v dn">-0.05%</div><div class="n">1 日 −0.05%；5 日 −1.72%（窄化）</div></div>
-  <div class="k"><div class="l">VXN</div><div class="v nu">23.72</div><div class="n">中波動檔（18–28），一年分位 44.8%</div></div>
-  <div class="k"><div class="l">部位水位</div><div class="v dn">半倉</div><div class="n">收盤在 MA200 下 2.6%</div></div>
-</div>
-
-<div class="box warn">
-  <h4>資料註記</h4>
-  ^VXN 12/22 值取自 Yahoo（未啟用 vol_fallback）｜^NDX 量比 15.1%，rule36 觸發、量能降中性｜QQQ／QQQE、SOXX／SMH 12/22 日線未更新（30 分 K 近似）｜期貨隱含開盤無法計算（chg null）｜行情歸因沿用 SPX 12/22 檢索，科技權值股搜尋未取得 12/22 報導｜交叉對照兩邊同為 12/22 資料日｜本份為補跑（09:41 排程因 SPX 尚未跑完而停下）｜trade_date 2026-12-22、symbol=NDX 已核對
-</div>
 </details>
 
-<details class="fold"><summary>一、回測 12/22（Phase 3 第 45 天）</summary>
-<div class="tw"><table>
-<tr><th>項目</th><th>預測</th><th>實際</th><th>結果</th></tr>
-<tr><td>方向</td><td>中性 50 → 無 edge</td><td>27,528.26，<b>-1.325%</b> → down</td><td class="nu">🟡 half｜Brier 0.25</td></tr>
-<tr><td>振幅（amp_track）</td><td>A 1.239%｜區間 0.924–1.566%</td><td>(高−低)/前收 = <b>0.935%</b>（261 點）</td><td class="up">✅ 區間內｜log_err 0.281 vs r0 0.891</td></tr>
-<tr><td>影子多（shadow）</td><td>limit_buy 27,828.80｜停損 −0.5A</td><td>成交 27,504.84 → 出場 27,332.04</td><td class="dn">−0.500A（−172.8 點）</td></tr>
-<tr><td>影子空（shadow）</td><td>limit_sell 27,967.04｜停損 +0.5A</td><td>全日高 27,551.22，未觸掛單</td><td class="nu">未成交</td></tr>
-<tr><td>策略（主帳）</td><td>預設休眠，不掛實單</td><td>無單</td><td class="nu">0 bp</td></tr>
-</table></div>
+<details class="fold"><summary>市場筆記速記</summary>
+<pre style="font-family:inherit;white-space:pre-wrap">📋 市場筆記速記（NDX）
 
-<div class="box warn">
-  <b>偏差分析：</b>方向恆 50 遇 12/22 下跌（−1.33%）→ Brier 計入（0.25）。日內振幅 0.93% 約為 A 的 0.75 倍（以腳本判定是否在區間內）；跳空 −1.41% 不在日內振幅定義內。影子多單開盤跳空成交後觸及停損、影子空單未成交（以腳本判定為準）。振幅帳未滿 60 筆，不下結論。不新增規則。
-</div>
+日期：2026-12-23
+收盤：27,528（-1.33%）
+VXN：23.72
+拉回機率：50%（方向無 edge）
+隔日振幅：1.30%（約 356 點，50% 區間 0.97–1.64%）
+200 日線：28,269（收盤在下面 2.6%）
 
-<div class="tw"><table>
-<tr><th>累積</th><th>數值</th><th>說明</th></tr>
-<tr><td>P&amp;L 主帳</td><td class="dn">-6.29 bp</td><td>當日 0bp；已結算 23 筆 8 勝 15 敗；預設休眠</td></tr>
-<tr><td>方向分數</td><td>59.1%</td><td>n=77；always-neutral 基準 61.0%（並列）</td></tr>
-<tr><td>Brier</td><td>0.2485</td><td>n=60（平盤排除）；基準 0.25</td></tr>
-<tr><td>振幅帳</td><td>n=45</td><td>平均 log_err 0.385（r0 0.414）｜覆蓋 40.0%（目標 45–55%）｜區間上方 19、下方 8</td></tr>
-<tr><td>影子帳</td><td>n=45 天</td><td>多：成交 28／45，平均 −0.184A｜空：成交 30／45，平均 −0.021A｜漂移基準平均 −0.165A</td></tr>
-</table></div>
+今日催化劑：跌的主要是晶片股：費城半導體指數一天跌 4.6%；報導說國會通過收緊對中國出口 AI 晶片的法案，總統還沒表態簽不簽，所以還沒生效；不是全面下跌，多數個股其實收漲；油價漲了約 3%
+明日觀察：12/23 PCE（11 月）、Q3 GDP 終值、耐久財；12/24 13:00 ET 提早收盤、12/25 休市
+
+📌 回測參照（下次勿刪）：
+拉回機率 50%｜隔日振幅 1.30%（356 點）｜200 日線 28,269</pre>
 </details>
 
-<details class="fold"><summary>二、七維分析（敘事與價位，不換算機率）</summary>
-<div class="tw"><table>
-<tr><th>維度</th><th>讀數</th><th>判讀</th></tr>
-<tr><td>廣度</td><td>QQQE/QQQ 1 日 −0.05%／5 日 −1.72%</td><td>5 日窄化（近似值）</td></tr>
-<tr><td>價格行為</td><td>12/22 開 27,505（−1.41%）→ 低 27,290 → 收 27,528（日內 91.2%）</td><td>跳空低開後收高檔，留 27,551–27,682 缺口</td></tr>
-<tr><td>均線</td><td>MA5 27,382／MA20 26,817／MA50 27,747／MA200 28,269</td><td>跌回 MA50 之下；MA200 之下 −2.62%；死亡交叉延續</td></tr>
-<tr><td>技術指標</td><td>RSI 51.31（Cutler，Wilder 53.26）／MACD 柱 +226.4／KD 76.9/66.5／%B 76.0</td><td>MACD 柱擴張停止</td></tr>
-<tr><td>葛蘭威爾</td><td>在緩升的 MA200 之下第 27 日，乖離擴大至 −2.6%</td><td>MA20 上揚、MA50 下彎</td></tr>
-<tr><td>纏論</td><td>向上一筆在 28,039 轉折，跳空向下</td><td>27,551–27,682 新缺口、26,359–26,716 舊缺口未補</td></tr>
-<tr><td>波浪</td><td>主：MA200 前受阻回測／副：小修正後再攻／延伸：B 浪結束轉更大修正</td><td>僅敘事，不寫機率</td></tr>
-</table></div>
-
-<div class="mono">波浪多情景（敘事，不推導 headline）：
-主11/20 低起的反彈在 MA200／季線前受阻，12/22 起回測 0.382 回撤 27,375 與 MA20 26,817
-替回檔只是反彈中的小修正，回補 27,551–27,682 缺口後再挑戰 28,136／MA200 28,269
-替反彈為下跌段中的 B 浪已結束，跌破 12/15 低 25,726 延伸成更大級別修正（影子狀態轉熊市線 24,980）</div>
-</details>
-
-<details class="fold"><summary>三、波動尺度與主輸出</summary>
-<div class="mono">隔日振幅預報：A = 1.30%（約 ±356 點）｜50% 區間 0.97–1.64%｜c = 0.87（近 63 日實際÷隱含 0.91）
-方向：50（方向無 edge，bias 中性）
-ATR14 2.51%｜近 5 日均振幅 1.81%｜A_NDX ÷ A_SPX = 1.30 ÷ 0.85 = 1.53</div>
-
-<div class="mono">候選 A2（影子記帳，不是正式預報；2026-11-23 登記）：1.68%｜50% 區間 1.25–2.12%
-前瞻 n=21：平均 log_err A 0.296／r0 0.413／A2 0.293｜覆蓋率 A 52.4%／A2 52.4%（滿 60 筆才比較，之前不下結論）</div>
-
-<div class="box warn">
-  VXN 23.72 中波動檔、一年分位 44.8%；近 63 日實際÷隱含 0.91。A 比 1.53（高於 1.45）。**12/23 PCE／GDP 事件日，實際振幅可能超出區間**。期貨隱含開盤無法計算。不手動調整 A。
-</div>
-</details>
-
-<details class="fold"><summary>四、環境水位（regime）與 SPX 對照</summary>
-<div class="mono">環境水位（regime）：1D 拉回 35.5%（基準 29.0%，+6.5pp）｜5D 拉回 62.9%（基準 57.3%，+5.6pp）
-  ├ VXN：VXN 23.72：中波動（18–28）→ 1D 32.0% ／ 5D 61.6%
-  ├ 趨勢：趨勢：MA200 之下（−2.62%）→ 1D 48.2% ／ 5D 73.7%
-  └ MA20：MA20 ext +2.65%：正常（±3% 內）→ 1D 26.2% ／ 5D 53.5%
-（拉回定義：盤中低點跌破訊號日收盤 −1.00%；只作環境水位，不產生倉位指令）
-
-NDX：振幅 A 1.30%｜regime 1D 超額 +6.5pp｜VXN 23.72（18–28 中波動）
-SPX：振幅 A 0.85%｜regime 1D 超額 +5.5pp｜VIX 17.35（16–20 中波動）
-A_NDX ÷ A_SPX = 1.53（長期 1.25–1.37）｜環境：【環境分歧】</div>
-
-<div class="box warn">
-  兩邊同為 12/22 資料日：波動檔相同（皆中波動），A 比 1.53 超過 1.45＝科技側相對動盪；12/22 ^SOX −4.57%、NDX 廣度窄化，SPX 多數個股收漲＝賣壓集中在半導體。水位同為半倉。
-</div>
-</details>
-
-<details class="fold"><summary>五、新聞檢索（rule49）</summary>
-<div class="box info">
-  <b>rule49 新聞檢索：</b>沿用 SPX 12/22 的共用檢索（收盤報導日為資料日）：國會通過收緊對中 AI 晶片出口的法案（<b>總統尚未表態是否簽署，尚未生效</b>）、Nvidia 約 −4.6%（S&P Global 調降信評，報導）、費半 −4.57%；油價漲約 3%（胡塞與伊朗革命衛隊的聲稱，損害程度待查證）。NDX 補做科技權值股搜尋一次，<b>未取得 12/22 報導</b>（舊聞不採用）。Python 收盤核對：NDX −1.33%、^SOX −4.57%、WTI +2.81%、VXN +4.5%。12/23 PCE／GDP 為事件日；rule2 成立，不改 A 與方向 50。
-</div>
-</details>
-
-<details class="fold"><summary>六、掛單幾何與影子帳</summary>
-<div class="box good"><b>本日無已核准的方向 edge → 不掛實單</b>（rule57 預設休眠）</div>
-
-<div class="tw"><table>
-<tr><th>k（×A）</th><th>多單價位</th><th>多單成交率</th><th>空單價位</th><th>空單成交率</th></tr>
-<tr><td>0.2</td><td>27,457</td><td>65%（43% 跳空）</td><td>27,600</td><td>73%（53% 跳空）</td></tr>
-<tr><td>0.4</td><td>27,386</td><td>51%（34%）</td><td>27,671</td><td>58%（41%）</td></tr>
-<tr><td>0.6</td><td>27,314</td><td>39%（28%）</td><td>27,742</td><td>44%（29%）</td></tr>
-<tr><td>0.8</td><td>27,243</td><td>30%（24%）</td><td>27,813</td><td>32%（20%）</td></tr>
-</table></div>
-
-<div class="mono">影子單（只寫 shadow_ledger，不進主帳；隔日收盤平倉、停損優先）
-影子多：limit_buy 27,456.98｜停損＝成交價 −0.5A（約 −178 點）
-影子空：limit_sell 27,599.54｜停損＝成交價 +0.5A（約 +178 點）
-關鍵支撐 27,375 / 27,290 / 27,246 / 26,817 / 26,716 / 26,433｜關鍵壓力 27,551 / 27,682 / 27,747 / 27,898 / 28,039 / 28,136 / 28,252 / 28,269</div>
-</details>
-
-<details class="fold"><summary>七、明日觀察</summary>
-<ol>
-<li><b>部位水位半倉</b>：收盤需漲 2.7% 站回 MA200 28,269 才恢復正常</li>
-<li><b>A 1.30%（±356 點）</b>、50% 區間 0.97–1.64%；VXN 一年分位 44.8%；<b>12/23 PCE／GDP 事件日</b>，實際振幅可能超出區間</li>
-<li><b>27,551–27,682 缺口／27,747（MA50）／28,039／28,269（MA200）</b>：壓力</li>
-<li><b>27,375（0.382）／27,290（12/22 低）／27,246／26,817（MA20）</b>：支撐</li>
-<li><b>^SOX −4.57%（落後 3.24pp）、廣度 5 日 −1.72%</b>：晶片出口管制法案是否簽署（目前未簽署）、Nvidia 信評調降後續（報導）</li>
-<li><b>A 比 1.53（高於 1.45）</b>；WTI +2.81%；VXN 升至 23.72</li>
-<li><b>資料</b>：^NDX 量比 15.1%（rule36 觸發）；QQQ／QQQE、SOXX 日線未更新；期貨隱含開盤無法計算；科技權值股搜尋未取得 12/22 報導（歸因沿用 SPX 檢索）；12/24 提早收盤、12/25 休市</li>
-</ol>
-</details>
-
-<h2>部位水位（部位層，不是分析）</h2>
-
+<details class="fold"><summary>部位水位（部位層，不是分析）</summary>
 <div class="box good">
 <ul>
 <li>訊號：NDX 收盤 27,528.26 vs MA200 28,268.95（-2.6%）→ 在 MA200 之下</li>
@@ -286,9 +187,10 @@ A_NDX ÷ A_SPX = 1.53（長期 1.25–1.37）｜環境：【環境分歧】</div
 <li>依據：prc-014（預先登記、樣本外 4/4 通過）。本段不改變上方的振幅與方向輸出。</li>
 </ul>
 </div>
+</details>
 
 <footer>
-  NDX 分析系統｜與 SPX 並列、帳本分離｜資料來源 yfinance（日線＋30 分 K）｜新聞：SPX 12/22 檢索（CNBC、AP、Motley Fool 等收盤報導）＋ WebSearch 一次（科技權值股，未取得 12/22 報導）<br>
+  NDX 分析系統｜與 SPX 並列、帳本分離｜2026-12-23<br>
   <a href="https://johnnyhsu5509.github.io/spx-analysis/ndx/" style="color:#a78bfa">NDX</a> · <a href="https://johnnyhsu5509.github.io/spx-analysis/spx/" style="color:#22d3ee">SPX</a><br><br>
   <b>本分析僅供學習參考，不構成投資建議。</b>
 </footer>

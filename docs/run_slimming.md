@@ -80,9 +80,10 @@ python scripts/daily_run.py --symbol ndx --docs docs --today scripts/ndx_today_d
 - **NDX**
   - `track`：`note`、`sample_caveat`、`brier_honest_read`、`amp_note`、gap day 的 `gap_note`
   - `pnl`：`day_note`、`honest_read`、`fill_type_long`／`short`、`exit_type_long`／`short`、gap day 的 `gap_note`
-  - `last_analysis`：`rating`、`data_quality`、`catalysts`、`news_check_rule49`、`candidate_updates`、`event_day`（`{is_event_day, note}`，沒給＝「未標註」）、各區塊的說明句（`amplitude.note`、`volatility_scale.note`、`breadth.read`、`sector.read`、`macro.read`、`regime_check.alignment`、`spx_cross_check` 的 `band`／`verdict`）、`predictions`（價位、波浪、情景、觀察點）、`backtest_prev.actual`／`shadow`（含 30 分 K 的時間）
+  - `last_analysis`：`plain_news`、`event_day`（`{is_event_day, note}`，沒給＝「未標註」）、`news_check_rule49`、`rating`、`data_quality`、`candidate_updates`、`amplitude.note`、`backtest_prev.actual`／`shadow`（含 30 分 K 的時間）
   - `system_rules_notes_extra`：rule55～59 以外的規則註記
-  - `html`（必填）：`title`、`breadth_kpi`、`vxn_kpi`、`data_note`、`deviation`、`dims`、`amp_warn`、`regime_labels`、`ndx_band`、`spx_band`、`cross_label`、`cross_note`、`news`、`news_sources`
+  - `html`（全部選填）：`notes_catalyst`、`notes_watch`、`data_note`
+  - 2026-12-24 報告起停寫（見最後一節）：七維分析、支撐壓力、費波、纏論、波浪、情景、觀察點、新聞長文、SPX 對照長文
   - `--aux`（當天另外量的數據，原樣搬進對應區塊）：`{"volatility_scale": {"atr14_pct", "range5_pct", …}, "breadth": {"qqqe_qqq_ratio", "chg_1d_pct", …}, "sector": {"soxx_close", …}, "macro": {"tnx", "vix", "vxn", "dxy", …}}`
 
 **數字不要寫進敘事。** 收盤、A、區間、成交價、停損、勝率、Brier、累積 bp 都由腳本從帳本算。
@@ -96,7 +97,6 @@ python scripts/daily_run.py --symbol ndx --docs docs --today scripts/ndx_today_d
 - NDX 部位水位（rule59）切換或處於半倉
 - SPX 部位水位切換或處於半倉（2026-11-04 起與 NDX 同一段判定，`mech_lib.position_level`）
 - NDX 跑的時候 SPX 當天還沒跑完
-- HTML 敘事缺必填欄位
 
 gap day（例如 10/26：前一個收盤沒做分析）會自動處理：待判定預測照常用目標日的 OHLC（取自 `recent_5`）判定，gap day 寫進各 `summary.gap_days`。
 美股假日不會自動跳過（`next_bday` 只跳週末），假日前一天要加 `--report-date`。
@@ -130,7 +130,14 @@ gap day（例如 10/26：前一個收盤沒做分析）會自動處理：待判�
 
 ## SPX 報告瘦身與振幅候選（2026-12-23，Johnny 核准）
 
-- **頁面**：頁首卡片多一列「和前一份比」（`last_analysis.changes`，由 `spx_daily_mech.changes` 產生的白話）；下面只留成績單、試跑中的新算法、市場狀態與兩套規則、市場筆記速記、部位水位，全部收合。敘事 JSON 的 `html` 區塊改為選填。NDX 頁面不變。
+- **頁面**：頁首卡片多一列「和前一份比」（`last_analysis.changes`，由 `mech_lib.changes` 產生的白話）；下面只留成績單、試跑中的新算法、市場狀態與兩套規則、市場筆記速記、部位水位，全部收合。敘事 JSON 的 `html` 區塊改為選填。NDX 頁面隨後照同一套改（見下）。
 - **資料**：`regime_check`、`breadth`、`technicals` 由腳本直接搬 today_data（NDX 的 SPX 對照要讀前兩個）。每天重寫的敘事欄位這次沒給就移除，不留前一天的舊文字。
 - **帳本與規則沒有改**：用新腳本加瘦身敘事連續重播 12/4～12/23 的 14 次實跑，`track_record`、`pnl_ledger` 的數值與實跑完全相同。
 - **振幅候選**（`mech_lib.BLEND_*`，2026-12-24 登記）：`amplitude.blend_pct` 是預報，隔天在 `amp_track.entries[].blend_*` 計分，累計在 `amp_track.summary.blend_trial`。只記錄，正式預報仍是 A。滿 60 筆回報 Johnny，由他決定；60 筆不足以單獨證明候選比較好（2013～2026 任取 60 天，候選贏 A 的比例約 70%）。
+
+### NDX 瘦身（2026-12-24 報告起）
+
+- 版面和 SPX 同一套：頁首卡片＋收合的成績單、試跑中（A2）、市場狀態與兩套規則、市場筆記速記、部位水位。
+- 停寫的原因：2010 年至今，最近支撐守住 51.9%（隨機 53.3%）、最近壓力 44.0%（隨機 44.7%）；過去 76 份報告自己畫的價位也和隨機沒有差別。
+- 「今天的變化」改成白話，兩套共用 `mech_lib.changes`。
+- 帳本與規則不變；`ndx_last_analysis.json` 的 `regime_check`、`spx_cross_check`、`volatility_scale`、`technicals`、影子單等由腳本產生的欄位照舊。

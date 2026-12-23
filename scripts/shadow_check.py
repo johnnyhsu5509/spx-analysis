@@ -29,7 +29,7 @@ SYM = {'spx': {'files': spx_daily_mech.FILES, 'last': 'last_analysis.json', 'dat
 SPX_NARR = ('rating', 'news_check', 'macro_layer', 'sector_rotation', 'breadth', 'regime_check', 'six_factors', 'catalysts', 'event_week')
 SPX_MECH_PRED = ('geometry_A', 'shadow_orders', 'no_trade', 'strategies')
 SPX_MECH_RULES = ('as_of', 'basis', 'rule63', 'rule64', 'rule65', 'rule66', 'rule16', 'rule17')
-NDX_NARR = ('rating', 'data_quality', 'catalysts', 'news_check_rule49', 'candidate_updates')
+NDX_NARR = ('rating', 'data_quality', 'catalysts', 'news_check_rule49', 'candidate_updates', 'plain_news')
 NDX_NARR_SUB = {'amplitude': ('note',), 'volatility_scale': ('note',), 'breadth': ('read',), 'sector': ('read',), 'macro': ('read',),
                 'regime_check': ('alignment',), 'backtest_prev': ('actual', 'shadow', 'gap_day')}
 NDX_MECH_PRED = ('short_bias', 'strategies', 'strategy_status', 'geometry_A', 'shadow_orders')

@@ -8,7 +8,7 @@
 import argparse
 import os
 
-from mech_lib import amp_hit_rate, blend_forecast, blend_grade, blend_summary, eval_session, ld, log_err, md, mean_hu, merge, next_bday, position_state, seed_position, session_on_or_after, shadow_fill, summary_line, sv
+from mech_lib import amp_hit_rate, blend_forecast, blend_grade, blend_summary, changes, eval_session, ld, log_err, md, mean_hu, merge, next_bday, position_state, seed_position, session_on_or_after, shadow_fill, summary_line, sv
 
 K_ENTRY, S_STOP, DIR_TH = 0.4, 0.5, 0.3
 FILES = ('track_record.json', 'pnl_ledger.json', 'last_analysis.json')
@@ -35,35 +35,6 @@ def regime_check(td):
             'h1d': {'avg': h1['regime_avg_1d'], 'base': h1['base_1d_pullback'], 'vs_base': h1['regime_avg_vs_base'], **{k: h1[f]['pullback_1d'] for k, f in dims}},
             'h5d': {'avg': rg['regime_avg_5d'], 'base': rg['base_5d_pullback'], 'vs_base': rg['regime_avg_vs_base'], **{k: rg[f]['pullback_5d'] for k, f in dims}},
             'alignment': '、'.join(rg[f]['regime'] for _, f in dims) + '。只作環境水位，不產生倉位指令（rule30）'}
-
-
-def changes(old, td, plv, amp, ev):
-    """「今天的變化」：和前一份報告比，全部用現成數字寫成白話。old＝更新前的 last_analysis；ev＝剛判定完的那筆振幅。"""
-    C, out = td['close'], []
-    act, prev_pts = ev['actual_pts'], ev['A_pts']
-    out.append(f"{md(ev['date'])} 的預報：說會動 {prev_pts:,.0f} 點左右，實際動了 {act:,.0f} 點，" + {'in': '在預估範圍內', 'low': '比預估的範圍小', 'high': '比預估的範圍大'}[ev['pos']])
-    was = old.get('position_level') or {}
-    side = lambda p: f"{'上面' if p > 0 else '下面'} {abs(p):.1f}%"  # noqa: E731
-    if plv['switched_today']:
-        out.append(f"收盤{'站上' if plv['pct'] > 0 else '跌破'} 200 日線（{plv['ma200']:,.0f}）")
-    elif was.get('pct') is not None:
-        gap = abs(plv['pct']) - abs(was['pct'])
-        out.append(f"離 200 日線：{side(was['pct'])} → {side(plv['pct'])}" + ('，差不多' if abs(gap) < 0.1 else '，拉遠了' if gap > 0 else '，靠近了'))
-    ot, oc = old.get('technicals') or {}, old.get('close')
-    for k, name in (('ma50', '50 日線'), ('ma20', '20 日線')):
-        if oc is not None and ot.get(k) and (oc > ot[k]) != (C > td[k]):
-            out.append(f"收盤{'站上' if C > td[k] else '跌破'} {name}（{td[k]:,.0f}）")
-    oa = (old.get('amplitude') or {}).get('A_pts')
-    if oa:
-        r = amp / oa - 1
-        out.append(f"隔天會動多大：{oa:,.0f} 點 → {amp:,.0f} 點" + ('，差不多' if abs(r) < 0.05 else '，變大' if r > 0 else '，變小'))
-    if old.get('vix') is not None:
-        d = td['vix'] - old['vix']
-        out.append(f"市場緊張程度（VIX）：{old['vix']:.1f} → {td['vix']:.1f}" + ('，差不多' if abs(d) < 0.5 else '，升高' if d > 0 else '，降低'))
-    a, b = (old.get('market_state') or {}).get('state'), (td.get('market_state') or {}).get('state')
-    if a and b and a != b:
-        out.append(f'市場狀態：{a} → {b}')
-    return {'vs': old.get('data_basis', '')[:10], 'items': out}
 
 
 def build(docs, td, nar=None, report_date=None):

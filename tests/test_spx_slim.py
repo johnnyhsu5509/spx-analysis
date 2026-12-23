@@ -58,10 +58,19 @@ class ChangesTest(unittest.TestCase):
         self.assertIn('收盤站上 200 日線（7,385）', '\n'.join(m.changes(self.OLD, self.TD, self.pl(0.3, True), 62.1, self.EV)['items']))
         self.assertEqual(len(m.changes({}, self.TD, self.pl(-0.9), 62.1, self.EV)['items']), 1)
 
-    def test_card_shows_changes_for_spx_only(self):
+    def test_card_shows_changes_for_both(self):
         base = {'trade_date': '2026-12-23', 'data_basis': '2026-12-22 US close', 'close': 7318.07, 'change_pct': -0.42, 'changes': {'vs': '2026-12-21', 'items': ['變化<甲>']}}
-        self.assertIn('變化&lt;甲&gt;', plain_card.card_html(base, '', ml.hu, ml.md))
-        self.assertNotIn('變化', plain_card.card_html({**base, 'symbol': 'NDX'}, '', ml.hu, ml.md))
+        for sym in ('SPX', 'NDX'):
+            self.assertIn('變化&lt;甲&gt;', plain_card.card_html({**base, 'symbol': sym}, '', ml.hu, ml.md))
+
+    def test_ndx_reads_vxn_shadow_state_and_60_day_low(self):
+        old = {**self.OLD, 'vxn': 22.7, 'regime_shadow': {'state': '修正'}}
+        td = {**self.TD, 'vxn': 23.72, 'low': 7290.4, 'high': 7330.0}
+        t = '\n'.join(ml.changes(old, td, self.pl(-0.91), 62.1, self.EV, fear='vxn', state='regime_shadow', now={'state': '熊市'}, facts={'low_60d': True, 'high_60d': False})['items'])
+        for x in ('市場緊張程度（VXN）：22.7 → 23.7，升高', '市場狀態：修正 → 熊市', '最近 60 天的最低點（7,290）'):
+            self.assertIn(x, t)
+        self.assertNotIn('VIX', t)
+        self.assertNotIn('最高點', t)
 
 
 class RegimeTest(unittest.TestCase):

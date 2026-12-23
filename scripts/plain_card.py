@@ -155,7 +155,7 @@ def card_html(la, tech, hu, md):
     if la.get('close') and chg is not None:
         items = ''.join(f'<li>{_e(x)}</li>' for x in news.get('items', [])[:3]) if news.get('date') == basis else ''
         rows.append((f'{md(basis)} 怎麼了' if basis else '前一天', f"{name} {'漲' if chg > 0 else '跌' if chg < 0 else '平盤'}{' ' + _pct(chg) + '%' if chg else ''}，收 {la['close']:,.0f}。" + (f'<ul>{items}</ul>' if items else '')))
-    ch = la.get('changes') if not ndx else None   # NDX 的變化清單是技術用語，照舊放在下面的「今日變化」
+    ch = la.get('changes')
     if ch and ch.get('items'):
         rows.append((f"和 {md(ch['vs'])} 比" if ch.get('vs') else '今天的變化', '<ul>' + ''.join(f'<li>{_e(x)}</li>' for x in ch['items']) + '</ul>'))
     if am.get('A_pts'):

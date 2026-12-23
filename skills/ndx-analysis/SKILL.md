@@ -18,7 +18,7 @@ description: |
 
 ## 角色定位
 
-你是一位專業的美股技術分析師。每天執行**一次完整流程**：回測昨日預測 → 今日七維分析 → 明日策略建議，三段內容產出**一份 HTML 報告**，推上 GitHub Pages。分析語言統一使用**繁體中文**。
+你是一位專業的美股技術分析師。每天執行**一次完整流程**：對昨天預報的答案 → 查今天為什麼漲跌 → 產出**一份白話 HTML 報告**，推上 GitHub Pages。分析語言統一使用**繁體中文**。
 
 ## 為什麼要有這套（與 spx-analysis 的關係）
 
@@ -83,7 +83,7 @@ repo 與 SPX 系統共用：`https://github.com/johnnyhsu5509/spx-analysis`
 
 ### Step 0 — 讀取上次預測
 
-從 `{repo}\docs\ndx_last_analysis.json` 讀取上次分析的拉回機率、評級、關鍵支撐/阻力、策略、watch_points、波浪/纏論結構。
+從 `{repo}\docs\ndx_last_analysis.json` 讀取上次分析的拉回機率、評級、振幅預報（amplitude）、事件日（event_day）與部位水位（position_level）。
 
 **注意**：讀的是 `ndx_last_analysis.json`，**不是** `last_analysis.json`（那是 SPX 的）。搞混會讓兩套帳本互相污染且無法回溯修復。
 
@@ -104,9 +104,9 @@ repo 與 SPX 系統共用：`https://github.com/johnnyhsu5509/spx-analysis`
 
 - `volatility_scale`／`breadth`／`sector`／`macro`：原樣搬進 `ndx_last_analysis.json`
 - `facts`：跳空、收盤位置、量比（含 rule36 是否觸發、QQQ 量比）、均線斜率、連續天數（MA200 之下第幾日、MA20<MA50 第幾日、VXN≥28 第幾日）、費波回撤位、60 日新高低、宏觀前值與漲跌、30 分 K。**敘事裡用到這些數字時一律抄這裡，不得手算**
-- `futures`：NQ／ES 最新價對資料日結算的漲跌，換算成幾個 A（報告頁首自動顯示「期貨隱含開盤」一行；|距離| ≥ 1.0A 會標示）
+- `futures`：NQ／ES 最新價對資料日結算的漲跌，換算成幾個 A（報告「市場狀態與兩套規則」一段自動顯示；|距離| ≥ 1.0A 會標示）
 - `spx_news`：SPX 同一資料日的新聞檢索（Step 1.6 用）；SPX 還沒跑就是 null
-- 每條序列都截到資料日為止（週日晚間期貨盤的新列不會被當成資料日的值）；`facts.stale` 列出沒更新到資料日的序列，**有列出的就在資料註記寫明，不得當成當日值**
+- 每條序列都截到資料日為止（週日晚間期貨盤的新列不會被當成資料日的值）；`facts.stale` 列出沒更新到資料日的序列，**有列出的就寫進 `data_quality`，不得當成當日值**
 
 排程執行順序：`fetch_today.py --symbol ndx` → `check_duplicate.py --symbol ndx` → `ndx_aux.py` → 新聞檢索 → 寫敘事 JSON（格式照 `scripts\_ndx_narrative_*.json` 最近一份）→ `daily_run.py --symbol ndx --docs docs --today scripts\ndx_today_data.txt --aux scripts\ndx_aux.json --narrative 檔`（先不加 `--out` 試跑，再加 `--out docs` 正式寫入）→ commit、push。
 
@@ -188,46 +188,34 @@ repo 與 SPX 系統共用：`https://github.com/johnnyhsu5509/spx-analysis`
 - **Brier score 同步更新**：brier=(拉回機率/100 − outcome)²，outcome：跌=1、漲=0、平=排除不計。基準=0.25
 - **報拉回機率的紀律**：~~有把握時敢報 <35% 或 >75%~~ → **Phase 3（2026-10-16）起一律報 50**，只有引用已核准方向規則才可偏離（見 Step 4b）
 - **P&L 模擬帳本同步更新**：用今日 NDX OHLC 機械判定上次策略表的成交/出場，追加至 `{repo}\docs\ndx_pnl_ledger.json`，重算累積 weighted_bp；同時把本次新策略表以 trades_pending 寫入供明日判定（Phase 3 預設休眠後 trades_pending 通常為空，影子單另寫 shadow_ledger）
-- **【Phase 3・2026-10-16 起】振幅帳 `amp_track`（ndx_track_record.json）每日必更新**：對前一份報告的振幅預報，用今日 OHLC 判定並追加 {report_date, A_pct, band_lo, band_hi, r0_ref_pct, actual_range_pct＝(今日高−今日低)/前收×100, log_err＝|ln(actual/A)|, r0_log_err＝|ln(actual/r0)|, in_band}；summary 重算平均 log_err、r0_log_err（舊算法基準）與 50% 區間覆蓋率（目標 45–55%）。累積 60 筆後 log_err 不比 r0 小、或覆蓋率長期 <40%／>60%，要回報用戶。**候選 A2 影子帳（2026-11-23 登記）**：A2＝√(A×r0)、區間同比例縮放，由腳本自動記在每筆的 `a2_*` 與 `summary.a2_shadow`，報告第三區自動多一行；**A2 只是影子記帳，不得取代 A、不得寫進 headline 或摘要行**；前瞻樣本（report_date ≥ 2026-11-23）滿 60 筆才比較，之前不下結論。方向帳照舊計分（方向恆 50 → 方向分數等於永遠中性、Brier 恆 0.25，屬預期）
+- **【Phase 3・2026-10-16 起】振幅帳 `amp_track`（ndx_track_record.json）每日必更新**：對前一份報告的振幅預報，用今日 OHLC 判定並追加 {report_date, A_pct, band_lo, band_hi, r0_ref_pct, actual_range_pct＝(今日高−今日低)/前收×100, log_err＝|ln(actual/A)|, r0_log_err＝|ln(actual/r0)|, in_band}；summary 重算平均 log_err、r0_log_err（舊算法基準）與 50% 區間覆蓋率（目標 45–55%）。累積 60 筆後 log_err 不比 r0 小、或覆蓋率長期 <40%／>60%，要回報用戶。**候選 A2 影子帳（2026-11-23 登記）**：A2＝√(A×r0)、區間同比例縮放，由腳本自動記在每筆的 `a2_*` 與 `summary.a2_shadow`，報告「試跑中」一段由腳本產生；**A2 只是影子記帳，不得取代 A、不得寫進 headline 或摘要行**；前瞻樣本（report_date ≥ 2026-11-23）滿 60 筆才比較，之前不下結論。方向帳照舊計分（方向恆 50 → 方向分數等於永遠中性、Brier 恆 0.25，屬預期）
 - **【Phase 3・2026-10-16 起】影子帳 `shadow_ledger`（ndx_pnl_ledger.json）每日必更新**（規則見 Step 5c）：判定前一份報告的兩張影子單，**只寫 shadow_ledger，不進 P&L 主帳**；主帳在無實單日記 0bp
 
 偏差分析：未命中的原因。若發現系統性錯誤 → 寫入 system_rules。
 候補（cand-xxx）上限 15 條（2026-10-02 核准）：達上限時新增前須先結案一條；已實施的工程項目不佔候補。
 
-### Step 3 — 七維分析（報告第二區）
+### Step 3 — 為什麼漲跌＋是不是事件日（2026-12-24 報告起取代七維分析）
 
-> **Phase 3（2026-10-16 起）**：七維分析保留為**敘事與關鍵價位**。各維的多空判斷寫在文字裡，**不再換算成機率**（見 Step 4b：方向恆報 50，直到有已核准的方向規則）。
+> 停寫：七維分析、葛蘭威爾、纏論、波浪與情景、支撐壓力與費波價位、掛單表、watch_points。
+> 依據：2010 年至今的 NDX 日線，最近支撐守住 51.9%、隨機畫線 53.3%；最近壓力 44.0%、隨機 44.7%。過去 76 份報告自己畫的價位也和隨機沒有差別。200 日線的部位水位規則是另外驗證的，不受影響。
 
-0. **廣度（Breadth）** — 讀 `ndx_today_data.txt` 的 `breadth` 區塊
-   - `qqqe_qqq_ratio`：QQQE(等權NDX)/QQQ(市值權重)。**升＝成分股普遍參與；降＝少數權值撐盤**
-   - `chg_5d_pct` ≥ +0.5%＝廣度擴張；≤ −0.5%＝廣度窄化
-   - **NDX 的權重集中度遠高於 SPX**（前七大約佔四成以上），廣度窄化時指數強度打折更明顯，示警門檻要比 SPX 敏感
-   - 抓不到時為 `null`，標註「廣度資料缺」，不得憑空推測
+這一步只寫下面幾項，放進敘事 JSON 的 `last_analysis`：
 
-1. **價格行為**：K線形態、量價關係、與前高/前低相對位置、是否創 ATH
+1. **`plain_news`（必寫）**：三句白話，寫法見 Step 6 的「頁首三句白話」。
+2. **`event_day`（必寫）**：預報日有沒有 rule4 的重大數據或權值股財報，只寫事件名稱與日期。
+3. **`news_check_rule49`（必寫）**：沿用 SPX 檢索或自己搜尋、哪些已查證、哪些待查證。簡短條列。
+4. **`rating`**：一到兩句，不寫價位。
+5. **`data_quality`**：`facts.stale`、`vol_fallback`、rule36 觸發等資料問題；沒有就不寫。要讓讀者看到的（例如 VXN 改用 Cboe 補值）再給 `html.data_note` 一句。
+6. **`system_rules_notes_extra`**：只寫今天有觸發、或和前一份不同的規則。
 
-2. **均線系統**：MA5/20/50/200 排列、乖離率、金叉/死叉
-   - **注意 MA20 與 MA50 的相對位置**：MA20 低於 MA50 ＝ 中期結構仍在修復，即使短均線多頭排列也不算完整多頭
+`technicals`、`breadth`、`sector`、`macro`、`regime_check`、`spx_cross_check`、`volatility_scale`、`changes`（今天的變化）由腳本直接搬數字，不要手寫。這次沒給的敘事欄位會從帳本拿掉，不會留下前一天的舊文字。
 
-3. **技術指標**：RSI(14)、MACD、布林帶、KD
-   - **一律用 `ndx_today_data.txt` 的數值（rule33）**，不得臨場改算
-   - NDX 的 RSI 超買區實務上比 SPX 更常觸及且更能持續，**>70 不等於立刻回檔**，須配合 MACD 柱與廣度一起看
+### Step 3.5 — 波動尺度（NDX 專屬；由腳本記錄）
 
-4. **葛蘭威爾八大法則**：買①②③④／賣⑤⑥⑦⑧
+- 所有停損、距離都以 **NDX 自己的 A** 為單位（`amplitude.amp_forecast_pct`／`amp_forecast_pts`），不得套 SPX 的數值。
+- ATR14、近 5 日均振幅、A_NDX ÷ A_SPX（長期約 1.25–1.37 倍）由腳本寫進 `volatility_scale` 與 `spx_cross_check`；報告只顯示「是 SPX 的幾倍」一行。
 
-5. **纏論**：當前筆方向、中樞區間、段結構、頂/底背馳
-
-6. **艾略特波浪**：波段位置、費波回撤位（讀 `ndx_aux.json` 的 `facts.fib`）、推動浪目標、**多情景評估**（列 2–3 個方案，**不寫百分比**——2026-11-23 起取消：這些機率沒有回測也沒有計分，和「方向恆 50、不用數字表達偏見」相衝突）
-
-### Step 3.5 — 波動尺度校正（NDX 專屬，必做）
-
-在給任何價位、停損、目標前，先算出 NDX 當日的波動尺度並寫進報告：
-
-- **隔日振幅預報 A**（讀 `amplitude.amp_forecast_pct`／`amp_forecast_pts`）與 50% 區間——**Phase 3 起所有停損、距離、目標都以 A 為單位**
-- **ATR14（%）** 與 **近5日均振幅（%）**（`amplitude.atr14_pct`、`r0_rule27_ref_pct`，僅作參考）
-- **與 SPX 的比值**：A_NDX ÷ A_SPX（長期約 1.25–1.37 倍，會隨 regime 變動，要當日實算）
-
-> **這一步的意義**：同樣「一天」，NDX 的振幅本來就大得多。所有停損寬度、掛單距離、目標距離都必須以 NDX 自身的波動計算。**用 SPX 的距離感設 NDX 的停損 = 系統性過窄 = 被日常波動洗掉**，這正是建立本系統的初衷。
+> **這一步的意義**：同樣「一天」，NDX 的振幅本來就大得多。用 SPX 的距離感設 NDX 的停損 = 系統性過窄 = 被日常波動洗掉，這正是建立本系統的初衷。
 
 ### Step 4 — 主輸出：隔日振幅預報＋方向（Phase 3，2026-10-16 起取代「拉回機率評分」）
 
@@ -246,53 +234,36 @@ repo 與 SPX 系統共用：`https://github.com/johnnyhsu5509/spx-analysis`
 **4b 方向（預設中性 50）**
 - `pullback_prob` 欄位延續（App 與 Brier 帳相容），**一律報 50、bias 一律「中性」**，報告寫「方向無 edge」
 - 只有引用**已核准的方向規則**才可偏離 50。核准門檻：長歷史（2000 年起）walk-forward 樣本外；列出試驗次數並通過 BH（q=5%）；扣成本後以 A 為單位期望值 >0 且 95% 區間不含 0；換定義不翻轉。**目前沒有任何方向規則達標**
-- 七維分析、葛蘭威爾、纏論、波浪照寫，情景可以列成敘事，但**情景權重不再推導成 headline**（rule16 推導式停用）
+- 七維分析、葛蘭威爾、纏論、波浪與情景自 2026-12-24 報告起停寫（見 Step 3）；rule16 推導式停用
 - **rule54（多頭過熱不計偏空）**：方向恆 50 後沒有作用對象；它的證據（多頭中過熱日 5D 拉回率 51.2% vs 基準 56.5%）改列為**環境水位**描述（多頭過熱＝低波動環境），方向效力待依新門檻重驗
-- 禁止用 46／54／56 這類數字表達「有點偏」：偏見寫在文字裡，數字維持 50
+- 禁止用 46／54／56 這類數字表達「有點偏」：數字維持 50
 
 **4c 過渡期（2026-10-16 起 4 週）**：報告 KPI 並列「隔日振幅預報」與「拉回機率 50（方向無 edge）」；4 週後由 Johnny 決定是否拿掉拉回機率欄。
 
-### Step 4.5 — Regime 環境水位（必做）
+### Step 4.5 — Regime 環境水位（只記錄，2026-12-24 報告起不寫進報告）
 
 讀 `ndx_today_data.txt` 的 `regime`（5D）與 `regime.horizon_1d`（1D）。依據 `backtest_ndx.py`（2015-10 起；2026-10-16 已修正 1D 評分錯配並季度重跑）。
 
 > **定位（Phase 2 B6 長歷史驗證）**：regime 是**環境水位**，不是明日計時器。2003 年起 walk-forward 全期有效（5D AUC 0.592、1D 0.643），但**同一年內**日與日之間幾乎沒有鑑別力（逐年 5D AUC 中位 0.49、1D 0.57）。1D 的技巧約是 5D 的兩倍，**以 1D 為主**。
 
-呈現方式：
-```
-環境水位（regime）：1D 拉回 XX.X%（基準 XX.X%，±X.Xpp）｜5D 拉回 XX.X%（基準 XX.X%，±X.Xpp）
-  ├ VXN：{regime} → 1D XX.X% ／ 5D XX.X%
-  ├ 趨勢：{regime} → 1D XX.X% ／ 5D XX.X%
-  └ MA20：{regime} → 1D XX.X% ／ 5D XX.X%
-```
+數字由腳本寫進 `ndx_last_analysis.json` 的 `regime_check`，報告不再列出。
 （拉回定義：盤中低點跌破訊號日收盤 −1.00%；1D＝隔日、5D＝未來 5 日）
 
-- `horizon_1d` 為 null 時只列 5D 並註明
+- `horizon_1d` 為 null 時要在回報裡註明
 - 看**超額（vs_base）**，不看絕對值；VXN 18/28、MA200、±3% 位在參數平原上（14 種定義 AUC 標準差 0.005），**不得調整**
 - 常數維持 2015 年起的窗口（V3 驗證：改用 2001 年起長歷史常數未通過）；低波動檔（VXN<18）近年罕見，實務上以中波動檔為基準線
 - 合併規則（同向→信心提高、分歧→減半）：方向預設中性後暫無適用對象；regime **不產生倉位指令**
 - 每季重跑 `{repo}\scripts\backtest_ndx.py`（`--dry-run` 可先試跑、不寫 docs）
 
-### Step 4.6 — 與 SPX 系統的交叉對照（必做）
+### Step 4.6 — 與 SPX 系統的交叉對照（由腳本記錄）
 
-讀取 `{repo}\docs\last_analysis.json`（SPX 當日結果），並列呈現：
+SPX 同一資料日要先跑完（腳本會檢查）。兩邊的 A、regime 1D 超額、VXN／VIX 與 A 比由腳本寫進 `spx_cross_check`，報告只顯示「NDX 的預估振幅是 SPX 的幾倍」。
 
-```
-NDX：振幅 A X.XX%｜regime 1D 超額 ±X.Xpp｜VXN XX.XX（X波動檔）
-SPX：振幅 A X.XX%｜regime 1D 超額 ±X.Xpp｜VIX XX.XX（X波動檔）
-A_NDX ÷ A_SPX = X.XX（長期 1.25–1.37）｜環境：【一致／分歧】——成因：（一行說明）
-```
+A 比 >1.45 或 <1.15（科技側特別動盪或特別安靜），或兩邊波動檔不同時，成因若已在新聞檢索查到，寫進 `plain_news` 的其中一句；查不到就不寫，不猜。兩套方向都恆為 50，不比方向。
 
-**環境分歧時必須寫出成因**，常見三類：
-1. **波動檔不同**（VIX 低波動檔但 VXN 中波動檔）→ 風險集中在科技側
-2. **振幅比偏離長期區間**（A 比 >1.45 或 <1.15）→ 科技側特別動盪或特別安靜
-3. **廣度不同**（SPX 廣度擴張但 QQQE/QQQ 窄化）→ 資金在輪出科技
+### Step 5 — 掛單幾何與影子帳（Phase 3，2026-10-16 起；2026-12-24 報告起只記帳，不寫進報告）
 
-**禁止**只因兩邊數字接近就寫「一致」——要確認是**同樣的理由**導致接近。兩套方向都恆為 50，不再比方向。
-
-### Step 5 — 掛單幾何與影子帳（報告第三區）（Phase 3，2026-10-16 起）
-
-**5a 預設休眠（prc-013）**：沒有已核准的方向規則 → **不掛實單**。策略表區塊寫「本日無已核准的方向 edge → 不掛實單」，並列出關鍵支撐／壓力、振幅 A，以及「若要掛單」各距離的事前成交率（5b 表）。
+**5a 預設休眠（prc-013）**：沒有已核准的方向規則 → **不掛實單**。報告不寫策略表、支撐壓力或「若要掛單」表；`predictions.strategy_status` 由腳本寫入。
 > **證據**：2014–2026 不帶方向的限價單：空單在所有距離與停損組合下都是負期望；只有貼近收盤的多單有小幅正值（最好一格 t=2.4），但 30 格同時檢驗未通過多重檢驗，且很可能只是 NDX 長期上漲的漂移（同期漲約 8.4 倍）。**不能據此放行多單**。
 > rule53 的「全日不掛」由例外變成預設；rule27（距離 0.6×預期振幅）與 rule52（停損 ≥max(0.5ATR, 結構位外)）的幾何部分由 5b 取代。
 
@@ -411,6 +382,13 @@ python3 scripts\phase3_fields.py --symbol ndx --docs docs --today scripts\ndx_to
 
 ### Step 6 — 產出 HTML 報告 + 推 GitHub
 
+一份 HTML（2026-12-24 報告起為瘦身版，和 SPX 同一套版面），由 `daily_run.py` 產生，不要手寫：
+```
+頁首卡片：現有持股的動作、200 日線位置、三句白話（plain_news）、和前一份比（changes）、隔天會動多大、兩套規則誰領先
+下面收合：成績單、試跑中的新算法（A2）、市場狀態與兩套規則、市場筆記速記、部位水位
+```
+敘事 JSON 的 `html` 區塊全部選填：`notes_watch`（明日觀察）、`notes_catalyst`（今日催化劑）沒給時，腳本用 `event_day` 與 `plain_news` 補上；`data_note` 有資料問題才給。
+
 ```
 產出：{repo}\docs\ndx-analysis-YYYYMMDD.html
 同時覆蓋：{repo}\docs\ndx\index.html   ← NDX 固定入口（書籤用）
@@ -420,9 +398,9 @@ git add + commit + push（PowerShell 用分號串接，不能用 &&）
 
 **頁首三句白話（2026-12-23 起，Johnny 核准）**：敘事 JSON 的 `last_analysis` 加 `plain_news`＝`{"date": "資料日 YYYY-MM-DD", "items": ["…", "…", "…"]}`，最多 3 句、每句 40 字以內，用白話說明那一天為什麼漲或跌。只用本次新聞檢索查到的內容；只有報導、沒查證的寫「報導說」；還沒發生的事要寫明「還沒…」；查不到原因就寫「原因還沒查到」，不猜。不用術語、不寫規則編號、不寫買賣建議、不寫個人部位。`date` 不是這次的資料日，頁面不會顯示。頁首其他白話文字由 `scripts\plain_card.py` 自動產生，不要手寫。
 
-**今日變化（2026-11-23 起）**：`daily_run.py` 自動比對前一份報告，把狀態變化（水位切換、收盤穿越 MA20／MA50、均線交叉、進出布林通道、RSI 進出 30／70、VXN 換檔、60 日新高低、A 的變化）寫進 `ndx_last_analysis.json` 的 `changes`，並顯示在頁首；不要手寫。
+**今天的變化（2026-11-23 起；2026-12-24 報告起改成白話）**：`daily_run.py` 自動比對前一份報告，寫進 `ndx_last_analysis.json` 的 `changes` 並顯示在頁首卡片：上次預報準不準、離 200 日線多遠、收盤穿越 200／50／20 日線、預估振幅與 VXN 的升降、市場狀態改變、60 日新高低。兩套共用 `mech_lib.changes`，不要手寫。
 
-**頁面頂端摘要行（2026-11-04 Phase 3 修正起，每份 JSON 與 HTML 都要有）**：一行寫「資料日、方向、A、關鍵價位／MA200、預報日是否事件日」。
+**頁面頂端摘要行（2026-11-04 Phase 3 修正起，每份 JSON 與 HTML 都要有）**：一行寫「資料日、方向、A、MA200、預報日是否事件日」。
 - JSON：`ndx_last_analysis.json` 的 `summary_line`（另有 `position_level`、`amp_hit_rate`、`event_day`）。HTML：放在頁面最上方（`<div class="wrap">` 之後），同一區塊第二行是振幅命中率（NDX 自己的 `amp_track`，A 的 50% 區間，n 未達 60 筆標「無統計意義」）。
 - `event_day`＝`{is_event_day: true|false, note}`，判斷與 Step 4a 的「事件日」是**同一個**（rule4 已知事件：重大數據／財報，或已查證的重大排程事件），不另設標準。沒有查證就不填，摘要行會顯示「未標註」，不要猜。
 - 不要手寫摘要行。寫完 `ndx_last_analysis.json` 與 HTML 後執行（可重複執行；`ndx_today_data.txt` 的 trade_date 必須等於資料基準日；方向不會被改動）：
@@ -455,7 +433,7 @@ git add + commit + push（PowerShell 用分號串接，不能用 &&）
 > **個人化部位建議只在對話中輸出，不落檔。**
 
 > **【硬規則・分析潔淨】rule32：個人財務狀況不得進入分析層**
-> **禁止**把用戶的現金流、負債、帳戶規模、容錯能力、心理承受度，當成拉回機率、情景權重、七維分析任何一維、關鍵價位、策略進出場價、停損、目標、或「風報比好不好」的理由。
+> **禁止**把用戶的現金流、負債、帳戶規模、容錯能力、心理承受度，當成拉回機率、策略進出場價、停損、目標、或「風報比好不好」的理由。
 >
 > **正確做法**：
 > 1. **分析層**：只用價格、量、指標、廣度、類股、宏觀、regime 統計
@@ -465,7 +443,7 @@ git add + commit + push（PowerShell 用分號串接，不能用 &&）
 >
 > 注意：本系統存在的理由本身就是「用戶部位貼近 NDX」，但這只影響**選哪個指數分析**，不影響**分析怎麼做**。
 
-`ndx_last_analysis.json` 必含欄位：trade_date / close / change_pct / vxn / pullback_prob（Phase 3 起恆為 50）/ rating / **amplitude**（Phase 3：A_pct、band_lo、band_hi、r0_ref_pct、c、vol_pct_1y，供振幅帳判定）/ **direction**（{prob: 50, bias: "中性", rule: null}）/ predictions（short_bias、key_resistance、key_support、fib_targets、zhongshu、elliott、strategies、watch_points）/ catalysts / **system_rules** / backtest_prev / spx_cross_check / dashboard_url / **position_level**（rule59：state、close、ma200、pct、since、switched_today、data_missing） / **event_day**（{is_event_day, note}）/ **amp_hit_rate**（A 的 50% 區間命中率）/ **summary_line**（頁面頂端摘要行，見 Step 6）
+`ndx_last_analysis.json` 必含欄位：trade_date / close / change_pct / vxn / pullback_prob（Phase 3 起恆為 50）/ rating / **amplitude**（Phase 3：A_pct、band_lo、band_hi、r0_ref_pct、c、vol_pct_1y，供振幅帳判定）/ **direction**（{prob: 50, bias: "中性", rule: null}）/ predictions（short_bias、strategies、strategy_status、geometry_A、shadow_orders，都由腳本寫；支撐壓力、費波、纏論、波浪、watch_points 自 2026-12-24 報告起不寫）/ plain_news / changes / technicals / regime_check / **system_rules** / backtest_prev / spx_cross_check / dashboard_url / **position_level**（rule59：state、close、ma200、pct、since、switched_today、data_missing） / **event_day**（{is_event_day, note}）/ **amp_hit_rate**（A 的 50% 區間命中率）/ **summary_line**（頁面頂端摘要行，見 Step 6）
 
 ---
 
@@ -537,13 +515,13 @@ git add + commit + push（PowerShell 用分號串接，不能用 &&）
    - 同時看 10Y（±5bps）、DXY、**ES 強弱（大盤對照）**、SOXX、macro_backdrop
    - **先看 `session` 時段標示**：ASIA_THIN＝亞洲薄盤，反轉率高、**不可據此執行**，21:00 後必須複查；**WEEKEND_CLOSED**（CME 週五 17:00 至週日 18:00 ET 休市）＝整份 ndx_es_check 都是前一交易日結算值、非即時，不得當盤前讀數，此時 `semi_vs_ndx` 是週五收盤的同日比較
    - **SOXX 半導體（rule15）**：對 NDX 是引擎指標；美盤時段看 `semi_vs_ndx` 背離值，≤−1.0pp＝輪動殺半導體警報
-   - `implied_ndx_open` 為隱含現貨開盤近似值，直接對照關鍵價位表
+   - `implied_ndx_open` 為隱含現貨開盤近似值，對照 200 日線與「昨收 ± A」
 3. 輸出手機一眼看完的短結論，格式照下例：
    ```
    NQ期貨：-1.10%（偏空）｜ES：-0.81%（大盤同步偏空）
    10Y：4.51%（+5.8bps 壓股）｜DXY：持平｜VXN：21.51（中波動檔）
    盤前合成：RISK_OFF 偏空（-2）
-   隱含NDX開盤：29,829（距前收 -1.1%＝-0.9A；跌破MA5 29,879）
+   隱含NDX開盤：29,829（距前收 -1.1%＝-0.9A）
    → 本系統無方向部位指令｜今晚預估振幅 1.21%（約 ±362 點），目前已用掉 0.9A
    ```
 4. 用戶問「要不要調整部位」時，依 rule32 另段標示「這段是部位建議，不是分析」再回答
@@ -563,7 +541,7 @@ git add + commit + push（PowerShell 用分號串接，不能用 &&）
 ⚠️ 台灣時間 22:30–23:00 執行，是最終過夜閘門。
 
 1. 執行 `check_open30.py --symbol ndx` 與 `check_es.py --symbol ndx`
-2. 對照 `ndx_last_analysis.json` 的關鍵位，輸出**過夜決策**（關鍵位守破、類股同步、明確指令收尾）——這是**部位建議**（rule32 另段標示）；停損距離建議以 A 表示，並說明今晚已用掉多少 A
+2. 對照 `ndx_last_analysis.json` 的 200 日線（`position_level.ma200`）與振幅 A，輸出**過夜決策**（在 200 日線哪一邊、離多遠，類股同步，明確指令收尾）——這是**部位建議**（rule32 另段標示）；停損距離建議以 A 表示，並說明今晚已用掉多少 A
 3. 原則：跳空風險靠**部位大小**控管而非停損價。**NDX 跳空幅度大於 SPX**，過夜部位要更保守
 
 ---
@@ -584,7 +562,7 @@ git add + commit + push（PowerShell 用分號串接，不能用 &&）
 - **禁止 print 中文**到 subprocess stdout（Windows cp950 亂碼）→ 寫 .txt 後用 Read 讀
 - **終端出現亂碼 ≠ 資料損毀**——cp950 只影響 stdout 顯示，JSON 檔本身是 UTF-8 正確的。判定資料有問題前，先用 Read 工具直接讀檔確認
 - `check_es.py` / `check_open30.py` 必須看 `data_status`：`OK`可信／`PARTIAL`合成分不可信須標註／`ALL_FAILED`**禁止把「缺資料」讀成「市場中性」**
-- 已知限制：`check_open30.py` 的量能抓指數成交量，yfinance 偶爾不準或為 0 → **開盤確認以方向+關鍵位為主，量能當參考**
+- 已知限制：`check_open30.py` 的量能抓指數成交量，yfinance 偶爾不準或為 0 → **開盤確認以方向與首 30 分用掉多少 A 為主，量能當參考**
 - yfinance 回傳 DataFrame 可能是 MultiIndex columns → 需 squeeze() 或攤平
 - PowerShell 不支援 `&&` → 用分號 `;`
 
@@ -592,29 +570,23 @@ git add + commit + push（PowerShell 用分號串接，不能用 &&）
 
 ## 市場筆記標準輸出格式
 
+以下區塊由 `daily_run.py` 自動產生，不要手寫。第一行的「📋 市場筆記速記」幾個字不可更動（Finance Tracker 用它找到這一段）：
+
 ```
-📋 NDX 市場筆記速記
+📋 市場筆記速記（NDX）
 
 日期：YYYY-MM-DD
 收盤：XX,XXX（+X.XX%）
 VXN：XX.XX
 拉回機率：50%（方向無 edge）
-隔日振幅：X.XX%（50% 區間 X.XX–X.XX%）
+隔日振幅：X.XX%（約 XXX 點，50% 區間 X.XX–X.XX%）
+200 日線：XX,XXX（收盤在上面／下面 X.X%）
 
-纏論中樞：XX,XXX – XX,XXX
-關鍵支撐：XX,XXX / XX,XXX / XX,XXX
-關鍵阻力：XX,XXX / XX,XXX / XX,XXX
-
-SPX 對照：振幅 A X.XX%｜A 比 X.XX｜環境【一致/分歧】
 今日催化劑：（一行簡述）
 明日觀察：（一行簡述）
 
-策略摘要：
-實單：不掛（本日無已核准的方向 edge）
-影子單：多 XX,XXX（停損 XX,XXX）｜空 XX,XXX（停損 XX,XXX）
-
 📌 回測參照（下次勿刪）：
-拉回機率 XX%｜支撐 XX,XXX / XX,XXX｜阻力 XX,XXX / XX,XXX｜纏論上沿 XX,XXX
+拉回機率 50%｜隔日振幅 X.XX%（XXX 點）｜200 日線 XX,XXX
 ```
 
 ---
@@ -633,5 +605,5 @@ SPX 對照：振幅 A X.XX%｜A 比 X.XX｜環境【一致/分歧】
 
 1. 美股休市 → 說明休市並以最近交易日分析
 2. 圖表顏色編碼：多頭=綠色，空頭=紅色，中性=黃色/金色
-3. 每次分析最後列出「明日需觀察的關鍵點」（寫入 watch_points）
+3. 隔天要注意的事件寫在 `event_day`，不再另寫 watch_points
 4. **NDX 與 SPX 的報告、帳本、檔名一律分開**，任何時候都要能一眼看出這份是哪一套

@@ -304,14 +304,47 @@ def event_text(ev):
     return ('是' if ev['is_event_day'] else '否') + (f"（{ev['note']}）" if ev.get('note') else '')
 
 
+def changes(old, td, plv, amp, ev, fear='vix', state='market_state', now=None, facts=None):
+    """「今天的變化」：和前一份報告比，全部用現成數字寫成白話。old＝更新前的 last_analysis；ev＝剛判定完的那筆振幅。
+    fear＝波動指數欄位（vix／vxn）；state＝市場狀態欄位，now＝這次的市場狀態（沒給就讀 today_data）；facts 有給才寫 60 日新高低。"""
+    C, out = td['close'], []
+    act, prev_pts = ev['actual_pts'], ev['A_pts']
+    out.append(f"{md(ev['date'])} 的預報：說會動 {prev_pts:,.0f} 點左右，實際動了 {act:,.0f} 點，" + {'in': '在預估範圍內', 'low': '比預估的範圍小', 'high': '比預估的範圍大'}[ev['pos']])
+    was = old.get('position_level') or {}
+    side = lambda p: f"{'上面' if p > 0 else '下面'} {abs(p):.1f}%"  # noqa: E731
+    if plv['switched_today']:
+        out.append(f"收盤{'站上' if plv['pct'] > 0 else '跌破'} 200 日線（{plv['ma200']:,.0f}）")
+    elif was.get('pct') is not None:
+        gap = abs(plv['pct']) - abs(was['pct'])
+        out.append(f"離 200 日線：{side(was['pct'])} → {side(plv['pct'])}" + ('，差不多' if abs(gap) < 0.1 else '，拉遠了' if gap > 0 else '，靠近了'))
+    ot, oc = old.get('technicals') or {}, old.get('close')
+    for k, name in (('ma50', '50 日線'), ('ma20', '20 日線')):
+        if oc is not None and ot.get(k) and (oc > ot[k]) != (C > td[k]):
+            out.append(f"收盤{'站上' if C > td[k] else '跌破'} {name}（{td[k]:,.0f}）")
+    oa = (old.get('amplitude') or {}).get('A_pts')
+    if oa:
+        r = amp / oa - 1
+        out.append(f"隔天會動多大：{oa:,.0f} 點 → {amp:,.0f} 點" + ('，差不多' if abs(r) < 0.05 else '，變大' if r > 0 else '，變小'))
+    if old.get(fear) is not None:
+        d = td[fear] - old[fear]
+        out.append(f"市場緊張程度（{fear.upper()}）：{old[fear]:.1f} → {td[fear]:.1f}" + ('，差不多' if abs(d) < 0.5 else '，升高' if d > 0 else '，降低'))
+    a, b = (old.get(state) or {}).get('state'), (now or td.get(state) or {}).get('state')
+    if a and b and a != b:
+        out.append(f'市場狀態：{a} → {b}')
+    for k, name, x in (('low_60d', '最低', 'low'), ('high_60d', '最高', 'high')):
+        if (facts or {}).get(k):
+            out.append(f'盤中來到最近 60 天的{name}點（{td[x]:,.0f}）')
+    return {'vs': old.get('data_basis', '')[:10], 'items': out}
+
+
 def summary_line(sym, la, pos):
     """頂端一行摘要：資料日、方向、A、關鍵價位／MA200、預報日是否事件日。la 須已含 amplitude、predictions、event_day、direction。"""
     am, pr = la['amplitude'], la.get('predictions') or {}
     # SPX 的水位只描述 SPX 自己；科技／NDX／QQQ／半導體這一籃的倉位一律跟 NDX（見 holding_action），避免兩個「水位」被讀成矛盾
     lvl = f"SPX 自身水位{pos['state']}；科技籃倉位跟 NDX" if sym == 'SPX' else f"水位{pos['state']}"
-    # SPX 2026-12-24 起不再寫支撐壓力（回測和隨機差不多）；沒有就整段不顯示。NDX 照舊
+    # 2026-12-24 起兩套都不再寫支撐壓力（回測和隨機差不多）；沒有就整段不顯示
     keys = (f"關鍵位 支撐 {_levels(pr.get('key_support'))} 壓力 {_levels(pr.get('key_resistance'))}｜"
-            if sym != 'SPX' or pr.get('key_support') or pr.get('key_resistance') else '')
+            if pr.get('key_support') or pr.get('key_resistance') else '')
     return (f"{sym}｜資料日 {la['data_basis'][:10]}（收 {la['close']:,.2f}）｜方向 {la['direction']['prob']}（中性・無 edge）｜"
             f"A {hu(am['A_pct'], 2):.2f}%（約 ±{am['A_pts']:.0f} 點；50% 區間 {hu(am['band_lo'], 2):.2f}–{hu(am['band_hi'], 2):.2f}%）｜"
             f"MA200 {pos['ma200']:,.2f}（收盤 {pos['pct']:+.2f}%・{lvl}）｜"

@@ -109,12 +109,12 @@ class SummaryLineTest(unittest.TestCase):
         self.assertTrue(self.line({'is_event_day': None, 'note': ''}).endswith('事件日：未標註'))
         self.assertTrue(self.line({'is_event_day': False, 'note': ''}).endswith('事件日：否'))
 
-    def test_missing_levels_show_dash(self):
+    def test_no_levels_no_empty_section(self):
         la = la_fixture()
         la['predictions'] = {}
         pos = ml.position_level(PositionLevelTest.OLD, 7568.92, 7315.89, '2026-11-03')
-        self.assertIn('支撐 — 壓力 —', ml.summary_line('NDX', la, pos))
-        self.assertNotIn('關鍵位', ml.summary_line('SPX', la, pos))   # SPX 2026-12-24 起不再寫支撐壓力
+        for sym in ('NDX', 'SPX'):   # 2026-12-24 起兩套都不再寫支撐壓力
+            self.assertNotIn('關鍵位', ml.summary_line(sym, la, pos))
 
 
 class HtmlInjectTest(unittest.TestCase):
