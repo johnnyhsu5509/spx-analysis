@@ -76,8 +76,9 @@ class MissedTest(unittest.TestCase):
         self.assertNotIn('漏跑提醒', banner_html(la))
         apply_missed(la, OLD, LV, 'NDX')
         h = banner_html(la)
-        self.assertLess(h.index('對現有科技'), h.index('漏跑提醒'))
-        self.assertLess(h.index('漏跑提醒'), h.index('SUMMARY'))
+        self.assertLess(h.index('從全滿<b>減到一半</b>'), h.index('漏跑提醒'))      # 先講動作，再講漏跑，技術摘要在最後
+        self.assertLess(h.index('漏跑提醒'), h.index('對現有科技'))
+        self.assertLess(h.index('對現有科技'), h.index('SUMMARY'))
 
 
 def series(n, end='2026-12-22'):

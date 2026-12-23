@@ -10,6 +10,7 @@ import os
 import re
 
 from mech_lib import banner_html, hu, ld, md
+from plain_card import fold
 from render_spx_html import head_from
 
 FILES = ('ndx_last_analysis.json', 'ndx_track_record.json', 'ndx_pnl_ledger.json')
@@ -154,6 +155,8 @@ def render(ledgers, td, nar, head):
     o.append(f"<footer>\n  NDX 分析系統｜與 SPX 並列、帳本分離｜資料來源 yfinance（日線＋30 分 K）｜新聞：{H['news_sources']}<br>\n"
              '  <a href="https://johnnyhsu5509.github.io/spx-analysis/ndx/" style="color:#a78bfa">NDX</a> · <a href="https://johnnyhsu5509.github.io/spx-analysis/spx/" style="color:#22d3ee">SPX</a><br><br>\n'
              '  <b>本分析僅供學習參考，不構成投資建議。</b>\n</footer>')
+    n0 = len(top) + 1
+    o = o[:n0] + fold(o[n0:], '今日變化、市場狀態與數字')
     return head + '<body>\n<div class="wrap">\n\n' + '\n\n'.join(o) + '\n\n</div>\n</body>\n</html>\n'
 
 

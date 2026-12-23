@@ -6,6 +6,8 @@ import math
 import re
 from decimal import ROUND_HALF_UP, Decimal
 
+from plain_card import card_html
+
 
 def ld(p):
     with open(p, encoding='utf-8') as f:
@@ -216,8 +218,6 @@ def numeric(d, tol=0.0):
 AMP_HIT_DEF = '實際振幅 (高−低)/前收×100 落在預報當時發布的 50% 區間 [band_lo, band_hi]（含端點）'
 P3_SUM = ('<!--phase3:summary-->', '<!--/phase3:summary-->')
 P3_POS = ('<!--phase3:position-->', '<!--/phase3:position-->')
-BANNER_STYLE = ('margin:0 0 16px;padding:12px 16px;border:1px solid #00e5ff;border-left:5px solid #00e5ff;'
-                'border-radius:8px;background:#0b1f26;color:#e0e0e0;line-height:1.6')
 
 
 def seed_position(track):
@@ -278,22 +278,16 @@ def summary_line(sym, la, pos):
 
 
 def banner_html(la):
-    """頁面頂端區塊：摘要行＋振幅命中率。含標記，可重複注入（取代舊區塊）。"""
+    """頁面頂端區塊：白話卡片（plain_card），原本的摘要行＋振幅命中率收進「技術版摘要」。含標記，可重複注入（取代舊區塊）。"""
     h = la['amp_hit_rate']
     rate = f"{h['hits']}/{h['n']} ＝ {h['rate_pct']}%（{h['date_from']}～{h['date_to']}）" if h['n'] else '尚無樣本'
     sub = f"振幅預報命中率（A 的 50% 區間）：{rate}；{h['note']}"
     ha = la.get('holding_action')
-    ms = la.get('missed_days')
-    warn = f'<div style="font-size:14px;font-weight:700;color:#ffb74d;margin-bottom:6px">{html.escape(ms["text"], quote=False)}</div>\n' if ms else ''
-    top = warn
+    tech = ''
     if ha:
-        top = (f'<div style="font-size:17px;font-weight:700;color:#00e5ff;margin-bottom:6px">{html.escape(ha["text"], quote=False)}</div>\n{warn}'
-               f'<div style="font-size:13px;margin-bottom:6px">{html.escape(ha["new_long"], quote=False)}</div>\n')
-        if ha.get('semis_ref'):
-            top += f'<div style="font-size:12px;color:#9e9e9e;margin-bottom:8px">{html.escape(ha["semis_ref"], quote=False)}</div>\n'
-    return (f'{P3_SUM[0]}\n<div class="phase3-summary" style="{BANNER_STYLE}">\n{top}'
-            f'<div style="font-size:15px;font-weight:700">{html.escape(la["summary_line"], quote=False)}</div>\n'
-            f'<div style="font-size:12px;color:#9e9e9e;margin-top:4px">{html.escape(sub, quote=False)}</div>\n</div>\n{P3_SUM[1]}')
+        tech = ''.join(f'<p>{html.escape(ha[k], quote=False)}</p>\n' for k in ('text', 'new_long', 'semis_ref') if ha.get(k))
+    tech += f'<p>{html.escape(la["summary_line"], quote=False)}</p>\n<p>{html.escape(sub, quote=False)}</p>'
+    return f'{P3_SUM[0]}\n<div class="phase3-summary pl">\n{card_html(la, tech, hu, md)}\n</div>\n{P3_SUM[1]}'
 
 
 def position_html(sym, pos):
