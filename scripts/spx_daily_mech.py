@@ -8,22 +8,69 @@
 import argparse
 import os
 
-from mech_lib import amp_hit_rate, eval_session, ld, log_err, md, mean_hu, merge, next_bday, position_state, seed_position, session_on_or_after, shadow_fill, summary_line, sv
+from mech_lib import amp_hit_rate, blend_forecast, blend_grade, blend_summary, eval_session, ld, log_err, md, mean_hu, merge, next_bday, position_state, seed_position, session_on_or_after, shadow_fill, summary_line, sv
 
 K_ENTRY, S_STOP, DIR_TH = 0.4, 0.5, 0.3
 FILES = ('track_record.json', 'pnl_ledger.json', 'last_analysis.json')
 SHALLOW = ('amplitude', 'predictions', 'backtest_prev', 'rule_status')
 DIR_ZH = {'up': '漲', 'down': '跌', 'flat': '平'}
+# 每天重寫的敘事欄位：這次沒給就拿掉，不讓前一天的文字留在今天的報告裡。支撐壓力、纏論、波浪等 2026-12-24 起停寫（回測和隨機差不多）
+DAILY_NAR = ('news_check', 'macro_layer', 'sector_rotation', 'breadth', 'six_factors', 'catalysts', 'event_week', 'plain_news')
+DAILY_PRED = ('short_bias', 'key_resistance', 'key_support', 'fib_targets', 'zhongshu', 'elliott', 'watch_points')
+TECH = ('ma20', 'ma50', 'ma200')
 
 
 def direction(chg):
     return 'up' if chg >= DIR_TH else 'down' if chg <= -DIR_TH else 'flat'
 
 
+def regime_check(td):
+    """環境水位：直接搬 today_data 的 regime（NDX 報告的對照要用）。缺資料回傳 None。"""
+    rg = td.get('regime') or {}
+    h1 = rg.get('horizon_1d')
+    if not h1:
+        return None
+    dims = (('vix', 'vix'), ('trend', 'trend'), ('ma20', 'ma20_ext'))
+    return {'direction': 50,
+            'h1d': {'avg': h1['regime_avg_1d'], 'base': h1['base_1d_pullback'], 'vs_base': h1['regime_avg_vs_base'], **{k: h1[f]['pullback_1d'] for k, f in dims}},
+            'h5d': {'avg': rg['regime_avg_5d'], 'base': rg['base_5d_pullback'], 'vs_base': rg['regime_avg_vs_base'], **{k: rg[f]['pullback_5d'] for k, f in dims}},
+            'alignment': '、'.join(rg[f]['regime'] for _, f in dims) + '。只作環境水位，不產生倉位指令（rule30）'}
+
+
+def changes(old, td, plv, amp, ev):
+    """「今天的變化」：和前一份報告比，全部用現成數字寫成白話。old＝更新前的 last_analysis；ev＝剛判定完的那筆振幅。"""
+    C, out = td['close'], []
+    act, prev_pts = ev['actual_pts'], ev['A_pts']
+    out.append(f"{md(ev['date'])} 的預報：說會動 {prev_pts:,.0f} 點左右，實際動了 {act:,.0f} 點，" + {'in': '在預估範圍內', 'low': '比預估的範圍小', 'high': '比預估的範圍大'}[ev['pos']])
+    was = old.get('position_level') or {}
+    side = lambda p: f"{'上面' if p > 0 else '下面'} {abs(p):.1f}%"  # noqa: E731
+    if plv['switched_today']:
+        out.append(f"收盤{'站上' if plv['pct'] > 0 else '跌破'} 200 日線（{plv['ma200']:,.0f}）")
+    elif was.get('pct') is not None:
+        gap = abs(plv['pct']) - abs(was['pct'])
+        out.append(f"離 200 日線：{side(was['pct'])} → {side(plv['pct'])}" + ('，差不多' if abs(gap) < 0.1 else '，拉遠了' if gap > 0 else '，靠近了'))
+    ot, oc = old.get('technicals') or {}, old.get('close')
+    for k, name in (('ma50', '50 日線'), ('ma20', '20 日線')):
+        if oc is not None and ot.get(k) and (oc > ot[k]) != (C > td[k]):
+            out.append(f"收盤{'站上' if C > td[k] else '跌破'} {name}（{td[k]:,.0f}）")
+    oa = (old.get('amplitude') or {}).get('A_pts')
+    if oa:
+        r = amp / oa - 1
+        out.append(f"隔天會動多大：{oa:,.0f} 點 → {amp:,.0f} 點" + ('，差不多' if abs(r) < 0.05 else '，變大' if r > 0 else '，變小'))
+    if old.get('vix') is not None:
+        d = td['vix'] - old['vix']
+        out.append(f"市場緊張程度（VIX）：{old['vix']:.1f} → {td['vix']:.1f}" + ('，差不多' if abs(d) < 0.5 else '，升高' if d > 0 else '，降低'))
+    a, b = (old.get('market_state') or {}).get('state'), (td.get('market_state') or {}).get('state')
+    if a and b and a != b:
+        out.append(f'市場狀態：{a} → {b}')
+    return {'vs': old.get('data_basis', '')[:10], 'items': out}
+
+
 def build(docs, td, nar=None, report_date=None):
     nar = nar or {}
     T, P = nar.get('track', {}), nar.get('pnl', {})
     tr, pnl, la = (ld(os.path.join(docs, f)) for f in FILES)
+    before = ld(os.path.join(docs, 'last_analysis.json'))
     day = td['trade_date']
     if la.get('data_basis', '').startswith(day):
         raise SystemExit(f'DUPLICATE：last_analysis 已以 {day} 收盤分析過')
@@ -103,13 +150,14 @@ def build(docs, td, nar=None, report_date=None):
     at['entries'].append({'report_date': e['report_date'], 'basis_date': pa['basis_date'], 'eval_date': t,
                           'A_pct': pa['A_pct'], 'band_lo': pa['band_lo'], 'band_hi': pa['band_hi'], 'r0_ref_pct': pa['r0_ref_pct'],
                           'actual_range_pct': act, 'log_err': le, 'r0_log_err': r0e, 'in_band': inb,
-                          'note': T.get('amp_note', f"實際 {act:.2f}% 為 A 的 {act / pa['A_pct']:.2f} 倍、{'落在 50% 區間內' if inb else pos}")})
+                          'note': T.get('amp_note', f"實際 {act:.2f}% 為 A 的 {act / pa['A_pct']:.2f} 倍、{'落在 50% 區間內' if inb else pos}"),
+                          **blend_grade(pa, act)})
     es = at['entries']
     asum = at['summary']
     asum.update(graded=len(es), mean_log_err=round(sum(x['log_err'] for x in es) / len(es), 4),
                 mean_r0_log_err=round(sum(x['r0_log_err'] for x in es) / len(es), 4),
                 band_coverage_pct=round(sum(x['in_band'] for x in es) / len(es) * 100, 1), as_of=rep,
-                note=f'樣本 {len(es)} 筆，無統計意義；60 筆後依 rule66 判定')
+                note=f'樣本 {len(es)} 筆，無統計意義；60 筆後依 rule66 判定', blend_trial=blend_summary(es))
     if gaps:
         asum['gap_days'] = asum.get('gap_days', []) + gaps
 
@@ -209,7 +257,19 @@ def build(docs, td, nar=None, report_date=None):
     la['position_level'] = plv
     la['event_day'] = {'is_event_day': None, 'note': ''}
     la['amp_hit_rate'] = amp_hit_rate(at['entries'])
+    la['technicals'] = {k: td[k] for k in TECH if td.get(k) is not None}
+    la['changes'] = changes(before, td, plv, A_pts, {'date': t, 'actual_pts': eH - eL, 'A_pts': pa['A_pts'], 'pos': 'in' if inb else 'low' if act < pa['band_lo'] else 'high'})
+    rg = regime_check(td)
+    if rg:
+        la['regime_check'] = rg
+    for k in DAILY_NAR:
+        la.pop(k, None)
+    for k in DAILY_PRED:
+        pr.pop(k, None)
+    if td.get('breadth'):   # NDX 報告的廣度對照要用；數字原樣搬，不加判讀
+        la['breadth'] = td['breadth']
     merge(la, nar.get('last_analysis', {}), SHALLOW)
+    la['amplitude'].update(blend_forecast(amp))
     for k, v in nar.get('rule_candidates_append', {}).items():
         la['rule_candidates'][k] = la['rule_candidates'].get(k, '') + v
     la['summary_line'] = summary_line('SPX', la, la['position_level'])

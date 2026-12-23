@@ -425,16 +425,23 @@ class HtmlRenderTest(unittest.TestCase):
                     page = render(a, r['today'], {'html': H}, render_spx_html.head_from(head, last['trade_date']))
                     self.assertIn(f"<title>{'SPX' if sym == 'spx' else 'NDX'} 日線分析 {last['trade_date']}</title>", page)
                     pend = (a['pnl_ledger.json'] if sym == 'spx' else a['ndx_pnl_ledger.json'])['shadow_ledger']['pending']
-                    for x in pend:
-                        self.assertIn(f"{x['limit']:,.2f}", page)
+                    for x in pend:   # SPX 瘦身後頁面不列掛單；影子單照記在帳本
+                        (self.assertIn if sym == 'ndx' else self.assertNotIn)(f"{x['limit']:,.2f}", page)
                     self.assertIn(f"{hu(last['amplitude']['A_pct'], 2):.2f}%", page)
                     self.assertNotIn('None', page)
 
-    def test_missing_required_field_stops(self):
+    def test_spx_needs_no_html_block_and_ndx_still_checks(self):
         r = sc.replay_all('spx', [sc.git('rev-parse', 'f45bb65').strip()])[0]
         head = os.path.join(REPO, 'docs', 'spx-analysis-20261022.html')
+        page = render_spx_html.render(r['after'], r['today'], {}, render_spx_html.head_from(head, '2026-10-22'))
+        for gone in ('葛蘭威爾', '纏論', '艾略特', '關鍵位', '若要掛單', '監控清單'):
+            self.assertNotIn(gone, page.split('技術版摘要', 1)[-1] if gone == '關鍵位' else page)
+        self.assertEqual(page.count('📋 市場筆記速記'), 1)
+        self.assertEqual(page.count('<details'), page.count('</details>'))
+        n = sc.replay_all('ndx', [mech_commits('ndx')[0]])[0]
+        head = glob.glob(os.path.join(REPO, 'docs', f"ndx-analysis-{n['report_date'].replace('-', '')}.html"))[0]
         with self.assertRaises(SystemExit) as cm:
-            render_spx_html.render(r['after'], r['today'], {'html': {k: v for k, v in HTML_SPX.items() if k != 'deviation'}}, render_spx_html.head_from(head, '2026-10-22'))
+            render_ndx_html.render(n['after'], n['today'], {'html': {k: v for k, v in HTML_NDX.items() if k != 'deviation'}}, render_spx_html.head_from(head, n['report_date']))
         self.assertIn('deviation', str(cm.exception))
 
 

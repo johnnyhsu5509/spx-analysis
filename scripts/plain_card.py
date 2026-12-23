@@ -109,11 +109,18 @@ def _gauge(name, pos, own):
             f'<div class="pl-ends"><span>{left}</span><b>200 日線 {pos["ma200"]:,.0f}</b><span>{right}</span></div></div>')
 
 
-def _event(ev):
+def event_note(ev):
+    """事件日說明去掉規則編號與查證備註，只留是什麼事件；不是事件日回傳空字串。"""
     if not ev or not ev.get('is_event_day'):
         return ''
     note = re.sub(r'（[^（）]*(?:rule|檢索|查證|沿用)[^（）]*）', '', ev.get('note') or '')
-    note = '；'.join(x for x in note.split('；') if '可能超出區間' not in x)
+    return '；'.join(x for x in note.split('；') if '可能超出區間' not in x)
+
+
+def _event(ev):
+    if not ev or not ev.get('is_event_day'):
+        return ''
+    note = event_note(ev)
     return f'<small>這天有重大數據，可能動得比平常大：{_e(note)}</small>'
 
 
@@ -148,6 +155,9 @@ def card_html(la, tech, hu, md):
     if la.get('close') and chg is not None:
         items = ''.join(f'<li>{_e(x)}</li>' for x in news.get('items', [])[:3]) if news.get('date') == basis else ''
         rows.append((f'{md(basis)} 怎麼了' if basis else '前一天', f"{name} {'漲' if chg > 0 else '跌' if chg < 0 else '平盤'}{' ' + _pct(chg) + '%' if chg else ''}，收 {la['close']:,.0f}。" + (f'<ul>{items}</ul>' if items else '')))
+    ch = la.get('changes') if not ndx else None   # NDX 的變化清單是技術用語，照舊放在下面的「今日變化」
+    if ch and ch.get('items'):
+        rows.append((f"和 {md(ch['vs'])} 比" if ch.get('vs') else '今天的變化', '<ul>' + ''.join(f'<li>{_e(x)}</li>' for x in ch['items']) + '</ul>'))
     if am.get('A_pts'):
         c = la.get('close') or 0
         hit = (f"<small>這個預報到目前 {h['n']} 天裡有 {h['hits']} 天落在範圍內（{h['rate_pct']:.0f}%，理想是一半左右）{'；還不到 60 天，先參考就好' if h['n'] < 60 else ''}。</small>" if h.get('n') else '')
@@ -164,9 +174,9 @@ def card_html(la, tech, hu, md):
     return '\n'.join(x for x in o if x)
 
 
-def fold(blocks, lead):
+def fold(blocks, lead, keep_position=True):
     """blocks＝頁首卡片與 <header> 之後的 HTML 片段。每個 <h2> 章節收成一個可點開的區塊；第一個 <h2> 之前的片段收進 lead。
-    「部位水位」與頁尾維持展開。內容原文照放、順序不變。"""
+    「部位水位」（keep_position=False 時照樣收合）與頁尾維持展開。內容原文照放、順序不變。"""
     out, cur, title = ['<button class="fold-all" type="button" onclick="var d=document.querySelectorAll(\'details.fold\'),o=!d[0].open;d.forEach(function(x){x.open=o});this.textContent=o?\'全部收合\':\'全部展開\'">全部展開</button>'], [], lead
 
     def flush():
@@ -175,14 +185,14 @@ def fold(blocks, lead):
             cur.clear()
     is_open = False
     for b in blocks:
-        m = re.match(r'<h2>(.*?)</h2>\s*', b, re.S)
-        if '<h2>部位水位' in b[:80] or b.startswith('<footer'):
+        m = re.match(r'((?:<!--[^>]*-->\s*)?)<h2>(.*?)</h2>\s*', b, re.S)   # 開頭的標記（phase3:position）要留著，之後才能原地取代
+        if ('<h2>部位水位' in b[:80] and keep_position) or b.startswith('<footer'):
             flush()
             is_open = True
         elif m:
             flush()
-            title, is_open = m.group(1), False
-            b = b[m.end():]
+            title, is_open = m.group(2), False
+            b = m.group(1) + b[m.end():]
             if not b:
                 continue
         out.append(b) if is_open else cur.append(b)

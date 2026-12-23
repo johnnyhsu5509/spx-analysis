@@ -73,9 +73,10 @@ python scripts/daily_run.py --symbol ndx --docs docs --today scripts/ndx_today_d
 - **SPX**
   - `track`：`grade_note`、`bias`、`amp_note`，gap day 另給 `gap_note`（接在原文後面）
   - `pnl`：`day_note`、`honest_read`、`shadow_note_long`／`short`，30 分 K 看到的 `shadow_fill_time_et`／`shadow_stop_time_et`（只影響說明）
-  - `last_analysis`：`rating`、`news_check`、`macro_layer`、`sector_rotation`、`breadth`、`regime_check`、`six_factors`、`catalysts`、`event_week`、`event_day`（`{is_event_day, note}`，沒給＝「未標註」）、`amplitude.note`、`predictions`（`short_bias`、`key_resistance`、`key_support`、`fib_targets`、`zhongshu`、`elliott`、`watch_points`）、`backtest_prev.summary`（gap day 另給 `gap_day`）、`rule_status` 裡 rule63／64／65／66／16／17 以外的規則
+  - `last_analysis`：`plain_news`、`event_day`（`{is_event_day, note}`，沒給＝「未標註」）、`news_check`、`rating`、`amplitude.note`、`backtest_prev.summary`（gap day 另給 `gap_day`）、`rule_status` 裡 rule63／64／65／66／16／17 以外的規則
   - `rule_candidates_append`：只寫要接在原文後面的字
-  - `html`（必填）：`backtest_notes`、`deviation`、`amp_note`、`macro_title`、`macro_note`、`regime_labels`、`regime_warn`、`breadth_note`、`price_rows`、`granville`、`chan_note`、`elliott_rows`、`bias_note`、`levels`、`notes_catalyst`、`notes_watch`
+  - `html`（全部選填）：`notes_catalyst`、`notes_watch`、`footer_note`
+  - 2026-12-23 起停寫（見最後一節）：支撐壓力、費波、纏論、波浪、葛蘭威爾、監控清單、廣度與均線判讀、盤前宏觀層
 - **NDX**
   - `track`：`note`、`sample_caveat`、`brier_honest_read`、`amp_note`、gap day 的 `gap_note`
   - `pnl`：`day_note`、`honest_read`、`fill_type_long`／`short`、`exit_type_long`／`short`、gap day 的 `gap_note`
@@ -126,3 +127,10 @@ gap day（例如 10/26：前一個收盤沒做分析）會自動處理：待判�
 `scripts/plain_card.py`：頁首改成白話卡片，原本的動作句、摘要行、命中率原文收進「技術版摘要」；各章節收成可點開的區塊，內容與順序不變，「部位水位」維持展開。只改呈現，不重算、不寫帳本。
 
 敘事 JSON 可在 `last_analysis` 加 `plain_news`＝`{"date": 資料日, "items": [最多 3 句白話]}`，顯示在「怎麼了」那一列；沒有或日期不是這次的資料日就不顯示。
+
+## SPX 報告瘦身與振幅候選（2026-12-23，Johnny 核准）
+
+- **頁面**：頁首卡片多一列「和前一份比」（`last_analysis.changes`，由 `spx_daily_mech.changes` 產生的白話）；下面只留成績單、試跑中的新算法、市場狀態與兩套規則、市場筆記速記、部位水位，全部收合。敘事 JSON 的 `html` 區塊改為選填。NDX 頁面不變。
+- **資料**：`regime_check`、`breadth`、`technicals` 由腳本直接搬 today_data（NDX 的 SPX 對照要讀前兩個）。每天重寫的敘事欄位這次沒給就移除，不留前一天的舊文字。
+- **帳本與規則沒有改**：用新腳本加瘦身敘事連續重播 12/4～12/23 的 14 次實跑，`track_record`、`pnl_ledger` 的數值與實跑完全相同。
+- **振幅候選**（`mech_lib.BLEND_*`，2026-12-24 登記）：`amplitude.blend_pct` 是預報，隔天在 `amp_track.entries[].blend_*` 計分，累計在 `amp_track.summary.blend_trial`。只記錄，正式預報仍是 A。滿 60 筆回報 Johnny，由他決定；60 筆不足以單獨證明候選比較好（2013～2026 任取 60 天，候選贏 A 的比例約 70%）。

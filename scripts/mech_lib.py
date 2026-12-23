@@ -158,6 +158,45 @@ def a2_summary(entries):
             'backfill_in_sample': a2_stats([e for e in entries if e['report_date'] < A2_FROM])}
 
 
+# ---- SPX 振幅候選（2026-12-23 Johnny 同意試跑）：A 之外再看最近 5 天實際波動。只記錄，不上 headline ----
+
+BLEND_FROM = '2026-12-24'
+BLEND_COEF = (-0.0038, 0.7940, 0.3623)   # ln(振幅)＝b0＋b1·ln(A)＋b2·ln(近 5 日均振幅)；2010-01～2026-12-21 共 4,267 日擬合一次，登記後不再改
+BLEND_DEF = ('候選＝exp(−0.0038＋0.7940·ln A＋0.3623·ln r5)，r5＝近 5 日 (高−低)/前收 平均；50% 區間＝A 的區間依 候選/A 同比例縮放。'
+             '係數於 2026-12-23 固定；逐年樣本外 2013–2026（3,514 日）平均 log_err 0.336 vs A 0.351')
+BLEND_RULE = ('滿 60 筆時回報 Johnny，由他決定，不自動換。60 筆太少，不能單獨證明候選比較好（歷史上任取 60 天，候選贏 A 的比例約 70%）；'
+              '只用來檢查有沒有異常：覆蓋率落在 38%～63% 之外，或平均 log_err 比 A 差超過 0.014，就淘汰')
+
+
+def blend_forecast(amp):
+    """amp＝today_data.amplitude。r0 的定義是（近 5 日均振幅＋ATR14）/2，所以 r5＝2×r0−ATR14。缺欄位回傳 {}（不猜）。"""
+    a, r0, atr = amp.get('amp_forecast_pct'), amp.get('r0_rule27_ref_pct'), amp.get('atr14_pct')
+    if not a or not r0 or not atr or 2 * r0 - atr <= 0:
+        return {}
+    r5 = 2 * r0 - atr
+    b0, b1, b2 = BLEND_COEF
+    x = math.exp(b0 + b1 * math.log(a) + b2 * math.log(r5))
+    lo, hi = amp['band_50_pct']
+    return {'blend_pct': round(x, 3), 'blend_band_lo': round(lo * x / a, 3), 'blend_band_hi': round(hi * x / a, 3), 'range5_pct': round(r5, 3)}
+
+
+def blend_grade(pred, act):
+    """pred＝前一份報告的 amplitude；當時沒有候選就回傳 {}。"""
+    if 'blend_pct' not in pred:
+        return {}
+    return {**{k: pred[k] for k in ('blend_pct', 'blend_band_lo', 'blend_band_hi')}, 'blend_log_err': log_err(act, pred['blend_pct']),
+            'blend_in_band': pred['blend_band_lo'] <= act <= pred['blend_band_hi']}
+
+
+def blend_summary(entries):
+    es = [e for e in entries if 'blend_pct' in e]
+    n = len(es)
+    mean = lambda k, nd=4, m=1: round(sum(e[k] for e in es) / n * m, nd)  # noqa: E731
+    return {'definition': BLEND_DEF, 'registered': BLEND_FROM, 'verdict_rule': BLEND_RULE, 'n': n,
+            **({'mean_log_err_A': mean('log_err'), 'mean_log_err_blend': mean('blend_log_err'),
+                'coverage_A_pct': mean('in_band', 1, 100), 'coverage_blend_pct': mean('blend_in_band', 1, 100)} if n else {})}
+
+
 def merge(dst, src, shallow, deep=()):
     """src 的頂層鍵整段取代；shallow 列出的鍵只覆蓋給到的子鍵，deep 列出的鍵再往下一層。"""
     for k, v in src.items():
@@ -270,11 +309,13 @@ def summary_line(sym, la, pos):
     am, pr = la['amplitude'], la.get('predictions') or {}
     # SPX 的水位只描述 SPX 自己；科技／NDX／QQQ／半導體這一籃的倉位一律跟 NDX（見 holding_action），避免兩個「水位」被讀成矛盾
     lvl = f"SPX 自身水位{pos['state']}；科技籃倉位跟 NDX" if sym == 'SPX' else f"水位{pos['state']}"
+    # SPX 2026-12-24 起不再寫支撐壓力（回測和隨機差不多）；沒有就整段不顯示。NDX 照舊
+    keys = (f"關鍵位 支撐 {_levels(pr.get('key_support'))} 壓力 {_levels(pr.get('key_resistance'))}｜"
+            if sym != 'SPX' or pr.get('key_support') or pr.get('key_resistance') else '')
     return (f"{sym}｜資料日 {la['data_basis'][:10]}（收 {la['close']:,.2f}）｜方向 {la['direction']['prob']}（中性・無 edge）｜"
             f"A {hu(am['A_pct'], 2):.2f}%（約 ±{am['A_pts']:.0f} 點；50% 區間 {hu(am['band_lo'], 2):.2f}–{hu(am['band_hi'], 2):.2f}%）｜"
             f"MA200 {pos['ma200']:,.2f}（收盤 {pos['pct']:+.2f}%・{lvl}）｜"
-            f"關鍵位 支撐 {_levels(pr.get('key_support'))} 壓力 {_levels(pr.get('key_resistance'))}｜"
-            f"預報日 {la['trade_date']} 事件日：{event_text(la.get('event_day'))}")
+            f"{keys}預報日 {la['trade_date']} 事件日：{event_text(la.get('event_day'))}")
 
 
 def banner_html(la):

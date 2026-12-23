@@ -12,6 +12,7 @@ import copy
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -181,6 +182,10 @@ def ndx_aux(after):
             'macro': {k: v for k, v in la['macro'].items() if k != 'read'}}
 
 
+# 2026-12-24 起腳本才開始寫的 SPX 欄位：比對更早的實跑時不算差異（實跑當時還沒有）
+SPX_NEW = re.compile(r'changes|technicals|amplitude\.(blend_\w+|range5_pct)|amp_track\.(entries\[\d+\]\.blend_\w+|summary\.blend_trial)')
+
+
 def replay(symbol, sha, snaps):
     files, last = SYM[symbol]['files'], SYM[symbol]['last']
     before = {f: show(f'{sha}^', f'docs/{f}') for f in files}
@@ -202,7 +207,7 @@ def replay(symbol, sha, snaps):
             out, _ = ndx_last_mech.build(d, mech, td, ndx_aux(after), show(f'{sha}^', 'docs/last_analysis.json'), nar, rep)
             mech.update(out)
     return {'sha': sha, 'report_date': rep, 'trade_date': day, 'eval_date': t, 'inputs_fixed': fixed,
-            'diffs': [(f, *x) for f in files for x in walk_diffs(mech[f], after[f])], 'mech': mech, 'after': after, 'today': td, 'narrative': nar}
+            'diffs': [(f, *x) for f in files for x in walk_diffs(mech[f], after[f]) if not (symbol == 'spx' and x[0] == 'only_mech' and SPX_NEW.match(x[1]))], 'mech': mech, 'after': after, 'today': td, 'narrative': nar}
 
 
 def replay_all(symbol, shas):

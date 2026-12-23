@@ -113,7 +113,8 @@ class SummaryLineTest(unittest.TestCase):
         la = la_fixture()
         la['predictions'] = {}
         pos = ml.position_level(PositionLevelTest.OLD, 7568.92, 7315.89, '2026-11-03')
-        self.assertIn('支撐 — 壓力 —', ml.summary_line('SPX', la, pos))
+        self.assertIn('支撐 — 壓力 —', ml.summary_line('NDX', la, pos))
+        self.assertNotIn('關鍵位', ml.summary_line('SPX', la, pos))   # SPX 2026-12-24 起不再寫支撐壓力
 
 
 class HtmlInjectTest(unittest.TestCase):
