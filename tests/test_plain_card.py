@@ -64,6 +64,12 @@ class CardTest(unittest.TestCase):
             self.assertEqual(head_icons(once, other).count('rel="icon"'), 1)
             self.assertTrue(os.path.exists(os.path.join(REPO, 'docs', sym, 'icon-180.png')))
 
+    def test_age_notice_carries_report_date_and_starts_hidden(self):
+        for sym in ('ndx', 'spx'):
+            h = banner_html(la(sym, trade_date='2026-12-23'))
+            self.assertIn('id="pl-age" data-day="2026-12-23" data-md="12/23" hidden></p>', h)
+            self.assertEqual(h.count('<script>'), 1)
+
     def test_fold_keeps_everything_in_order(self):
         b = ['<div>A</div>', '<h2>一</h2>', '<p>B</p>', '<h2>二</h2>\n<p>C</p>', '<h2>部位水位（部位層，不是分析）</h2>', '<div>D</div>', '<footer>E</footer>']
         out = '\n'.join(fold(b, '開頭'))

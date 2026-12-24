@@ -25,6 +25,7 @@ a.card.n .tick{color:var(--vi)}
 .desc{color:var(--dim);font-size:13px;line-height:1.6}
 .meta{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
   color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums}
+.meta.old{color:#ffd08a}
 .note{margin-top:30px;background:var(--panel);border:1px solid var(--line);
   border-radius:9px;padding:16px 20px;font-size:13px;color:var(--dim)}
 .note b{color:var(--tx)}
@@ -36,33 +37,46 @@ code{background:#0c1013;border:1px solid var(--line);border-radius:4px;
 <div class="wrap">
 
   <h1>美股指數日線分析</h1>
-  <div class="sub">兩套並列、不分主從 · 帳本與基準完全分離</div>
+  <div class="sub">兩套分開記帳、分開校準</div>
 
   <div class="cards">
     <a class="card" href="spx/">
       <div class="tick">S&amp;P 500 · SPX</div>
       <div class="name">標普500 分析</div>
-      <div class="desc">大盤溫度計。期貨 ES、波動率 VIX（門檻 16／20）、
-        拉回定義 −0.75%、方向計分 ±0.3%。</div>
-      <div class="meta">基準 5D 拉回率 61.65% ｜ AUC 1D 0.663</div>
+      <div class="desc">大盤溫度計。每天預估隔天的高低差會有多大，並標出離 200 日線多遠。</div>
+      <div class="meta" data-src="last_analysis.json">點進去看最新一期</div>
     </a>
 
     <a class="card n" href="ndx/">
       <div class="tick">NASDAQ-100 · NDX</div>
       <div class="name">那斯達克100 分析</div>
-      <div class="desc">科技股。期貨 NQ、波動率 VXN（門檻 18／28，獨立校準）、
-        拉回定義 −1.00%、方向計分 ±0.4%。</div>
-      <div class="meta">基準 5D 拉回率 57.14% ｜ AUC 1D 0.668</div>
+      <div class="desc">科技股。除了預估隔天的高低差，科技股這一籃的倉位也看這裡：
+        收在 200 日線上面持滿，下面持有一半。</div>
+      <div class="meta" data-src="ndx_last_analysis.json">點進去看最新一期</div>
     </a>
   </div>
 
   <div class="note">
-    <b>兩個連結各自是「最新一期」，每日自動更新，可直接加入書籤。</b><br>
+    <b>兩個連結各自是「最新一期」，平日早上更新，可直接加入書籤。</b>美股休市後的下一個平日不出新報告。<br>
     歷史報告在同層目錄：<code>spx-analysis-YYYYMMDD.html</code>、<code>ndx-analysis-YYYYMMDD.html</code><br><br>
-    <b>為什麼要兩套：</b>NDX 日波動為 SPX 的 1.25–1.37 倍，兩者結構常常相反。
-    所有參數皆各自獨立校準，<b>不可互相套用</b>。兩套同向＝訊號加強；分歧＝各自減半並查明成因。
+    <b>為什麼要兩套：</b>NDX 一天的波動是 SPX 的 1.25–1.37 倍，兩邊的參數各自校準，<b>不可互相套用</b>。<br>
+    <b>兩份不一樣時：</b>科技股這一籃的倉位以 NDX 為準，SPX 只供參考。兩份都不猜漲跌、不掛單。
   </div>
 
 </div>
+<script>
+// 每張卡片寫出最新一期的日期；台北時間平日中午還沒有新報告算少一份（報告日期已跳過美股休市日）；同一套算法在 scripts/plain_card.py，要改就兩邊一起改
+document.querySelectorAll('[data-src]').forEach(function(el){
+  fetch(el.dataset.src,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
+    var DAY=864e5,md=function(s){return +s.slice(5,7)+'/'+ +s.slice(8,10)},d=Date.parse(a.trade_date+'T00:00:00Z');
+    if(isNaN(d))return;
+    var head=/^\d{4}-\d\d-\d\d/.test(a.data_basis||'')?'最新一期：看 '+md(a.data_basis)+' 美股收盤，預估 '+md(a.trade_date):'最新一期：預估 '+md(a.trade_date);
+    var e=Math.floor((Date.now()-4*36e5)/DAY)*DAY,n=0;
+    for(var t=d+DAY;t<=e;t+=DAY){var w=new Date(t).getUTCDay();if(w&&w<6)n++}
+    el.textContent=head+(n>1?'。之後 '+n+' 個平日都沒有新報告，可能過時':n?'。下一份還沒出來':'');
+    el.classList.toggle('old',n>0);
+  }).catch(function(){});
+});
+</script>
 </body>
 </html>

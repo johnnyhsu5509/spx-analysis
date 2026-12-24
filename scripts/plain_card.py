@@ -19,6 +19,7 @@ padding:30px 30px 14px;margin:0 0 28px;font-family:"Noto Sans TC","PingFang TC",
 .pl .pl-act b{color:var(--pl-ac)}
 .pl .pl-why{font-size:17px;max-width:44em}
 .pl .pl-miss{margin-top:16px;padding:12px 16px;border-radius:8px;background:#33260f;color:#ffd08a;font-size:15px}
+.pl #pl-age{margin:0 0 18px}
 .pl .pl-g{margin:26px 0 8px}
 .pl .pl-gt{color:var(--pl-dm);font-size:14px;margin-bottom:34px}
 .pl .pl-bar{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#4a4030 0 50%,#2f4a45 50% 100%)}
@@ -62,9 +63,20 @@ LOGO = {'ndx': ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><re
                 '<path d="M45 22C41 13 20 13 20 24 20 35 44 29 44 41 44 52 22 51 18 42" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
 SITE = 'https://johnnyhsu5509.github.io/spx-analysis/'
 
+# 過期提醒（2026-12-24）：只在「最新一期」頁（spx/、ndx/）顯示；檔名帶日期的歷史報告不顯示。
+# 台北時間平日中午還沒有新報告就算少一份。trade_date 是預報的美股交易日，已跳過休市日（mech_lib.next_bday），所以休市不會誤報。
+# 同一套算法在 docs/index.html 也有一份，要改就兩邊一起改。
+AGE_JS = """<script>
+(function(){var p=document.getElementById('pl-age');if(!p||/-\\d{8}(\\.html)?$/.test(location.pathname))return;
+var DAY=864e5,d=Date.parse(p.dataset.day+'T00:00:00Z'),e=Math.floor((Date.now()-4*36e5)/DAY)*DAY,n=0;
+for(var t=d+DAY;t<=e;t+=DAY){var w=new Date(t).getUTCDay();if(w&&w<6)n++}
+if(n){p.textContent='這是 '+p.dataset.md+' 的報告，'+(n>1?'之後 '+n+' 個平日都沒有新報告，內容可能過時。':'下一份還沒出來，內容可能不是最新的。');p.hidden=false}})();
+</script>"""
+
+
 GATE = re.compile(r'NDX 收盤 ([\d,.]+)、MA200 ([\d,.]+)')
 WHEN = re.compile(r'於 (\S+) 美股收盤執行')
-WORDS = (('科技股這一籃', '你手上的科技、NDX、QQQ、半導體相關持股。「一半」指這一籃平常部位的 50%，不是整個帳戶的 50%。'),
+WORDS = (('科技股這一籃', '科技、NDX、QQQ、半導體這一類持股。「一半」指這一籃平常部位的 50%，不是整個帳戶的 50%。'),
          ('200 日線（MA200）', '過去約十個月收盤價的平均，用來看長期趨勢。收在線上持滿，收在線下減半，這就是現行規則。'),
          ('振幅（A）', '一天之內最高價和最低價差多少。只說會動多大，不說往哪邊動。'),
          ('影子規則', '試跑中的另一套減碼規則，只記錄成績、不執行。要不要換由你決定。'))
@@ -142,6 +154,8 @@ def card_html(la, tech, hu, md):
     ha, pos, am, h, basis = la.get('holding_action'), la.get('position_level'), la.get('amplitude') or {}, la.get('amp_hit_rate') or {}, (la.get('data_basis') or '')[:10]
     day = f'<span>{md(la["trade_date"])} 報告，看的是 {md(basis)} 美股收盤</span>' if basis and la.get('trade_date') else ''
     o = [STYLE, f'<div class="pl-id">{LOGO["ndx" if ndx else "spx"]}<div><b>{"NDX 那斯達克 100" if ndx else "SPX 標普 500"}</b>{day}</div></div>']
+    if la.get('trade_date'):
+        o.append(f'<p class="pl-miss" id="pl-age" data-day="{_e(la["trade_date"])}" data-md="{md(la["trade_date"])}" hidden></p>\n{AGE_JS}')
     if ha:
         head, why = _action(ha)
         o.append(f'<p class="pl-act">{head}</p>\n<p class="pl-why">{why}</p>')
