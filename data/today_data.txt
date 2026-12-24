@@ -1,43 +1,43 @@
 {
-  "trade_date": "2026-12-22",
-  "close": 7318.07,
-  "open": 7313.68,
-  "high": 7322.54,
-  "low": 7277.36,
-  "volume": 2678926000,
-  "prev_close": 7349.16,
-  "change_pct": -0.42,
-  "vix": 17.35,
-  "ma5": 7227.85,
-  "ma20": 7220.12,
-  "ma50": 7419.99,
-  "ma200": 7385.07,
-  "rsi": 46.27,
-  "macd_hist": 33.13,
-  "macd_line": -53.16,
-  "signal": -86.3,
-  "bb_upper": 7525.57,
-  "bb_lower": 6914.66,
-  "bb_pct": 66.0,
-  "kd_k": 66.62,
-  "kd_d": 51.62,
+  "trade_date": "2026-12-23",
+  "close": 7378.44,
+  "open": 7316.93,
+  "high": 7380.31,
+  "low": 7301.82,
+  "volume": 2125244000,
+  "prev_close": 7318.07,
+  "change_pct": 0.82,
+  "vix": 15.68,
+  "ma5": 7308.72,
+  "ma20": 7228.98,
+  "ma50": 7411.45,
+  "ma200": 7388.06,
+  "rsi": 48.82,
+  "macd_hist": 40.53,
+  "macd_line": -35.63,
+  "signal": -76.16,
+  "bb_upper": 7542.31,
+  "bb_lower": 6915.66,
+  "bb_pct": 73.9,
+  "kd_k": 77.62,
+  "kd_d": 60.29,
   "breadth": {
-    "rsp_spy_ratio": 0.2944,
-    "chg_1d_pct": 0.24,
-    "chg_5d_pct": -2.24,
-    "vs_ma20_pct": -1.43,
+    "rsp_spy_ratio": 0.2941,
+    "chg_1d_pct": -0.1,
+    "chg_5d_pct": -1.98,
+    "vs_ma20_pct": -1.46,
     "read": "廣度窄化（少數權值撐盤，指數強度打折）",
     "note": "RSP(等權)/SPY(市值權重);升=廣度好,降=窄化。與指數方向背離時,指數漲勢品質打折",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "tail_source": "30m_approx",
     "caveat": "ETF 日線落後，最後一筆由 30m 末根補值（不含收盤撮合，與官方收盤約差 1-3 點）。1 日變動為近似值；5 日與 vs_MA20 含此近似值"
   },
   "regime": {
     "base_5d_pullback": 61.81,
     "vix": {
-      "regime": "VIX 16-20（中波動）",
-      "pullback_5d": 63.74,
-      "vs_base": 1.9
+      "regime": "VIX<16（低波動）",
+      "pullback_5d": 50.62,
+      "vs_base": -11.2
     },
     "trend": {
       "regime": "SPX 在 MA200 之下（空頭結構）",
@@ -48,15 +48,15 @@
       "regime": "距 MA20 +/-3% 內（正常）",
       "pullback_5d": 60.32,
       "vs_base": -1.5,
-      "ext_pct": 1.36
+      "ext_pct": 2.07
     },
-    "regime_avg_5d": 66.6,
-    "regime_avg_vs_base": 4.8,
+    "regime_avg_5d": 62.2,
+    "regime_avg_vs_base": 0.4,
     "horizon_1d": {
       "base_1d_pullback": 32.75,
       "vix": {
-        "pullback_1d": 30.48,
-        "vs_base": -2.3
+        "pullback_1d": 19.51,
+        "vs_base": -13.2
       },
       "trend": {
         "pullback_1d": 54.45,
@@ -66,36 +66,28 @@
         "pullback_1d": 29.96,
         "vs_base": -2.8
       },
-      "regime_avg_1d": 38.3,
-      "regime_avg_vs_base": 5.5
+      "regime_avg_1d": 34.6,
+      "regime_avg_vs_base": 1.9
     }
   },
   "amplitude": {
-    "as_of": "2026-12-22",
-    "amp_forecast_pct": 0.848,
-    "amp_forecast_pts": 62.1,
+    "as_of": "2026-12-23",
+    "amp_forecast_pct": 0.77,
+    "amp_forecast_pts": 56.8,
     "band_50_pct": [
-      0.618,
-      1.108
+      0.563,
+      1.001
     ],
-    "implied_daily_pct": 1.093,
-    "c": 0.776,
+    "implied_daily_pct": 0.988,
+    "c": 0.779,
     "c_window": 252,
-    "realized_vs_implied_63d": 0.8,
-    "vol_pct_1y": 47.2,
-    "r0_rule27_ref_pct": 1.543,
-    "atr14_pct": 1.725,
+    "realized_vs_implied_63d": 0.82,
+    "vol_pct_1y": 21.0,
+    "r0_rule27_ref_pct": 1.464,
+    "atr14_pct": 1.664,
     "method": "A = c × ^VIX/√252；c 與 50% 區間 = 近 252 個已知交易日（隔日振幅÷隱含日波動）的中位數與 25/75 分位（Phase 3 V2b 核准）"
   },
   "recent_5": [
-    {
-      "date": "2026-12-16",
-      "open": 6929.51,
-      "high": 6993.77,
-      "low": 6885.91,
-      "close": 6974.08,
-      "volume": 6076920000
-    },
     {
       "date": "2026-12-17",
       "open": 7055.47,
@@ -126,30 +118,38 @@
       "high": 7322.54,
       "low": 7277.36,
       "close": 7318.07,
-      "volume": 2678926000
+      "volume": 5006810000
+    },
+    {
+      "date": "2026-12-23",
+      "open": 7316.93,
+      "high": 7380.31,
+      "low": 7301.82,
+      "close": 7378.44,
+      "volume": 2125244000
     }
   ],
   "market_state": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "state": "修正",
     "state_since": "2026-11-17",
-    "ma60": 7474.83,
+    "ma60": 7469.96,
     "above_ma60": false,
     "ma60_side_since": "2026-10-30",
     "ma60_cross": null,
-    "line_ma60": "季線（60 日線）7,475｜收盤在下方 -2.1%（自 10/30）｜季線近 5 日 -0.5%｜站回：收盤 > 7,475",
-    "dd_from_1y_high_pct": -6.41,
+    "line_ma60": "季線（60 日線）7,470｜收盤在下方 -1.2%（自 10/30）｜季線近 5 日 -0.4%｜站回：收盤 > 7,470",
+    "dd_from_1y_high_pct": -5.63,
     "high_1y": 7818.93,
-    "ma200": 7385.07,
-    "ma200_20d_chg_pct": 0.48,
+    "ma200": 7388.06,
+    "ma200_20d_chg_pct": 0.5,
     "ma200_falling": false,
-    "ma50_vs_ma200_pct": 0.47,
+    "ma50_vs_ma200_pct": 0.32,
     "death_cross": false,
     "levels": {
       "bear_if_close_le": 6255,
-      "bull_if_close_gt": 7533
+      "bull_if_close_gt": 7536
     },
-    "line": "市場狀態：修正（自 11/17）｜距一年高點 -6.4%、距 200 日線 -0.9%、200 日線仍上升（20 日 +0.5%）、50 日線高於 200 日線（+0.5%）",
+    "line": "市場狀態：修正（自 11/17）｜距一年高點 -5.6%、距 200 日線 -0.1%、200 日線仍上升（20 日 +0.5%）、50 日線高於 200 日線（+0.3%）",
     "note": "定義與 NDX 報告相同，由 SPX 自己的價格重播得出；狀態描述風險環境，不預測方向。歷史統計只在 NDX 上驗證過，SPX 尚未回測",
     "legend": [
       "狀態三種：多頭＝站穩 200 日線上方、離高點不到 8%；熊市＝在 200 日線下方，而且 200 日線開始往下或已從高點跌 20%；修正＝介於兩者之間（跌了一段，但長期趨勢還沒轉壞）",
@@ -157,36 +157,36 @@
       "狀態不預測明天漲跌，只說明現在的風險環境：熊市狀態下壞情況會深很多",
       "和 NDX 報告的狀態並排看：兩邊都轉弱＝整個大盤在跌；只有 NDX 轉弱＝主要是科技股在跌"
     ],
-    "line_levels": "狀態轉熊市：收盤 ≤ 6,255（距高點 −20%）或 200 日線下彎｜狀態回多頭：收盤 > 7,533（站上 200 日線 2% 以上且距高點不到 8%）",
+    "line_levels": "狀態轉熊市：收盤 ≤ 6,255（距高點 −20%）或 200 日線下彎｜狀態回多頭：收盤 > 7,536（站上 200 日線 2% 以上且距高點不到 8%）",
     "rule_compare": {
       "since": "2026-11-25",
-      "as_of": "2026-12-22",
-      "days": 18,
-      "current_pct": -0.3,
-      "shadow_pct": 1.0,
-      "diff_pp": 1.3,
+      "as_of": "2026-12-23",
+      "days": 19,
+      "current_pct": 0.2,
+      "shadow_pct": 1.4,
+      "diff_pp": 1.2,
       "current_now": 50,
       "shadow_now": 50,
-      "line": "兩套水位比較（SPX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 -0.3%｜影子 +1.0%｜影子領先 1.3 個百分點｜目前 現行 50%／影子 50%"
+      "line": "兩套水位比較（SPX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 +0.2%｜影子 +1.4%｜影子領先 1.2 個百分點｜目前 現行 50%／影子 50%"
     },
-    "line_compare": "兩套水位比較（SPX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 -0.3%｜影子 +1.0%｜影子領先 1.3 個百分點｜目前 現行 50%／影子 50%"
+    "line_compare": "兩套水位比較（SPX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 +0.2%｜影子 +1.4%｜影子領先 1.2 個百分點｜目前 現行 50%／影子 50%"
   },
   "symbol": "SPX",
-  "wilder_rsi": 52.41,
+  "wilder_rsi": 54.93,
   "rsi_method_divergence": {
     "flag": false,
-    "cutler_chg": -1.2,
-    "wilder_chg": -1.44
+    "cutler_chg": 2.56,
+    "wilder_chg": 2.52
   },
   "sector_daily": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "SOXX": null,
     "SMH": null,
     "XLV": null,
     "^TNX": {
-      "close": 5.011,
-      "prev_close": 5.01,
-      "change_pct": 0.02
+      "close": 5.028,
+      "prev_close": 5.011,
+      "change_pct": 0.34
     },
     "QQQ": null,
     "stale": [
@@ -195,31 +195,73 @@
       "XLV",
       "QQQ"
     ],
-    "caveat": "⚠SOXX、SMH、XLV、QQQ 缺 2026-12-21 或 2026-12-22 的日線收盤（抓不到或未對齊指數），該代號為 null，不得以 0 或中性代入"
+    "caveat": "⚠SOXX、SMH、XLV、QQQ 缺 2026-12-22 或 2026-12-23 的日線收盤（抓不到或未對齊指數），該代號為 null，不得以 0 或中性代入"
   },
   "semis_daily": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "basis": "^SOX",
-    "close": 9662.63,
-    "prev_close": 10125.62,
-    "change_pct": -4.57,
-    "chg_5d_pct": 9.3,
-    "vs_ma20_pct": 3.08,
-    "vs_ma200_pct": -12.61,
-    "vs_index_pp": -4.15,
-    "read": "半導體領跌（落後指數 ≥1.0pp）",
+    "close": 9831.26,
+    "prev_close": 9662.64,
+    "change_pct": 1.75,
+    "chg_5d_pct": 4.92,
+    "vs_ma20_pct": 4.32,
+    "vs_ma200_pct": -11.17,
+    "vs_index_pp": 0.93,
+    "read": "半導體與指數同步（差距 <1.0pp）",
     "alt": {
       "SOXX": {
-        "close": 140.78,
-        "change_pct": -4.57,
+        "close": 143.13,
+        "change_pct": 1.79,
         "tail_source": "30m_approx"
       },
       "SMH": {
-        "close": 443.93,
-        "change_pct": -4.72,
+        "close": 451.83,
+        "change_pct": 1.8,
         "tail_source": "30m_approx"
       }
     },
     "missing": []
-  }
+  },
+  "gate_levels": [
+    {
+      "date": "2026-12-14",
+      "close": 6984.58,
+      "ma200": 7374.58
+    },
+    {
+      "date": "2026-12-15",
+      "close": 6893.46,
+      "ma200": 7374.64
+    },
+    {
+      "date": "2026-12-16",
+      "close": 6974.08,
+      "ma200": 7375.43
+    },
+    {
+      "date": "2026-12-17",
+      "close": 7196.6,
+      "ma200": 7377.06
+    },
+    {
+      "date": "2026-12-18",
+      "close": 7301.33,
+      "ma200": 7379.41
+    },
+    {
+      "date": "2026-12-21",
+      "close": 7349.16,
+      "ma200": 7382.46
+    },
+    {
+      "date": "2026-12-22",
+      "close": 7318.07,
+      "ma200": 7385.07
+    },
+    {
+      "date": "2026-12-23",
+      "close": 7378.44,
+      "ma200": 7388.06
+    }
+  ]
 }
