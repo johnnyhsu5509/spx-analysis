@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%230a93ad%22/%3E%3Cpath%20d%3D%22M45%2022C41%2013%2020%2013%2020%2024%2020%2035%2044%2029%2044%2041%2044%2052%2022%2051%2018%2042%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="https://johnnyhsu5509.github.io/spx-analysis/spx/icon-180.png">
-<title>SPX 日線分析 2026-12-24</title>
+<title>SPX 日線分析 2026-12-28</title>
 <style>
 :root{--bg:#0a0a0a;--panel:#121417;--panel2:#171a1f;--line:#23272e;--txt:#d8dee6;--dim:#8b95a3;
 --cyan:#22d3ee;--green:#22c55e;--red:#ef4444;--gold:#f59e0b;--purple:#a78bfa}
@@ -59,6 +59,7 @@ padding:30px 30px 14px;margin:0 0 28px;font-family:"Noto Sans TC","PingFang TC",
 .pl .pl-act b{color:var(--pl-ac)}
 .pl .pl-why{font-size:17px;max-width:44em}
 .pl .pl-miss{margin-top:16px;padding:12px 16px;border-radius:8px;background:#33260f;color:#ffd08a;font-size:15px}
+.pl #pl-age{margin:0 0 18px}
 .pl .pl-g{margin:26px 0 8px}
 .pl .pl-gt{color:var(--pl-dm);font-size:14px;margin-bottom:34px}
 .pl .pl-bar{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#4a4030 0 50%,#2f4a45 50% 100%)}
@@ -94,60 +95,67 @@ details.fold[open]{padding-bottom:22px}
 .pl~header h1{font-size:19px;line-height:1.5}
 @media(max-width:640px){.pl{padding:22px 18px 10px}.pl .pl-act{font-size:25px}.pl dl>div{grid-template-columns:1fr}.pl .pl-two{grid-template-columns:5.5em 4.5em 1fr}}
 </style>
-<div class="pl-id"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#0a93ad"/><path d="M45 22C41 13 20 13 20 24 20 35 44 29 44 41 44 52 22 51 18 42" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>SPX 標普 500</b><span>12/24 報告，看的是 12/23 美股收盤</span></div></div>
+<div class="pl-id"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#0a93ad"/><path d="M45 22C41 13 20 13 20 24 20 35 44 29 44 41 44 52 22 51 18 42" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>SPX 標普 500</b><span>12/28 報告，看的是 12/24 美股收盤</span></div></div>
+<p class="pl-miss" id="pl-age" data-day="2026-12-28" data-md="12/28" hidden></p>
+<script>
+(function(){var p=document.getElementById('pl-age');if(!p||/-\d{8}(\.html)?$/.test(location.pathname))return;
+var DAY=864e5,d=Date.parse(p.dataset.day+'T00:00:00Z'),e=Math.floor((Date.now()-4*36e5)/DAY)*DAY,n=0;
+for(var t=d+DAY;t<=e;t+=DAY){var w=new Date(t).getUTCDay();if(w&&w<6)n++}
+if(n){p.textContent='這是 '+p.dataset.md+' 的報告，'+(n>1?'之後 '+n+' 個平日都沒有新報告，內容可能過時。':'下一份還沒出來，內容可能不是最新的。');p.hidden=false}})();
+</script>
 <p class="pl-act">科技股這一籃：維持<b>一半</b></p>
-<p class="pl-why">和前一份報告一樣，不用動作。NDX 要再漲 1.5%、收盤站上 28,283，才加回全滿。</p>
-<div class="pl-g"><p class="pl-gt">S&amp;P 500 現在的位置：在 200 日線下面 0.13%（只供參考，這一籃的倉位看 NDX）</p>
-<div class="pl-bar"><i></i><u style="left:49.4%"></u><em style="left:49.4%">收盤 7,378</em></div>
-<div class="pl-ends"><span>線下：偏弱</span><b>200 日線 7,388</b><span>線上：偏強</span></div></div>
+<p class="pl-why">和前一份報告一樣，不用動作。NDX 要再漲 1.1%、收盤站上 28,299，才加回全滿。</p>
+<div class="pl-g"><p class="pl-gt">S&amp;P 500 現在的位置：在 200 日線上面 0.54%（只供參考，這一籃的倉位看 NDX）</p>
+<div class="pl-bar"><i></i><u style="left:52.5%"></u><em style="left:52.5%">收盤 7,431</em></div>
+<div class="pl-ends"><span>線下：偏弱</span><b>200 日線 7,391</b><span>線上：偏強</span></div></div>
 <dl>
-<div><dt>12/23 怎麼了</dt><dd>S&amp;P 500 漲 0.82%，收 7,378。<ul><li>油價回落，報導說美國總統表示沒有攻擊伊朗的計畫。</li><li>前一天大跌的晶片股反彈，報導說 Nvidia 漲約 4%。</li><li>報導說美中貿易休戰延長半年；PCE 數字還沒查證。</li></ul></dd></div>
-<div><dt>和 12/22 比</dt><dd><ul><li>12/23 的預報：說會動 62 點左右，實際動了 78 點，在預估範圍內</li><li>離 200 日線：下面 0.9% → 下面 0.1%，靠近了</li><li>隔天會動多大：62 點 → 57 點，變小</li><li>市場緊張程度（VIX）：17.4 → 15.7，降低</li></ul></dd></div>
-<div><dt>隔天會動多大</dt><dd>一天的高低差大約 57 點（0.77%），預估有一半的機會落在 42 到 74 點之間。<small>這個預報到目前 46 天裡有 22 天落在範圍內（48%，理想是一半左右）；還不到 60 天，先參考就好。</small></dd></div>
+<div><dt>12/24 怎麼了</dt><dd>S&amp;P 500 漲 0.71%，收 7,431。<ul><li>聖誕夜半天盤，十一大類股全部收紅。</li><li>油價延續回落，報導說美國總統表示暫無攻擊伊朗的計畫。</li><li>報導說美中貿易休戰延長半年；細節還沒查證。</li></ul></dd></div>
+<div><dt>和 12/23 比</dt><dd><ul><li>12/24 的預報：說會動 57 點左右，實際動了 43 點，在預估範圍內</li><li>收盤站上 200 日線（7,391）</li><li>收盤站上 50 日線（7,406）</li><li>隔天會動多大：57 點 → 54 點，差不多</li><li>市場緊張程度（VIX）：15.7 → 14.8，降低</li></ul></dd></div>
+<div><dt>隔天會動多大</dt><dd>一天的高低差大約 54 點（0.73%），預估有一半的機會落在 40 到 70 點之間。<small>這個預報到目前 47 天裡有 23 天落在範圍內（49%，理想是一半左右）；還不到 60 天，先參考就好。</small></dd></div>
 <div><dt>會漲還是會跌</dt><dd>不猜。回測過，這套方法猜不準隔天漲跌，所以固定寫 50，也不掛單。</dd></div>
-<div><dt>兩套規則誰領先</dt><dd><div class="pl-two"><span>現行規則</span><span>+0.2%</span><s class="a" style="width:9%;"></s><span>影子規則</span><span>+1.4%</span><s class="b" style="width:60%;"></s></div><small>從 11/26 起 19 個交易日，用 S&amp;P 500 自己的價格算。影子領先 1.2 個百分點；天數還少，先記錄，不急著下結論。</small></dd></div>
+<div><dt>兩套規則誰領先</dt><dd><div class="pl-two"><span>現行規則</span><span>+0.5%</span><s class="a" style="width:17%;"></s><span>影子規則</span><span>+1.8%</span><s class="b" style="width:60%;"></s></div><small>從 11/26 起 20 個交易日，用 S&amp;P 500 自己的價格算。影子領先 1.3 個百分點；天數還少，先記錄，不急著下結論。</small></dd></div>
 </dl>
-<details><summary>這些詞是什麼意思</summary><ul class="pl-words"><li><b>科技股這一籃</b>：你手上的科技、NDX、QQQ、半導體相關持股。「一半」指這一籃平常部位的 50%，不是整個帳戶的 50%。</li><li><b>200 日線（MA200）</b>：過去約十個月收盤價的平均，用來看長期趨勢。收在線上持滿，收在線下減半，這就是現行規則。</li><li><b>振幅（A）</b>：一天之內最高價和最低價差多少。只說會動多大，不說往哪邊動。</li><li><b>影子規則</b>：試跑中的另一套減碼規則，只記錄成績、不執行。要不要換由你決定。</li></ul></details>
+<details><summary>這些詞是什麼意思</summary><ul class="pl-words"><li><b>科技股這一籃</b>：科技、NDX、QQQ、半導體這一類持股。「一半」指這一籃平常部位的 50%，不是整個帳戶的 50%。</li><li><b>200 日線（MA200）</b>：過去約十個月收盤價的平均，用來看長期趨勢。收在線上持滿，收在線下減半，這就是現行規則。</li><li><b>振幅（A）</b>：一天之內最高價和最低價差多少。只說會動多大，不說往哪邊動。</li><li><b>影子規則</b>：試跑中的另一套減碼規則，只記錄成績、不執行。要不要換由你決定。</li></ul></details>
 <details><summary>技術版摘要（原本頁首的完整文字）</summary><div class="pl-tech">
-<p>對現有科技／NDX／QQQ／半導體相關持股（以這一籃為 100%，不是帳戶總曝險）：維持 50%（半倉）。NDX 收盤 27,865.04、MA200 28,283.49（-1.48%）；收盤需再漲 1.5% 站回 MA200 才加回 100%。出清不在現行規則內，另案討論。</p>
+<p>對現有科技／NDX／QQQ／半導體相關持股（以這一籃為 100%，不是帳戶總曝險）：維持 50%（半倉）。NDX 收盤 28,003.51、MA200 28,298.68（-1.04%）；收盤需再漲 1.1% 站回 MA200 才加回 100%。出清不在現行規則內，另案討論。</p>
 <p>新增多單：不新增（本系統無方向 edge、預設不掛實單，rule57）。這一行只管新開倉，與上一句「現有持股」的動作是兩件事。</p>
-<p>半導體參考（^SOX，資料日 2026-12-23）：日 +1.75%、對指數 +0.93pp（半導體與指數同步（差距 &lt;1.0pp））、5 日 +4.92%、距 MA200 -11.17%；僅供參考，不改水位。</p>
-<p>SPX｜資料日 2026-12-23（收 7,378.44）｜方向 50（中性・無 edge）｜A 0.77%（約 ±57 點；50% 區間 0.56–1.00%）｜MA200 7,388.06（收盤 -0.13%・SPX 自身水位半倉；科技籃倉位跟 NDX）｜預報日 2026-12-24 事件日：否（12/24 美股 13:00 ET 提早收盤（半天盤，實際振幅可能偏小）；同日初領失業金不屬 rule4 重大數據；12/25 休市）</p>
-<p>振幅預報命中率（A 的 50% 區間）：22/46 ＝ 47.8%（2026-10-16～2026-12-23）；n=46，未達 60 筆，無統計意義</p>
+<p>半導體參考（^SOX，資料日 2026-12-24）：日 -0.90%、對指數 -1.61pp（半導體領跌（落後指數 ≥1.0pp））、5 日 -4.29%、距 MA200 -12.03%；僅供參考，不改水位。</p>
+<p>SPX｜資料日 2026-12-24（收 7,430.93）｜方向 50（中性・無 edge）｜A 0.73%（約 ±54 點；50% 區間 0.53–0.95%）｜MA200 7,391.33（收盤 +0.54%・SPX 自身水位正常；科技籃倉位跟 NDX）｜預報日 2026-12-28 事件日：否（預報日 12/28（週一）未查到 rule4 重大數據或大型財報；年底最後四個交易日、量能偏薄；12/25 休市）</p>
+<p>振幅預報命中率（A 的 50% 區間）：23/47 ＝ 48.9%（2026-10-16～2026-12-24）；n=47，未達 60 筆，無統計意義</p>
 </div></details>
 </div>
 <!--/phase3:summary-->
 
 <header>
-  <h1>S&amp;P 500 <span>日線分析</span> — 2026-12-24</h1>
-  <div class="sub" style="font-family:inherit">2026-12-23 美股收盤 7,378.44（+0.82%）。下面是成績和記錄，要查再點開。</div>
+  <h1>S&amp;P 500 <span>日線分析</span> — 2026-12-28</h1>
+  <div class="sub" style="font-family:inherit">2026-12-24 美股收盤 7,430.93（+0.71%）。下面是成績和記錄，要查再點開。</div>
 </header>
 
 <button class="fold-all" type="button" onclick="var d=document.querySelectorAll('details.fold'),o=!d[0].open;d.forEach(function(x){x.open=o});this.textContent=o?'全部收合':'全部展開'">全部展開</button>
 
-<details class="fold"><summary>成績單：預報準不準（到 12/23 為止）</summary>
+<details class="fold"><summary>成績單：預報準不準（到 12/24 為止）</summary>
 <div class="grid g4">
-  <div class="kpi"><div class="lb">12/23 實際動了</div><div class="vl up">1.07%</div><div class="nt">預報 0.85%（範圍 0.62–1.11%）→ <b>範圍內</b></div></div>
-  <div class="kpi"><div class="lb">會動多大：平均誤差</div><div class="vl up">0.411</div><div class="nt">舊算法 0.449，越小越好｜46 筆，47.8% 落在範圍內（理想 45–55%）</div></div>
-  <div class="kpi"><div class="lb">猜漲跌</div><div class="vl nu">61.2%</div><div class="nt">什麼都不猜也有 64.9%，所以不猜｜121 筆</div></div>
-  <div class="kpi"><div class="lb">紙上掛單</div><div class="vl dn">-4.985A</div><div class="nt">46 天，單位是「一天的預估振幅」｜只記錄，不下單</div></div>
+  <div class="kpi"><div class="lb">12/24 實際動了</div><div class="vl up">0.58%</div><div class="nt">預報 0.77%（範圍 0.56–1.00%）→ <b>範圍內</b></div></div>
+  <div class="kpi"><div class="lb">會動多大：平均誤差</div><div class="vl up">0.408</div><div class="nt">舊算法 0.460，越小越好｜47 筆，48.9% 落在範圍內（理想 45–55%）</div></div>
+  <div class="kpi"><div class="lb">猜漲跌</div><div class="vl nu">61.1%</div><div class="nt">什麼都不猜也有 64.8%，所以不猜｜122 筆</div></div>
+  <div class="kpi"><div class="lb">紙上掛單</div><div class="vl dn">-5.485A</div><div class="nt">47 天，單位是「一天的預估振幅」｜只記錄，不下單</div></div>
 </div>
 
-<div class="note">依 rule17 並列：系統 61.2% vs 每天報中性 64.9%；Brier 0.2503 vs 0.25（85 筆，flat 36 筆排除）。P&amp;L 主帳累積 -1.88bp（109 日，預設不掛實單）。</div>
+<div class="note">依 rule17 並列：系統 61.1% vs 每天報中性 64.8%；Brier 0.2503 vs 0.25（86 筆，flat 36 筆排除）。P&amp;L 主帳累積 -1.88bp（110 日，預設不掛實單）。</div>
 </details>
 
 <details class="fold"><summary>試跑中：會動多大的新算法</summary>
-<div class="note">除了 VIX，再多看最近 5 天實際動了多少（平均 1.26%）。12/24 新算法說 <b>65 點</b>（0.88%），正式預報是 57 點（0.77%）。只記錄，不採用。<br>還沒有成績，登記日之後的預報才計分。<br>滿 60 筆（12/24 起算）給你看結果，由你決定換不換。60 筆還不夠證明新算法比較準，主要用來檢查有沒有異常。</div>
+<div class="note">除了 VIX，再多看最近 5 天實際動了多少（平均 0.97%）。12/28 新算法說 <b>57 點</b>（0.77%），正式預報是 54 點（0.73%）。只記錄，不採用。<br>目前 1 筆：平均誤差 候選 0.420、正式 0.285；落在範圍內 候選 0.0%、正式 100.0%。<br>滿 60 筆（12/24 起算）給你看結果，由你決定換不換。60 筆還不夠證明新算法比較準，主要用來檢查有沒有異常。</div>
 </details>
 
 <details class="fold"><summary>市場狀態與兩套規則</summary>
 <div class="box info">
   <h4>SPX 自己的價格；只是標籤，不是規則</h4>
   <ul>
-<li>市場狀態：修正（自 11/17）｜距一年高點 -5.6%、距 200 日線 -0.1%、200 日線仍上升（20 日 +0.5%）、50 日線高於 200 日線（+0.3%）</li>
-<li>狀態轉熊市：收盤 ≤ 6,255（距高點 −20%）或 200 日線下彎｜狀態回多頭：收盤 > 7,536（站上 200 日線 2% 以上且距高點不到 8%）</li>
-<li>兩套水位比較（SPX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 +0.2%｜影子 +1.4%｜影子領先 1.2 個百分點｜目前 現行 50%／影子 50%</li>
-<li>季線（60 日線）7,470｜收盤在下方 -1.2%（自 10/30）｜季線近 5 日 -0.4%｜站回：收盤 > 7,470</li>
+<li>市場狀態：修正（自 11/17）｜距一年高點 -5.0%、距 200 日線 +0.5%、200 日線仍上升（20 日 +0.5%）、50 日線高於 200 日線（+0.2%）</li>
+<li>狀態轉熊市：收盤 ≤ 6,255（距高點 −20%）或 200 日線下彎｜狀態回多頭：收盤 > 7,539（站上 200 日線 2% 以上且距高點不到 8%）</li>
+<li>兩套水位比較（SPX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 +0.5%｜影子 +1.8%｜影子領先 1.3 個百分點｜目前 現行 100%／影子 50%</li>
+<li>季線（60 日線）7,466｜收盤在下方 -0.5%（自 10/30）｜季線近 5 日 -0.4%｜站回：收盤 > 7,466</li>
 <li>定義與 NDX 報告相同，由 SPX 自己的價格重播得出；狀態描述風險環境，不預測方向。歷史統計只在 NDX 上驗證過，SPX 尚未回測</li>
   </ul>
   <p style="font-size:.85em;opacity:.8;margin:.6em 0 .2em">白話小抄</p>
@@ -163,35 +171,35 @@ details.fold[open]{padding-bottom:22px}
 <details class="fold"><summary>市場筆記速記</summary>
 <pre style="font-family:inherit">📋 市場筆記速記（可直接貼入 App）
 
-日期：2026-12-24
-收盤：7,378（+0.82%）
-VIX：15.68
+日期：2026-12-28
+收盤：7,431（+0.71%）
+VIX：14.82
 拉回機率：50%（方向無 edge）
-隔日振幅：0.77%（約 57 點，50% 區間 0.56–1.00%）
-200 日線：7,388（收盤在下面 0.1%）
+隔日振幅：0.73%（約 54 點，50% 區間 0.53–0.95%）
+200 日線：7,391（收盤在上面 0.5%）
 
-今日催化劑：油價回落，報導說美國總統表示沒有攻擊伊朗的計畫；前一天大跌的晶片股反彈，報導說 Nvidia 漲約 4%；報導說美中貿易休戰延長半年；PCE 數字還沒查證
+今日催化劑：聖誕夜半天盤，十一大類股全部收紅；油價延續回落，報導說美國總統表示暫無攻擊伊朗的計畫；報導說美中貿易休戰延長半年；細節還沒查證
 明日觀察：沒有已知的重大數據
 
 📌 回測參照（下次勿刪）：
-拉回機率 50%｜隔日振幅 0.77%（57 點）｜200 日線 7,388</pre>
+拉回機率 50%｜隔日振幅 0.73%（54 點）｜200 日線 7,391</pre>
 </details>
 
 <details class="fold"><summary>部位水位（部位層，不是分析）</summary>
 <!--phase3:position-->
 <div class="note">
 <ul>
-<li>訊號：SPX 收盤 7,378.44 vs MA200 7,388.06（-0.1%）→ 在 MA200 之下</li>
-<li>SPX 自身水位：<b>半倉</b>（只描述 SPX；科技／NDX／QQQ／半導體這一籃的倉位一律跟 NDX 閘門，見頁首第一句）</li>
-<li>狀態：自 2026-12-04 起維持；今日未切換</li>
-<li>距切換線：收盤需再漲 0.1% 站回 MA200 才恢復正常</li>
+<li>訊號：SPX 收盤 7,430.93 vs MA200 7,391.33（+0.5%）→ 在 MA200 之上</li>
+<li>SPX 自身水位：<b>正常</b>（只描述 SPX；科技／NDX／QQQ／半導體這一籃的倉位一律跟 NDX 閘門，見頁首第一句）</li>
+<li>狀態：自 2026-12-24 起維持；今日已切換</li>
+<li>距切換線：收盤需再跌 0.5% 才轉為半倉</li>
 <li>依據：沿用 NDX 的 rule59／prc-014 判定式（收盤 &gt; MA200 → 正常，否則半倉）；prc-014 的樣本外驗證集含 SPX 1928–89，SPX 現行期間未另行登記。本段不改變上方的振幅與方向輸出。</li>
 </ul>
 </div>
 <!--/phase3:position-->
 </details>
 
-<footer>本分析僅供學習參考，不構成投資建議｜SPX 系統 · Phase 3 · 2026-12-24 · <a href="https://johnnyhsu5509.github.io/spx-analysis/spx/" style="color:var(--cyan)">固定入口</a></footer>
+<footer>本分析僅供學習參考，不構成投資建議｜SPX 系統 · Phase 3 · 2026-12-28 · <a href="https://johnnyhsu5509.github.io/spx-analysis/spx/" style="color:var(--cyan)">固定入口</a></footer>
 </div>
 </body>
 </html>
