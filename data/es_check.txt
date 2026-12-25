@@ -1,43 +1,41 @@
 {
-  "checked_at": "2026-12-24 01:30",
+  "checked_at": "2026-12-25 01:22",
   "session": {
     "label": "US_REGULAR",
     "note": "美股盤中：即時讀數"
   },
   "es": {
-    "last": 7446.5,
-    "prev_close": 7372.25,
-    "change_pct": 1.01,
+    "last": 7494.25,
+    "prev_close": 7454.75,
+    "change_pct": 0.53,
     "signal": "BULLISH"
   },
   "implied_spx_open": {
-    "approx": 7379.2,
-    "method": "point_anchor",
-    "note": "方案A：ES點數錨定，基差已抵銷",
-    "spx_prev_close": 7378.44,
-    "es_at_prior_close": 7445.75,
-    "es_pt_chg": 0.75
+    "approx": 7470.3,
+    "method": "pct_fallback_degraded",
+    "note": "近似值(以ES%套現貨前收，未扣基差)——錨點抓取失敗時的降級模式",
+    "spx_prev_close": 7430.93
   },
-  "nq_change_pct": 1.4,
+  "nq_change_pct": 0.43,
   "soxx_semis": {
-    "last": 143.13,
-    "change_pct": 1.33
+    "last": 141.76,
+    "change_pct": -1.03
   },
   "semi_vs_spx": {
-    "divergence_pp": 0.32,
-    "read": "同步"
+    "divergence_pp": -1.56,
+    "read": "半導體領跌(輪動殺半導體)"
   },
-  "vix": 15.68,
+  "vix": 14.82,
   "us10y": {
     "yield_pct": 5.028,
-    "prev_pct": 5.011,
-    "change_bps": 1.7,
+    "prev_pct": 5.028,
+    "change_bps": 0.0,
     "signal": "FLAT"
   },
   "dxy": {
-    "last": 106.32,
-    "prev_close": 106.31,
-    "change_pct": 0.01,
+    "last": 106.06,
+    "prev_close": 106.26,
+    "change_pct": -0.19,
     "signal": "FLAT"
   },
   "macro_backdrop": {
