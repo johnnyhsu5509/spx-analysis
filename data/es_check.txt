@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-25 01:22",
+  "checked_at": "2026-12-26 01:14",
   "session": {
-    "label": "US_REGULAR",
-    "note": "美股盤中：即時讀數"
+    "label": "WEEKEND_CLOSED",
+    "note": "CME 週末休市（週五 17:00 至週日 18:00 ET）：此為前一交易日結算值，非即時"
   },
   "es": {
     "last": 7494.25,

@@ -4,7 +4,7 @@
   "open": 27945.75,
   "high": 28118.45,
   "low": 27938.34,
-  "volume": 720887888,
+  "volume": 6351610000,
   "prev_close": 27865.04,
   "change_pct": 0.5,
   "vxn": 20.14,
@@ -23,14 +23,12 @@
   "kd_d": 76.63,
   "breadth": {
     "qqqe_qqq_ratio": 0.1702,
-    "chg_1d_pct": 0.08,
-    "chg_5d_pct": -0.62,
-    "vs_ma20_pct": -1.35,
+    "chg_1d_pct": 0.04,
+    "chg_5d_pct": -0.65,
+    "vs_ma20_pct": -1.38,
     "read": "廣度窄化（少數權值撐盤，指數強度打折）",
     "note": "QQQE(等權NDX)/QQQ(市值權重);升=廣度好,降=窄化。科技股權重極集中,窄化時指數強度打折更明顯",
-    "as_of": "2026-12-24",
-    "tail_source": "30m_approx",
-    "caveat": "ETF 日線落後，最後一筆由 30m 末根補值（不含收盤撮合，與官方收盤約差 1-3 點）。1 日變動為近似值；5 日與 vs_MA20 含此近似值"
+    "as_of": "2026-12-24"
   },
   "regime": {
     "base_5d_pullback": 57.25,
@@ -126,7 +124,7 @@
       "high": 28118.45,
       "low": 27938.34,
       "close": 28003.51,
-      "volume": 720887888
+      "volume": 6351610000
     }
   ],
   "symbol": "NDX",
@@ -138,20 +136,26 @@
   },
   "sector_daily": {
     "as_of": "2026-12-24",
-    "SOXX": null,
-    "SMH": null,
-    "XLV": null,
+    "SOXX": {
+      "close": 141.76,
+      "prev_close": 143.13,
+      "change_pct": -0.96
+    },
+    "SMH": {
+      "close": 448.65,
+      "prev_close": 451.68,
+      "change_pct": -0.67
+    },
+    "XLV": {
+      "close": 181.48,
+      "prev_close": 179.76,
+      "change_pct": 0.96
+    },
     "^TNX": {
       "close": 5.028,
       "prev_close": 5.028,
       "change_pct": 0.0
-    },
-    "stale": [
-      "SOXX",
-      "SMH",
-      "XLV"
-    ],
-    "caveat": "⚠SOXX、SMH、XLV 缺 2026-12-23 或 2026-12-24 的日線收盤（抓不到或未對齊指數），該代號為 null，不得以 0 或中性代入"
+    }
   },
   "semis_daily": {
     "as_of": "2026-12-24",
@@ -166,14 +170,12 @@
     "read": "半導體領跌（落後指數 ≥1.0pp）",
     "alt": {
       "SOXX": {
-        "close": 141.74,
-        "change_pct": -0.97,
-        "tail_source": "30m_approx"
+        "close": 141.76,
+        "change_pct": -0.96
       },
       "SMH": {
-        "close": 448.66,
-        "change_pct": -0.67,
-        "tail_source": "30m_approx"
+        "close": 448.65,
+        "change_pct": -0.67
       }
     },
     "missing": []

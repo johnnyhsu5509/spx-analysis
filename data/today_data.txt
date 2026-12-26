@@ -4,7 +4,7 @@
   "open": 7396.35,
   "high": 7436.59,
   "low": 7393.87,
-  "volume": 1107468000,
+  "volume": 2065920000,
   "prev_close": 7378.44,
   "change_pct": 0.71,
   "vix": 14.82,
@@ -22,15 +22,13 @@
   "kd_k": 84.74,
   "kd_d": 68.44,
   "breadth": {
-    "rsp_spy_ratio": 0.2947,
-    "chg_1d_pct": 0.17,
-    "chg_5d_pct": -0.25,
-    "vs_ma20_pct": -1.16,
+    "rsp_spy_ratio": 0.2943,
+    "chg_1d_pct": 0.04,
+    "chg_5d_pct": -0.39,
+    "vs_ma20_pct": -1.28,
     "read": "廣度中性",
     "note": "RSP(等權)/SPY(市值權重);升=廣度好,降=窄化。與指數方向背離時,指數漲勢品質打折",
-    "as_of": "2026-12-24",
-    "tail_source": "30m_approx",
-    "caveat": "ETF 日線落後，最後一筆由 30m 末根補值（不含收盤撮合，與官方收盤約差 1-3 點）。1 日變動為近似值；5 日與 vs_MA20 含此近似值"
+    "as_of": "2026-12-24"
   },
   "regime": {
     "base_5d_pullback": 61.81,
@@ -126,7 +124,7 @@
       "high": 7436.59,
       "low": 7393.87,
       "close": 7430.93,
-      "volume": 1107468000
+      "volume": 2065920000
     }
   ],
   "market_state": {
@@ -180,22 +178,31 @@
   },
   "sector_daily": {
     "as_of": "2026-12-24",
-    "SOXX": null,
-    "SMH": null,
-    "XLV": null,
+    "SOXX": {
+      "close": 141.76,
+      "prev_close": 143.13,
+      "change_pct": -0.96
+    },
+    "SMH": {
+      "close": 448.65,
+      "prev_close": 451.68,
+      "change_pct": -0.67
+    },
+    "XLV": {
+      "close": 181.48,
+      "prev_close": 179.76,
+      "change_pct": 0.96
+    },
     "^TNX": {
       "close": 5.028,
       "prev_close": 5.028,
       "change_pct": 0.0
     },
-    "QQQ": null,
-    "stale": [
-      "SOXX",
-      "SMH",
-      "XLV",
-      "QQQ"
-    ],
-    "caveat": "⚠SOXX、SMH、XLV、QQQ 缺 2026-12-23 或 2026-12-24 的日線收盤（抓不到或未對齊指數），該代號為 null，不得以 0 或中性代入"
+    "QQQ": {
+      "close": 680.84,
+      "prev_close": 677.26,
+      "change_pct": 0.53
+    }
   },
   "semis_daily": {
     "as_of": "2026-12-24",
@@ -210,14 +217,12 @@
     "read": "半導體領跌（落後指數 ≥1.0pp）",
     "alt": {
       "SOXX": {
-        "close": 141.74,
-        "change_pct": -0.97,
-        "tail_source": "30m_approx"
+        "close": 141.76,
+        "change_pct": -0.96
       },
       "SMH": {
-        "close": 448.66,
-        "change_pct": -0.67,
-        "tail_source": "30m_approx"
+        "close": 448.65,
+        "change_pct": -0.67
       }
     },
     "missing": []
