@@ -1,31 +1,31 @@
 {
  "index": "^NDX",
  "symbol": "NDX",
- "trade_date": "2026-12-29",
- "data_basis": "2026-12-28 US close",
- "close": 27924.63,
- "change_pct": -0.28,
- "vxn": 21.02,
- "vxn_as_of": "2026-12-28",
+ "trade_date": "2026-12-30",
+ "data_basis": "2026-12-29 US close",
+ "close": 27755.77,
+ "change_pct": -0.6,
+ "vxn": 21.71,
+ "vxn_as_of": "2026-12-29",
  "pullback_prob": 50,
- "headline_status": "Phase 3 恆 50：方向無 edge（rule55，目前無方向規則達標）。主輸出為隔日振幅預報 A 1.15%。",
- "rating": "對現有科技／NDX／QQQ／半導體相關持股（以這一籃為 100%，不是帳戶總曝險）：維持 50%（半倉）。NDX 收盤 27,924.63、MA200 28,315.64（-1.38%）；收盤需再漲 1.4% 站回 MA200 才加回 100%。出清不在現行規則內，另案討論。\n年底量少小跌，晶片股逆勢上漲，指數仍在 200 日線下；方向無 edge，振幅照 A。",
+ "headline_status": "Phase 3 恆 50：方向無 edge（rule55，目前無方向規則達標）。主輸出為隔日振幅預報 A 1.19%。",
+ "rating": "對現有科技／NDX／QQQ／半導體相關持股（以這一籃為 100%，不是帳戶總曝險）：維持 50%（半倉）。NDX 收盤 27,755.77、MA200 28,332.51（-2.04%）；收盤需再漲 2.1% 站回 MA200 才加回 100%。出清不在現行規則內，另案討論。\n大型科技與晶片股領跌，指數仍在 200 日線下；方向無 edge，振幅照 A。",
  "amplitude": {
-  "basis_date": "2026-12-28",
-  "target_session": "2026-12-29",
-  "A_pct": 1.152,
-  "A_pts": 321.8,
-  "band_lo": 0.857,
-  "band_hi": 1.452,
-  "r0_ref_pct": 1.678,
+  "basis_date": "2026-12-29",
+  "target_session": "2026-12-30",
+  "A_pct": 1.19,
+  "A_pts": 330.3,
+  "band_lo": 0.886,
+  "band_hi": 1.499,
+  "r0_ref_pct": 1.596,
   "c": 0.87,
-  "vol_pct_1y": 15.5,
+  "vol_pct_1y": 21.4,
   "realized_vs_implied_63d": 0.91,
-  "atr14_pct": 2.232,
+  "atr14_pct": 2.148,
   "note": "",
-  "a2_pct": 1.39,
-  "a2_band_lo": 1.034,
-  "a2_band_hi": 1.752,
+  "a2_pct": 1.378,
+  "a2_band_lo": 1.026,
+  "a2_band_hi": 1.736,
   "a2_note": "候選 A2（影子記帳，不是正式預報）"
  },
  "direction": {
@@ -35,126 +35,125 @@
   "note": "Phase 3 恆 50；目前無方向規則達 rule55 門檻"
  },
  "volatility_scale": {
-  "A_pct": 1.152,
-  "A_pts": 321.8,
-  "atr14_pct": 2.232,
-  "range5_pct": 1.121,
-  "spx_A_pct": 0.757,
-  "A_ratio_ndx_spx": 1.522,
+  "A_pct": 1.19,
+  "A_pts": 330.3,
+  "atr14_pct": 2.148,
+  "range5_pct": 1.043,
+  "spx_A_pct": 0.763,
+  "A_ratio_ndx_spx": 1.56,
   "note": ""
  },
  "data_quality": {
-  "volume": "^NDX 量比 10.8%，rule36 觸發（未結算殘值）→ 量能因子降為中性；QQQ／QQQE 日線未更新到 12/28（facts.stale：QQQ@2026-12-24、QQQE@2026-12-24），廣度 1 日值由 30 分 K 末根近似補值，不可當成正式當日值。",
-  "sector": "SOXX、SMH、XLV 日線缺 12/28 收盤（sector_daily.stale），半導體改以 ^SOX 為準。",
-  "rsi": "rsi_method_divergence.flag=true：Cutler RSI 的升降受 14 日窗口滑出扭曲（Cutler +4.1、Wilder −0.79），只是揭露，不改口徑。",
-  "vxn": "^VXN 12/28 值 21.02 取自 Yahoo（fetch_today 未輸出 vol_fallback）。",
-  "trade_date": "fetch_today trade_date 2026-12-28（週一），與預期交易日一致（rule37）；symbol=NDX 已核對；check_duplicate VERDICT=OK。"
+  "volume": "^NDX 量比 10.9%，rule36 觸發（未結算殘值）→ 量能因子降為中性；QQQ／QQQE 日線未更新到 12/29（facts.stale：QQQ@2026-12-28、QQQE@2026-12-28），廣度 1 日值由 30 分 K 末根近似補值，不可當成正式當日值。",
+  "sector": "SOXX、SMH、XLV 日線缺 12/29 收盤（sector_daily.stale），半導體以 ^SOX 為準。",
+  "vxn": "^VXN 12/29 值 21.71 取自 Yahoo（fetch_today 未輸出 vol_fallback）。",
+  "trade_date": "fetch_today trade_date 2026-12-29（週二），與預期交易日一致（rule37）；symbol=NDX 已核對；check_duplicate VERDICT=OK。"
  },
  "breadth": {
   "qqqe_qqq_ratio": 0.1704,
-  "chg_1d_pct": 0.14,
-  "chg_5d_pct": -0.45,
-  "vs_ma20_pct": -1.16,
+  "chg_1d_pct": 0.01,
+  "chg_5d_pct": -0.19,
+  "vs_ma20_pct": -1.13,
   "tail_source": "daily",
   "read": ""
  },
  "sector": {
-  "sox_close": 9825.07,
-  "sox_chg_pct": 0.84,
-  "sox_5d_pct": -3.62,
+  "sox_close": 9634.8,
+  "sox_chg_pct": -1.94,
+  "sox_5d_pct": -4.85,
   "soxx_chg_pct": null,
   "smh_chg_pct": null,
   "read": ""
  },
  "macro": {
-  "tnx": 5.036,
-  "vix": 15.43,
-  "vxn": 21.02,
-  "dxy": 106.363,
-  "wti": 80.86,
-  "brent": 88.93,
+  "tnx": 5.064,
+  "vix": 15.55,
+  "vxn": 21.71,
+  "dxy": 106.815,
+  "wti": 78.48,
+  "brent": 86.59,
   "read": ""
  },
  "catalysts": [],
- "news_check_rule49": "spx_news 不是 null（SPX 已用同一資料日 12/28 跑過）→ 沿用 SPX 共用檢索（行情歸因、地緣、政策、能源），不重複搜尋。NDX 補做一次科技權值股搜尋「December 28 2026 Nasdaq 100 Nvidia Apple Microsoft stocks close」，未取得 12/28（資料日）報導（結果最新為 12/24），不採用。已查證：收盤以 Python 為準（NDX −0.28%，^SOX +0.84%，領先指數 1.1pp）。報導（SPX 檢索）：Nasdaq −0.38%、Apple／Microsoft／Alphabet／Meta／Tesla 合計拖累約 20bp。待查證：對古巴『精準打擊』（只找到規劃與威脅報導）、晶片出口限制疑慮、10 年期殖利率約 5.04%（單一來源）；不當成已成立事件，不改 A 與方向 50。",
+ "news_check_rule49": "spx_news 不是 null（SPX 已用同一資料日 12/29 跑過）→ 沿用 SPX 共用檢索（行情歸因、地緣、政策、能源），不重複搜尋。NDX 補做一次科技權值股搜尋「December 29 2026 Nasdaq 100 Nvidia Apple Microsoft stocks close」，未取得 12/29（資料日）報導（結果多為 2025-12-29），不採用。已查證：收盤以 Python 為準（NDX −0.60%，^SOX −1.94%，落後指數 1.3pp）。報導（SPX 檢索，AP）：Nasdaq 綜合 −154.30、大型科技股領跌；Reuters：AI 交易疑慮與美債殖利率上升壓科技巨頭。待查證：美軍對古巴攻擊（只見轉述）、殖利率數字；不當成已成立事件，不改 A 與方向 50。",
  "regime_check": {
   "direction": 50,
   "h1d": {
-   "avg": 36.2,
+   "avg": 35.5,
    "base": 29.02,
-   "vs_base": 7.2,
+   "vs_base": 6.5,
    "vxn": 32.03,
    "trend": 48.18,
-   "ma20": 28.38
+   "ma20": 26.2
   },
   "h5d": {
-   "avg": 65.6,
+   "avg": 62.9,
    "base": 57.25,
-   "vs_base": 8.3,
+   "vs_base": 5.6,
    "vxn": 61.55,
    "trend": 73.68,
-   "ma20": 61.52
+   "ma20": 53.48
   },
   "alignment": ""
  },
  "spx_cross_check": {
   "ndx": {
-   "A_pct": 1.152,
-   "regime_1d_vs_base": 7.2,
-   "vxn": 21.02,
+   "A_pct": 1.19,
+   "regime_1d_vs_base": 6.5,
+   "vxn": 21.71,
    "band": ""
   },
   "spx": {
-   "A_pct": 0.757,
-   "regime_1d_vs_base": -7.6,
-   "vix": 15.43,
+   "A_pct": 0.763,
+   "regime_1d_vs_base": 1.9,
+   "vix": 15.55,
    "band": ""
   },
-  "A_ratio": 1.522,
+  "A_ratio": 1.56,
   "verdict": ""
  },
  "technicals": {
-  "ma5": 27843.87,
-  "ma20": 27056.97,
-  "ma50": 27613.76,
-  "ma200": 28315.64,
-  "rsi": 63.92,
-  "wilder_rsi": 55.96,
-  "macd_hist": 233.58,
-  "macd_line": 103.71,
-  "signal": -129.87,
-  "bb_upper": 28542.25,
-  "bb_lower": 25571.68,
-  "bb_pct": 79.2,
-  "kd_k": 88.26,
-  "kd_d": 80.5
+  "ma5": 27815.44,
+  "ma20": 27091.48,
+  "ma50": 27585.12,
+  "ma200": 28332.51,
+  "rsi": 60.21,
+  "wilder_rsi": 54.23,
+  "macd_hist": 204.17,
+  "macd_line": 125.34,
+  "signal": -78.83,
+  "bb_upper": 28609.33,
+  "bb_lower": 25573.64,
+  "bb_pct": 71.9,
+  "kd_k": 87.12,
+  "kd_d": 82.71
  },
  "predictions": {
   "short_bias": "中性",
   "strategies": {},
   "strategy_status": "Phase 3 預設休眠（rule57）：本日無已核准的方向 edge → 不掛實單",
   "geometry_A": {
-   "A_pts": 321.8,
+   "A_pts": 330.3,
    "rows": [
     {
      "k": 0.2,
-     "long": 27860.3,
-     "short": 27989.0
+     "long": 27689.7,
+     "short": 27821.8
     },
     {
      "k": 0.4,
-     "long": 27795.9,
-     "short": 28053.4
+     "long": 27623.7,
+     "short": 27887.9
     },
     {
      "k": 0.6,
-     "long": 27731.5,
-     "short": 28117.7
+     "long": 27557.6,
+     "short": 27954.0
     },
     {
      "k": 0.8,
-     "long": 27667.2,
-     "short": 28182.1
+     "long": 27491.5,
+     "short": 28020.0
     }
    ]
   },
@@ -162,15 +161,15 @@
    {
     "side": "long",
     "order": "limit_buy",
-    "limit": 27860.27,
-    "stop_rule": "成交價 −0.5A（約 −161 點）",
+    "limit": 27689.71,
+    "stop_rule": "成交價 −0.5A（約 −165 點）",
     "exit": "隔日收盤"
    },
    {
     "side": "short",
     "order": "limit_sell",
-    "limit": 27988.99,
-    "stop_rule": "成交價 +0.5A（約 +161 點）",
+    "limit": 27821.83,
+    "stop_rule": "成交價 +0.5A（約 +165 點）",
     "exit": "隔日收盤"
    }
   ]
@@ -198,102 +197,101 @@
   "rule59【硬・部位層・prc-014，2026-10-19 核准】報告最後固定一段「部位水位（部位層，不是分析）」：讀 ndx_today_data 的 close 與 ma200，close > ma200 → 正常（基準部位 100%），否則 → 半倉（基準部位 50%）；t 日收盤訊號、t+1 日美股收盤執行；不加緩衝、不分批、不得手動推翻；資料缺沿用前一日並標註；不影響振幅／方向／regime／影子帳；公開 repo 不寫任何個人部位（基準部位對應由使用者自行決定）"
  ],
  "system_rules_notes": [
-  "rule55：主輸出 A 1.152%（直接讀 ndx_today_data.amplitude，未調整）；方向恆 50、bias 中性",
+  "rule55：主輸出 A 1.190%（直接讀 ndx_today_data.amplitude，未調整）；方向恆 50、bias 中性",
   "rule56：掛單幾何以 A 為單位；影子單 k=0.2、s=0.5",
-  "rule57：預設不掛實單；影子多 27860.27、影子空 27988.99 寫入 shadow_ledger.pending",
-  "rule58：振幅帳第 48 筆（12/28）：實際 1.063% vs A 1.104%，log_err 0.038、r0 0.539，區間內；累計覆蓋 39.6%（n=48），平均 log_err A 0.380 vs r0 0.429",
-  "rule59：部位水位 半倉（收盤 ≤ MA200 -1.4%），自 2026-11-16 起維持，今日未切換",
-  "rule36：^NDX 量比 10.8% → 觸發，量能降為中性；QQQ 日線未更新，量比不可用",
-  "rule49：沿用 SPX 12/28 檢索；科技權值股搜尋一次未取得 12/28 報導；未查到 rule2／rule4 適用事件；不改 A 與方向 50",
-  "rule15：^SOX +0.84% 領先指數 1.1pp（半導體領漲）；僅記錄，不改方向 50",
-  "rule33：RSI 63.92 取自 fetch_today（Cutler）；wilder_rsi 55.96 僅供跨指數比較；兩法當日變動方向相反（flag=true）"
+  "rule57：預設不掛實單；影子多 27689.71、影子空 27821.83 寫入 shadow_ledger.pending",
+  "rule58：振幅帳第 49 筆（12/29）：實際 0.880% vs A 1.152%，log_err 0.269、r0 0.645，區間內；累計覆蓋 40.8%（n=49），平均 log_err A 0.377 vs r0 0.433",
+  "rule59：部位水位 半倉（收盤 ≤ MA200 -2.0%），自 2026-11-16 起維持，今日未切換",
+  "rule36：^NDX 量比 10.9% → 觸發，量能降為中性；QQQ 日線未更新，量比不可用",
+  "rule49：沿用 SPX 12/29 檢索；科技權值股搜尋一次未取得 12/29 報導；未查到 rule2／rule4 適用事件；不改 A 與方向 50",
+  "rule15：^SOX −1.94% 落後指數 1.3pp（半導體領跌）；僅記錄，不改方向 50"
  ],
  "candidate_updates": {
   "note": "未新增候補；候補上限 15。"
  },
  "backtest_prev": {
-  "report_date": "2026-12-28",
-  "predicted": "中性 50（方向無 edge）；振幅 A 1.10%（50% 區間 0.820–1.391%）",
-  "actual": "12/28 收 27,924.63，-0.282% → flat；振幅 1.063%（區間內）",
-  "grade": "hit",
-  "brier": null,
-  "amp": "區間內，log_err 0.038 vs r0 0.539（A 優於 r0）",
-  "shadow": "影子多：成交 27,814.03 → 停損出場 27,659.43 → -0.500 A；影子空：掛 28,065.35，全日高 27,949.28 未成交。同期漂移 -0.255 A",
+  "report_date": "2026-12-29",
+  "predicted": "中性 50（方向無 edge）；振幅 A 1.15%（50% 區間 0.857–1.452%）",
+  "actual": "12/29 收 27,755.77，-0.605% → down；振幅 0.880%（區間內）",
+  "grade": "half",
+  "brier": 0.25,
+  "amp": "區間內，log_err 0.269 vs r0 0.645（A 優於 r0）",
+  "shadow": "影子多：成交 27,860.27 → 停損出場 27,699.37 → -0.500 A；影子空：掛 27,988.99，全日高 27,943.50 未成交。同期漂移 -0.525 A",
   "pnl": "預設休眠 → 0bp，累積 -6.29bp"
  },
  "dashboard_url": "https://johnnyhsu5509.github.io/spx-analysis/ndx/",
- "dated_report_url": "https://johnnyhsu5509.github.io/spx-analysis/ndx-analysis-20261229.html",
+ "dated_report_url": "https://johnnyhsu5509.github.io/spx-analysis/ndx-analysis-20261230.html",
  "position_level": {
   "state": "半倉",
-  "close": 27924.63,
-  "ma200": 28315.64,
-  "pct": -1.38,
+  "close": 27755.77,
+  "ma200": 28332.51,
+  "pct": -2.04,
   "since": "2026-11-16",
   "switched_today": false,
   "data_missing": false,
-  "basis_date": "2026-12-28",
-  "dist_to_switch_pct": -1.4,
-  "rise_to_reclaim_pct": 1.4,
-  "note": "收盤需再漲約 1.4% 站回 MA200 才恢復正常"
+  "basis_date": "2026-12-29",
+  "dist_to_switch_pct": -2.08,
+  "rise_to_reclaim_pct": 2.08,
+  "note": "收盤需再漲約 2.1% 站回 MA200 才恢復正常"
  },
  "event_day": {
   "is_event_day": false,
-  "note": "預報日 12/29（週二）未查到 rule4 重大數據或權值股財報；本週有 Fed 會議紀要與初領失業金，確切日期未查證；年底量能偏薄"
+  "note": "預報日 12/30（週三）未查到 rule4 重大數據或權值股財報；Fed 會議紀要與初領失業金日期未查證；年底量能偏薄"
  },
  "amp_hit_rate": {
   "definition": "實際振幅 (高−低)/前收×100 落在預報當時發布的 50% 區間 [band_lo, band_hi]（含端點）",
-  "n": 48,
+  "n": 49,
   "date_from": "2026-10-16",
-  "date_to": "2026-12-28",
-  "hits": 19,
-  "rate_pct": 39.6,
+  "date_to": "2026-12-29",
+  "hits": 20,
+  "rate_pct": 40.8,
   "below_band": 9,
   "above_band": 20,
   "source": "amp_track.entries（逐筆以 band_lo／band_hi 與 actual_range_pct 重判）",
-  "note": "n=48，未達 60 筆，無統計意義"
+  "note": "n=49，未達 60 筆，無統計意義"
  },
  "plain_news": {
-  "date": "資料日 2026-12-28",
+  "date": "資料日 2026-12-29",
   "items": [
-   "年底量少，報導說大型科技股一起拖累，那斯達克小跌。",
-   "晶片股當天反而上漲，跌勢集中在其他權值股；個股原因還沒查到。",
-   "報導說有晶片出口限制疑慮和對古巴動武的說法，都還沒查證。"
+   "報導說大型科技股領跌，那斯達克 100 收低 0.6%。",
+   "晶片股跌近 2%，跌得比指數多；個股原因還沒查到。",
+   "報導說 AI 疑慮和美債殖利率上升壓科技股；對古巴攻擊還沒查證。"
   ]
  },
  "changes": {
-  "vs": "2026-12-24",
+  "vs": "2026-12-28",
   "items": [
-   "12/28 的預報：說會動 309 點左右，實際動了 298 點，在預估範圍內",
-   "離 200 日線：下面 1.0% → 下面 1.4%，拉遠了",
-   "隔天會動多大：309 點 → 322 點，差不多",
-   "市場緊張程度（VXN）：20.1 → 21.0，升高"
+   "12/29 的預報：說會動 322 點左右，實際動了 246 點，在預估範圍內",
+   "離 200 日線：下面 1.4% → 下面 2.0%，拉遠了",
+   "隔天會動多大：322 點 → 330 點，差不多",
+   "市場緊張程度（VXN）：21.0 → 21.7，升高"
   ]
  },
  "regime_shadow": {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "state": "修正",
   "state_since": "2026-11-02",
   "shadow_target_pct": 25,
   "shadow_since": "2026-12-15",
-  "ma60": 28128.11,
+  "ma60": 28077.24,
   "above_ma60": false,
   "ma60_side_since": "2026-10-29",
   "ma60_cross": null,
-  "line_ma60": "季線（60 日線）28,128｜收盤在下方 -0.7%（自 10/29）｜季線近 5 日 -0.8%｜站回：收盤 > 28,128",
-  "dd_from_1y_high_pct": -10.57,
+  "line_ma60": "季線（60 日線）28,077｜收盤在下方 -1.1%（自 10/29）｜季線近 5 日 -0.8%｜站回：收盤 > 28,077",
+  "dd_from_1y_high_pct": -11.11,
   "high_1y": 31224.47,
-  "ma200": 28315.64,
-  "ma200_20d_chg_pct": 0.77,
+  "ma200": 28332.51,
+  "ma200_20d_chg_pct": 0.79,
   "ma200_falling": false,
-  "ma50_vs_ma200_pct": -2.48,
+  "ma50_vs_ma200_pct": -2.64,
   "death_cross": true,
   "levels": {
    "bear_if_close_le": 24980,
-   "shadow_100_if_close_gt": 28882,
-   "shadow_50_if_close_lt": 27749
+   "shadow_100_if_close_gt": 28899,
+   "shadow_50_if_close_lt": 27766
   },
-  "line": "市場狀態：修正（自 11/2）｜距一年高點 -10.6%、距 200 日線 -1.4%、200 日線仍上升（20 日 +0.8%）、50 日線已跌破 200 日線（-2.5%）",
-  "line_shadow": "影子水位（往下一段＋2% 緩衝，只記錄、不是現行規則）：25%（自 12/15）｜減到 25%：收盤在 200 日線下且 200 日線下彎或 50 日線跌破 200 日線｜加回 100%：收盤 > 28,882｜狀態轉熊市：收盤 ≤ 24,980（距高點 −20%）或 200 日線下彎",
+  "line": "市場狀態：修正（自 11/2）｜距一年高點 -11.1%、距 200 日線 -2.0%、200 日線仍上升（20 日 +0.8%）、50 日線已跌破 200 日線（-2.6%）",
+  "line_shadow": "影子水位（往下一段＋2% 緩衝，只記錄、不是現行規則）：25%（自 12/15）｜減到 25%：收盤在 200 日線下且 200 日線下彎或 50 日線跌破 200 日線｜加回 100%：收盤 > 28,899｜狀態轉熊市：收盤 ≤ 24,980（距高點 −20%）或 200 日線下彎",
   "note": "固定定義、由價格重播得出；狀態描述風險環境，不預測方向（歷史上熊市狀態之後 60 日上漲仍占 61%，但最差一成為 −24.5%）。影子水位不取代現行部位水位（prc-014）",
   "legend": [
    "狀態三種：多頭＝站穩 200 日線上方、離高點不到 8%；熊市＝在 200 日線下方，而且 200 日線開始往下或已從高點跌 20%；修正＝介於兩者之間（跌了一段，但長期趨勢還沒轉壞）",
@@ -304,41 +302,41 @@
   ],
   "rule_compare": {
    "since": "2026-11-25",
-   "as_of": "2026-12-28",
-   "days": 21,
-   "current_pct": 3.6,
-   "shadow_pct": 2.0,
-   "diff_pp": -1.6,
+   "as_of": "2026-12-29",
+   "days": 22,
+   "current_pct": 3.3,
+   "shadow_pct": 1.9,
+   "diff_pp": -1.4,
    "current_now": 50,
    "shadow_now": 25,
-   "line": "兩套水位比較（NDX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 +3.6%｜影子 +2.0%｜影子落後 1.6 個百分點｜目前 現行 50%／影子 25%"
+   "line": "兩套水位比較（NDX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 +3.3%｜影子 +1.9%｜影子落後 1.4 個百分點｜目前 現行 50%／影子 25%"
   },
-  "line_compare": "兩套水位比較（NDX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 +3.6%｜影子 +2.0%｜影子落後 1.6 個百分點｜目前 現行 50%／影子 25%"
+  "line_compare": "兩套水位比較（NDX 自己的價格；自 11/26 影子開始記錄起累計，t+1 收盤執行、空出現金不計息）：現行 +3.3%｜影子 +1.9%｜影子落後 1.4 個百分點｜目前 現行 50%／影子 25%"
  },
  "facts": {
-  "gap_pct": -0.677,
-  "close_pos_pct": 91.7,
-  "range_pct": 1.063,
-  "ndx_vol_ratio_pct": 10.8,
+  "gap_pct": -0.215,
+  "close_pos_pct": 23.6,
+  "range_pct": 0.88,
+  "ndx_vol_ratio_pct": 10.9,
   "ma_slope_pts": {
-   "ma5": 19.6,
-   "ma20": 59.9,
-   "ma50": -40.2,
-   "ma200": 17.0
+   "ma5": -28.4,
+   "ma20": 34.5,
+   "ma50": -28.6,
+   "ma200": 16.9
   },
   "streak_days": {
-   "close_below_ma200": 30,
+   "close_below_ma200": 31,
    "close_above_ma200": 0,
-   "ma20_below_ma50": 38,
-   "ma20_below_ma200": 25,
+   "ma20_below_ma50": 39,
+   "ma20_below_ma200": 26,
    "vxn_ge28": 0
   },
   "low_60d": false,
   "high_60d": false,
   "prev_day": {
-   "date": "2026-12-24",
-   "high": 28118.45,
-   "low": 27938.34
+   "date": "2026-12-28",
+   "high": 27949.28,
+   "low": 27651.71
   },
   "fib": {
    "kind": "down",
@@ -354,66 +352,66 @@
   "rule36_triggered": true,
   "macro_moves": {
    "tnx": {
-    "prev": 5.028,
-    "last": 5.036,
-    "chg_pct": 0.16
+    "prev": 5.036,
+    "last": 5.064,
+    "chg_pct": 0.56
    },
    "vix": {
-    "prev": 14.82,
-    "last": 15.43,
-    "chg_pct": 4.12
+    "prev": 15.43,
+    "last": 15.55,
+    "chg_pct": 0.78
    },
    "vxn": {
-    "prev": 20.14,
-    "last": 21.02,
-    "chg_pct": 4.37
+    "prev": 21.02,
+    "last": 21.71,
+    "chg_pct": 3.28
    },
    "dxy": {
-    "prev": 106.06,
-    "last": 106.363,
-    "chg_pct": 0.29
+    "prev": 106.4,
+    "last": 106.815,
+    "chg_pct": 0.39
    },
    "wti": {
-    "prev": 80.93,
-    "last": 80.86,
-    "chg_pct": -0.09
+    "prev": 79.89,
+    "last": 78.48,
+    "chg_pct": -1.76
    },
    "brent": {
-    "prev": 90.8,
-    "last": 88.93,
-    "chg_pct": -2.06
+    "prev": 90.15,
+    "last": 86.59,
+    "chg_pct": -3.95
    }
   },
   "stale": [
-   "QQQ@2026-12-24",
-   "QQQE@2026-12-24"
+   "QQQ@2026-12-28",
+   "QQQE@2026-12-28"
   ]
  },
  "futures": {
   "nq": {
-   "settle": 28176.25,
-   "last": 28176.25,
-   "last_date": "2026-12-28",
+   "settle": 28065.0,
+   "last": 28065.0,
+   "last_date": "2026-12-29",
    "chg_pct": null
   },
   "es": {
-   "settle": 7471.75,
-   "last": 7471.75,
-   "last_date": "2026-12-28",
+   "settle": 7456.75,
+   "last": 7456.75,
+   "last_date": "2026-12-29",
    "chg_pct": null
   },
   "implied_open_in_A": null
  },
- "summary_line": "NDX｜資料日 2026-12-28（收 27,924.63）｜方向 50（中性・無 edge）｜A 1.15%（約 ±322 點；50% 區間 0.86–1.45%）｜MA200 28,315.64（收盤 -1.38%・水位半倉）｜預報日 2026-12-29 事件日：否（預報日 12/29（週二）未查到 rule4 重大數據或權值股財報；本週有 Fed 會議紀要與初領失業金，確切日期未查證；年底量能偏薄）",
+ "summary_line": "NDX｜資料日 2026-12-29（收 27,755.77）｜方向 50（中性・無 edge）｜A 1.19%（約 ±330 點；50% 區間 0.89–1.50%）｜MA200 28,332.51（收盤 -2.04%・水位半倉）｜預報日 2026-12-30 事件日：否（預報日 12/30（週三）未查到 rule4 重大數據或權值股財報；Fed 會議紀要與初領失業金日期未查證；年底量能偏薄）",
  "holding_action": {
   "basket": "科技／NDX／QQQ／半導體相關持股",
   "denominator": "這一籃持股＝100%，不是帳戶總曝險",
   "action": "維持",
   "target_pct": 50,
-  "text": "對現有科技／NDX／QQQ／半導體相關持股（以這一籃為 100%，不是帳戶總曝險）：維持 50%（半倉）。NDX 收盤 27,924.63、MA200 28,315.64（-1.38%）；收盤需再漲 1.4% 站回 MA200 才加回 100%。出清不在現行規則內，另案討論。",
+  "text": "對現有科技／NDX／QQQ／半導體相關持股（以這一籃為 100%，不是帳戶總曝險）：維持 50%（半倉）。NDX 收盤 27,755.77、MA200 28,332.51（-2.04%）；收盤需再漲 2.1% 站回 MA200 才加回 100%。出清不在現行規則內，另案討論。",
   "new_long": "新增多單：不新增（本系統無方向 edge、預設不掛實單，rule57）。這一行只管新開倉，與上一句「現有持股」的動作是兩件事。",
   "gate": "NDX 收盤 vs MA200（prc-014，未改動）",
   "exit_all": "出清不在現行規則內，另案討論",
-  "semis_ref": "半導體參考（^SOX，資料日 2026-12-28）：日 +0.84%、對指數 +1.12pp（半導體領漲（領先指數 ≥1.0pp））、5 日 -3.62%、距 MA200 -11.38%；僅供參考，不改水位。"
+  "semis_ref": "半導體參考（^SOX，資料日 2026-12-29）：日 -1.94%、對指數 -1.34pp（半導體領跌（落後指數 ≥1.0pp））、5 日 -4.85%、距 MA200 -13.18%；僅供參考，不改水位。"
  }
 }

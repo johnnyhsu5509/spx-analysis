@@ -1,0 +1,32 @@
+{
+ "last_analysis": {
+  "plain_news": {
+   "date": "資料日 2026-12-29",
+   "items": [
+    "報導說大型科技股領跌，那斯達克 100 收低 0.6%。",
+    "晶片股跌近 2%，跌得比指數多；個股原因還沒查到。",
+    "報導說 AI 疑慮和美債殖利率上升壓科技股；對古巴攻擊還沒查證。"
+   ]
+  },
+  "event_day": {
+   "is_event_day": false,
+   "note": "預報日 12/30（週三）未查到 rule4 重大數據或權值股財報；Fed 會議紀要與初領失業金日期未查證；年底量能偏薄"
+  },
+  "news_check_rule49": "spx_news 不是 null（SPX 已用同一資料日 12/29 跑過）→ 沿用 SPX 共用檢索（行情歸因、地緣、政策、能源），不重複搜尋。NDX 補做一次科技權值股搜尋「December 29 2026 Nasdaq 100 Nvidia Apple Microsoft stocks close」，未取得 12/29（資料日）報導（結果多為 2025-12-29），不採用。已查證：收盤以 Python 為準（NDX −0.60%，^SOX −1.94%，落後指數 1.3pp）。報導（SPX 檢索，AP）：Nasdaq 綜合 −154.30、大型科技股領跌；Reuters：AI 交易疑慮與美債殖利率上升壓科技巨頭。待查證：美軍對古巴攻擊（只見轉述）、殖利率數字；不當成已成立事件，不改 A 與方向 50。",
+  "rating": "大型科技與晶片股領跌，指數仍在 200 日線下；方向無 edge，振幅照 A。",
+  "data_quality": {
+   "volume": "^NDX 量比 10.9%，rule36 觸發（未結算殘值）→ 量能因子降為中性；QQQ／QQQE 日線未更新到 12/29（facts.stale：QQQ@2026-12-28、QQQE@2026-12-28），廣度 1 日值由 30 分 K 末根近似補值，不可當成正式當日值。",
+   "sector": "SOXX、SMH、XLV 日線缺 12/29 收盤（sector_daily.stale），半導體以 ^SOX 為準。",
+   "vxn": "^VXN 12/29 值 21.71 取自 Yahoo（fetch_today 未輸出 vol_fallback）。",
+   "trade_date": "fetch_today trade_date 2026-12-29（週二），與預期交易日一致（rule37）；symbol=NDX 已核對；check_duplicate VERDICT=OK。"
+  }
+ },
+ "system_rules_notes_extra": [
+  "rule36：^NDX 量比 10.9% → 觸發，量能降為中性；QQQ 日線未更新，量比不可用",
+  "rule49：沿用 SPX 12/29 檢索；科技權值股搜尋一次未取得 12/29 報導；未查到 rule2／rule4 適用事件；不改 A 與方向 50",
+  "rule15：^SOX −1.94% 落後指數 1.3pp（半導體領跌）；僅記錄，不改方向 50"
+ ],
+ "html": {
+  "data_note": "^NDX 量比 10.9%（rule36，量能降中性）｜QQQ／QQQE 12/29 日線未更新，廣度以 30 分 K 近似｜SOXX／SMH 缺 12/29 日線，半導體以 ^SOX 為準｜行情歸因沿用 SPX 12/29 檢索"
+ }
+}
