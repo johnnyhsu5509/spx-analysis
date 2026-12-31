@@ -45,5 +45,6 @@
     "read": "MIXED 中性",
     "note": "ES+NQ+10Y+DXY+VIX 合成；±2 以上才定調"
   },
-  "data_status": "OK"
+  "data_status": "SNAPSHOT(from data/, original checked_at=2026-12-30 01:53)",
+  "snapshot_note": "live fetch all failed; this is the Actions morning snapshot - STALE for futures/open checks"
 }

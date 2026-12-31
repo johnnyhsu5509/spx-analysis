@@ -45,5 +45,6 @@
     "read": "RISK_OFF 偏空",
     "note": "NQ+ES+10Y+DXY+VXN 合成；±2 以上才定調"
   },
-  "data_status": "OK"
+  "data_status": "SNAPSHOT(from data/, original checked_at=2026-12-30 01:53)",
+  "snapshot_note": "live fetch all failed; this is the Actions morning snapshot - STALE for futures/open checks"
 }
