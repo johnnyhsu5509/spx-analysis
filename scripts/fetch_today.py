@@ -210,6 +210,16 @@ def _breadth(index_day=None):
 VOL_NOTES = []
 
 
+def _dl_vol(start, end):
+    """下載波動指數日線。起始日若是美國夏令時間開始日，^VIX 固定回空（2027-01-01 查明，2023～2026 四年皆然；
+    ^GSPC、^NDX、^VXN 不受影響），補跑也沒用，所以空的就把起始日提早一天再抓。"""
+    for s in (start, start - timedelta(days=1)):
+        df = yf_compat.download(CFG["vol"], start=s.strftime("%Y-%m-%d"), end=end.strftime("%Y-%m-%d"), progress=False)
+        if df is not None and not df.empty:
+            break
+    return df
+
+
 def _vol_fallback(vol, index_day):
     """Yahoo 的波動指數日線沒更新到指數資料日時，用編製單位 Cboe 的官方每日歷史檔補上缺的日子
     （2026-11-26 核准；500 個交易日收盤逐日比對與 Yahoo 完全相同）。
@@ -266,7 +276,7 @@ def _amplitude(index_day, close):
         a_end = datetime.today() + timedelta(days=1)
         a_start = a_end - timedelta(days=450)
         idx = yf_compat.download(CFG["index"], start=a_start.strftime("%Y-%m-%d"), end=a_end.strftime("%Y-%m-%d"), progress=False)
-        vol = yf_compat.download(CFG["vol"], start=a_start.strftime("%Y-%m-%d"), end=a_end.strftime("%Y-%m-%d"), progress=False)
+        vol = _dl_vol(a_start, a_end)
         for df in (idx, vol):
             if hasattr(df.columns, "levels"):
                 df.columns = [c[0] if isinstance(c, tuple) else c for c in df.columns]
@@ -410,7 +420,7 @@ start = end - timedelta(days=300)
 
 try:
     raw_spx = yf_compat.download(CFG["index"], start=start.strftime("%Y-%m-%d"), end=end.strftime("%Y-%m-%d"), progress=False)
-    raw_vix = yf_compat.download(CFG["vol"], start=start.strftime("%Y-%m-%d"), end=end.strftime("%Y-%m-%d"), progress=False)
+    raw_vix = _dl_vol(start, end)
 except Exception as exc:
     if _use_snapshot():
         sys.exit(0)
@@ -656,6 +666,11 @@ if _bad:
     print("FETCH FAILED: NaN/missing in %s for %s; %s left UNCHANGED"
           % (",".join(_bad), CFG["label"], OUTFILE))
     print("CAUSE: Yahoo returned unsettled rows. Retry later, or use the data/ snapshot.")
+    sys.exit(1)
+
+# 波動指數抓不到時舊版會寫成 0 並回報 OK，低波動分類跟著判錯（2027-01-01 實際發生）。
+if not result.get(VOL_KEY, 0) > 0:
+    print("FETCH FAILED: %s missing (0/NaN) for %s; %s left UNCHANGED" % (CFG["vol"], CFG["label"], OUTFILE))
     sys.exit(1)
 
 with open(os.path.join(OUT_DIR, OUTFILE), "w", encoding="utf-8") as f:
