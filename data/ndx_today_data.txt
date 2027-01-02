@@ -4,7 +4,7 @@
   "open": 27521.29,
   "high": 27536.72,
   "low": 27027.94,
-  "volume": 1052304000,
+  "volume": 6931840000,
   "prev_close": 27555.18,
   "change_pct": -1.06,
   "vxn": 23.6,
@@ -28,9 +28,7 @@
     "vs_ma20_pct": -0.85,
     "read": "廣度中性",
     "note": "QQQE(等權NDX)/QQQ(市值權重);升=廣度好,降=窄化。科技股權重極集中,窄化時指數強度打折更明顯",
-    "as_of": "2026-12-31",
-    "tail_source": "30m_approx",
-    "caveat": "ETF 日線落後，最後一筆由 30m 末根補值（不含收盤撮合，與官方收盤約差 1-3 點）。1 日變動為近似值；5 日與 vs_MA20 含此近似值"
+    "as_of": "2026-12-31"
   },
   "regime": {
     "base_5d_pullback": 57.25,
@@ -126,7 +124,7 @@
       "high": 27536.72,
       "low": 27027.94,
       "close": 27264.36,
-      "volume": 1052304000
+      "volume": 6931840000
     }
   ],
   "symbol": "NDX",
@@ -139,20 +137,26 @@
   },
   "sector_daily": {
     "as_of": "2026-12-31",
-    "SOXX": null,
-    "SMH": null,
-    "XLV": null,
+    "SOXX": {
+      "close": 135.67,
+      "prev_close": 137.82,
+      "change_pct": -1.56
+    },
+    "SMH": {
+      "close": 431.04,
+      "prev_close": 437.14,
+      "change_pct": -1.4
+    },
+    "XLV": {
+      "close": 179.66,
+      "prev_close": 180.7,
+      "change_pct": -0.58
+    },
     "^TNX": {
       "close": 5.2,
       "prev_close": 5.056,
       "change_pct": 2.85
-    },
-    "stale": [
-      "SOXX",
-      "SMH",
-      "XLV"
-    ],
-    "caveat": "⚠SOXX、SMH、XLV 缺 2026-12-30 或 2026-12-31 的日線收盤（抓不到或未對齊指數），該代號為 null，不得以 0 或中性代入"
+    }
   },
   "semis_daily": {
     "as_of": "2026-12-31",
@@ -167,14 +171,12 @@
     "read": "半導體與指數同步（差距 <1.0pp）",
     "alt": {
       "SOXX": {
-        "close": 135.62,
-        "change_pct": -1.6,
-        "tail_source": "30m_approx"
+        "close": 135.67,
+        "change_pct": -1.56
       },
       "SMH": {
-        "close": 431.2,
-        "change_pct": -1.36,
-        "tail_source": "30m_approx"
+        "close": 431.04,
+        "change_pct": -1.4
       }
     },
     "missing": []
